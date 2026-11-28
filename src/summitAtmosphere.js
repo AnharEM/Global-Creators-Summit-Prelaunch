@@ -69,6 +69,7 @@ export function createAtmosphere(element) {
       geometry.dispose()
       material.dispose()
       renderer.dispose()
+      renderer.forceContextLoss()
       renderer.domElement.remove()
     },
   }

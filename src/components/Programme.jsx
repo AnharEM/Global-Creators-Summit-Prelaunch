@@ -1,11 +1,11 @@
 import { content } from '../content'
-import { homeReference } from '../referenceContent'
+import { homeReference } from '../homeContent'
 import { BarChart3, Cpu, GraduationCap, Handshake, Landmark, Layers3, Rocket, Sprout, Tag, Users, UsersRound, Video, Waypoints, Zap } from 'lucide-react'
 import dayOne from '../assets/programme-spark.webp'
 import dayTwo from '../assets/programme-build.webp'
 import dayThree from '../assets/programme-share.webp'
 import creatorCollage from '../assets/summit-creator-collage.webp'
-import { EditorialSteps } from './RoutePages'
+import EditorialSteps from './EditorialSteps'
 import conceptImage from '../assets/concept.jpg'
 import creatorImage from '../assets/creator.jpg'
 import loungeImage from '../assets/lounge.jpg'
@@ -31,13 +31,13 @@ export function Concept() {
   return (
     <>
     <section id="concept" className="section light" tabIndex={-1} aria-labelledby="concept-title">
-      <div className="shell split" data-reveal>
+      <div className="shell split">
         <div>
           <SectionIntro info={about} id="concept-title" />
           {about.body.map(text => <p className="route-note" key={text}>{text}</p>)}
         </div>
         <div className="photo concept-photo">
-          <img src={conceptImage} width="1536" height="1024" loading="lazy" decoding="async" alt="Global Creators Summit branding on the venue wall" />
+          <img src={conceptImage} width="1536" height="1024" loading="lazy" decoding="async" alt="Concept illustration of Global Creators Summit venue branding" />
         </div>
       </div>
     </section>
@@ -92,7 +92,7 @@ export function Programme() {
   return (
     <>
       <section id="plan" className="section programme light" tabIndex={-1} aria-labelledby="plan-title">
-        <div className="shell programme-layout" data-reveal>
+        <div className="shell programme-layout">
           <SectionIntro info={{...plan, title:'Three Days. Endless Ideas.', accent:'Endless Ideas.'}} id="plan-title" />
           <ol className="days programme-days">
             {plan.items.map(([heading, description], index) => {
@@ -110,7 +110,7 @@ export function Programme() {
       </section>
 
       <section id="tracks" className="section tracks-section" tabIndex={-1} aria-labelledby="tracks-title">
-        <div className="shell tracks-split" data-reveal>
+        <div className="shell tracks-split">
           <SectionIntro info={homeReference.tracks} id="tracks-title" />
           <ul className="passion-grid">
             {tracks.items.map(({ kind, label }) => (
@@ -136,7 +136,7 @@ export function Experience() {
   return (
     <>
       <section className="section media" aria-labelledby="media-title">
-        <div className="shell split" data-reveal>
+        <div className="shell split">
           <div className="media-copy">
             <SectionIntro info={media} id="media-title" />
             <p>{media.body}</p>
@@ -161,7 +161,7 @@ export function Experience() {
             <img src={loungeImage} width="1536" height="1024" loading="lazy" decoding="async"
               alt="Global Creators Summit entry lounge concept" />
           </div>
-          <div className="shell venue-story" data-reveal>
+          <div className="shell venue-story">
             <div className="venue-copy"><SectionIntro info={experience} id="experience-title" /></div>
           </div>
         </div>

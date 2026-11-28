@@ -35,31 +35,37 @@ export function startMotion(root, resetScroll = false) {
       gsap.to('.reading-progress', {scaleY: 1, ease:'none',
         scrollTrigger:{start:0, end:'max', scrub:true}})
       const finePointer = matchMedia('(hover: hover) and (pointer: fine)').matches
-      const reactive = matchMedia('(hover: hover) and (pointer: fine)').matches
       let hovered
+      let moveX, moveY
       function resetPointer() {
         if (!hovered) return
-        gsap.to(hovered, {x:0,y:0,rotationX:0,rotationY:0,duration:.5,ease:'power3.out',clearProps:'transform',overwrite:true})
+        moveX.tween.kill()
+        moveY.tween.kill()
+        gsap.to(hovered, {x:0,y:0,duration:.5,ease:'power3.out',clearProps:'transform',overwrite:true})
         hovered = null
       }
       function pointer(event) {
-        if (event.pointerType !== 'mouse') return
-        const target = event.target.closest('[data-tilt], [data-spotlight], .route-secondary, .button:not(.magnet)')
-        if (target !== hovered) resetPointer()
+        if (event.pointerType !== 'mouse' || !(event.target instanceof Element)) return
+        const target = event.target.closest('[data-spotlight], .route-secondary, .button:not(.magnet)')
+        const button = target?.matches('.button,.route-secondary') ? target : null
+        if (button !== hovered) resetPointer()
         if (!target) return
-        hovered = target
         const bounds = target.getBoundingClientRect()
         const x = (event.clientX - bounds.left) / bounds.width
         const y = (event.clientY - bounds.top) / bounds.height
         target.style.setProperty('--spot-x', x * 100 + '%')
         target.style.setProperty('--spot-y', y * 100 + '%')
-        if (target.hasAttribute('data-tilt')) {
-          gsap.to(target,{rotationY:(x-.5)*11,rotationX:(.5-y)*9,transformPerspective:700,duration:.45,overwrite:true})
-        } else if (target.matches('.button,.route-secondary')) {
-          gsap.to(target,{x:(x-.5)*9,y:(y-.5)*7,duration:.35,overwrite:true})
+        if (!button) return
+        if (button !== hovered) {
+          hovered = button
+          gsap.killTweensOf(button, 'x,y')
+          moveX = gsap.quickTo(button, 'x', {duration:.35})
+          moveY = gsap.quickTo(button, 'y', {duration:.35})
         }
+        moveX((x-.5)*9)
+        moveY((y-.5)*7)
       }
-      if (reactive) {
+      if (finePointer) {
         document.addEventListener('pointermove',pointer,{passive:true})
         document.addEventListener('pointerleave',resetPointer)
       }
@@ -116,15 +122,20 @@ export function startMotion(root, resetScroll = false) {
             clipPath:'inset(100% -12% 0 0)',y:16,opacity:.45,duration:.8,stagger:.13,ease:'power4.out',
           }, .12)
           .from(launchMetrics.querySelectorAll('dd'), {y:13,opacity:.35,duration:.55,stagger:.13,ease:'power3.out'}, .28)
-        for (const [index, display] of Array.from(launchMetrics.querySelectorAll('dt [aria-hidden]')).entries()) {
-          const match = /^(\d[\d,]*)\+$/.exec(display.textContent.trim())
+        const format = new Intl.NumberFormat('en-US')
+        for (const [index, display] of launchMetrics.querySelectorAll('dt [aria-hidden]').entries()) {
+          const label = display.textContent
+          const match = /^(\d[\d,]*)\+$/.exec(label.trim())
           if (!match) continue
           const number = {value:0}
           const total = Number(match[1].replaceAll(',', ''))
-          const format = new Intl.NumberFormat('en-US')
           launchReveal.to(number, {
             value:total,duration:1.05,ease:'power3.out',
-            onUpdate:() => {display.textContent = format.format(Math.round(number.value)) + '+'},
+            onUpdate:() => {
+              const value = format.format(Math.round(number.value)) + '+'
+              if (display.textContent !== value) display.textContent = value
+            },
+            onComplete:() => {display.textContent = label},
           }, .19 + index * .13)
         }
       }
@@ -151,7 +162,14 @@ export function startMotion(root, resetScroll = false) {
       return () => {
         document.removeEventListener('pointermove',pointer)
         document.removeEventListener('pointerleave',resetPointer)
-        if (hovered) gsap.set(hovered,{clearProps:'transform'})
+        if (hovered) {
+          moveX.tween.kill()
+          moveY.tween.kill()
+          gsap.set(hovered,{clearProps:'transform'})
+        }
+        for (const display of launchMetrics?.querySelectorAll('dt [aria-hidden]') ?? []) {
+          display.textContent = display.previousElementSibling.textContent
+        }
         removeTilt?.()
       }
     }, root)

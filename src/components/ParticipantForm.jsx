@@ -1,6 +1,6 @@
 import { useState } from 'react'
 import { ChevronDown } from 'lucide-react'
-import { applicationSteps, participantReference } from '../referenceContent'
+import { applicationSteps, participantReference } from '../participantContent'
 
 const progressLabels = ['Personal profile', 'Creator profile', 'Final application']
 const autocomplete = { fullname:'name', country:'country-name', city:'address-level2', email:'email', whatsapp:'tel' }

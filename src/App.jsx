@@ -1,49 +1,50 @@
-import { useEffect, useLayoutEffect, useRef, useState } from 'react'
+import { lazy, startTransition, useEffect, useLayoutEffect, useRef, useState } from 'react'
 import Navbar from './components/Navbar'
-import Hero from './components/Hero'
-import Founding from './components/Founding'
-import { Concept, Experience, Programme } from './components/Programme'
-import { FAQ, Scale, Vision } from './components/SummitDetails'
-import { KnowledgeBase, ParticipantPage } from './components/RoutePages'
 import Footer from './components/Footer'
-import { ContactPage, PolicyPage } from './components/InformationPages'
-import { informationPages } from './informationPages'
+import { informationPages, policySections, sourceLines } from './informationPages'
+import { updatePageHead } from './seo'
 
-const titles = {
-  '/': 'Global Creators Summit | Official Prelaunch Website',
-  '/founding-participant': 'Become a Founding Participant | Global Creators Summit',
-  '/faq': 'Frequently Asked Questions | Global Creators Summit',
-  ...Object.fromEntries(Object.entries(informationPages).map(([path,{title}]) => [path, title + ' | Global Creators Summit'])),
+const pages = {
+  '/': lazy(() => import('./Home')),
+  '/founding-participant': lazy(() => import('./components/ParticipantPage')),
+  '/faq': lazy(() => import('./components/KnowledgeBase')),
+  ...Object.fromEntries(Object.entries(informationPages).map(([path, {title, loadText}]) => [
+    path, lazy(async () => {
+      const [{ContactPage, PolicyPage}, {default: text}] = await Promise.all([
+        import('./components/InformationPages'), loadText(),
+      ])
+      if (path === '/contact') {
+        const lines = sourceLines(text)
+        return {default: () => <ContactPage lines={lines} />}
+      }
+      const sections = policySections(text)
+      return {default: () => <PolicyPage title={title} sections={sections} />}
+    }),
+  ])),
 }
+export const pagePaths = Object.keys(pages)
 
-function currentRoute() {
+export function currentRoute() {
   return window.location.pathname.replace(/\/$/, '') || '/'
 }
 
-function Home() {
-  useLayoutEffect(() => {
-    const curtain = document.querySelector('.opening-sequence')
-    const hero = document.querySelector('.hero')
-    // Run the curtain and hero on the navigation clock so startup time cannot extend the reveal.
-    for (const animation of [...curtain.getAnimations({subtree: true}), ...hero.getAnimations({subtree: true})]) {
-      if (animation instanceof CSSAnimation) animation.startTime = 0
-    }
-  }, [])
-
-  return <>
-    <Hero /><Scale /><Founding /><Concept /><Programme /><Experience /><Vision /><FAQ />
-  </>
+export function pageRoute(path) {
+  return Object.hasOwn(pages, path) ? path : '/404'
 }
 
-export default function App() {
+export default function App({ initialRoute } = {}) {
   const main = useRef(null)
-  const [route, setRoute] = useState(currentRoute)
-  const changed = useRef(false)
+  const [route, setRoute] = useState(() => initialRoute ?? currentRoute())
+  const nextLocation = useRef(null)
+  const previousRoute = useRef(null)
   const smoothReset = useRef(false)
+  const Page = Object.hasOwn(pages, route) ? pages[route] : pages['/']
 
   useEffect(() => {
     function onPopState() {
-      setRoute(currentRoute())
+      nextLocation.current = null
+      const path = currentRoute()
+      startTransition(() => setRoute(path))
     }
     window.addEventListener('popstate', onPopState)
     return () => {
@@ -52,24 +53,42 @@ export default function App() {
   }, [])
 
   useLayoutEffect(() => {
-    document.title = titles[route] ?? titles['/']
+    // Keep fragment links on the visible page working while the next route loads.
+    const destination = nextLocation.current
+    if (destination?.pathname === route) {
+      window.history.pushState(null, '', destination.href)
+      nextLocation.current = null
+    }
+    updatePageHead(pageRoute(route))
     const anchor = window.location.hash.slice(1)
-    smoothReset.current = changed.current && !anchor && !matchMedia('(prefers-reduced-motion: reduce)').matches
+    const changed = previousRoute.current !== null && previousRoute.current !== route
+    smoothReset.current = changed && !anchor && !matchMedia('(prefers-reduced-motion: reduce)').matches
     if (anchor) document.getElementById(anchor)?.scrollIntoView({behavior:'instant'})
     else if (!smoothReset.current) window.scrollTo({top:0, behavior:'instant'})
-    if (changed.current && !anchor) main.current?.focus({preventScroll:true})
-    changed.current = true
+    if (changed && !anchor) main.current?.focus({preventScroll:true})
+    previousRoute.current = route
   }, [route])
 
   useEffect(() => {
-    let active = true
+    const reduced = matchMedia('(prefers-reduced-motion: reduce)')
     let stop
-    const reset = smoothReset.current
-    import('./motion').then(({ startMotion }) => {
-      if (active) stop = startMotion(main.current, reset)
-    })
+    let active = true
+    function loadMotion() {
+      if (reduced.matches) return
+      reduced.removeEventListener('change', loadMotion)
+      import('./motion').then(({ startMotion }) => {
+        if (!active) return
+        if (smoothReset.current && reduced.matches) window.scrollTo({top:0, behavior:'instant'})
+        stop = startMotion(main.current, smoothReset.current && !reduced.matches)
+      }).catch(() => {
+        if (active && smoothReset.current) window.scrollTo({top:0, behavior:'instant'})
+      })
+    }
+    reduced.addEventListener('change', loadMotion)
+    loadMotion()
     return () => {
       active = false
+      reduced.removeEventListener('change', loadMotion)
       stop?.()
     }
   }, [route])
@@ -79,22 +98,28 @@ export default function App() {
     const link = event.target.closest('a[href]')
     if (!link || link.target || link.hasAttribute('download')) return
     const next = new URL(link.href)
-    if (next.origin !== window.location.origin || !Object.hasOwn(titles, next.pathname)) return
-    if (next.pathname === route && next.hash) return
+    if (next.origin !== window.location.origin || !Object.hasOwn(pages, next.pathname)) return
+    if (next.pathname === route) {
+      nextLocation.current = null
+      startTransition(() => setRoute(route))
+      if (next.hash) return
+      event.preventDefault()
+      if (next.href !== window.location.href) window.history.pushState(null, '', next.href)
+      window.scrollTo({top:0, behavior:'instant'})
+      return
+    }
     event.preventDefault()
-    if (next.href !== window.location.href) window.history.pushState(null, '', next.href)
-    if (next.pathname !== route) setRoute(next.pathname)
-    else window.scrollTo({top:0, behavior:'instant'})
+    nextLocation.current = next
+    startTransition(() => setRoute(next.pathname))
   }
 
   return (
     <div onClick={navigate}>
       <a className="skip-link" href="#main-content">Skip to content</a>
-      <Navbar route={route} />
+      <Navbar route={pageRoute(route)} />
       <main id="main-content" ref={main} tabIndex={-1}>
         <div className="reading-progress" aria-hidden="true" />
-        {route === '/founding-participant' ? <ParticipantPage /> : route === '/faq' ? <KnowledgeBase /> :
-          route === '/contact' ? <ContactPage /> : informationPages[route] ? <PolicyPage key={route} route={route} /> : <Home />}
+        <Page />
       </main>
       <Footer />
     </div>

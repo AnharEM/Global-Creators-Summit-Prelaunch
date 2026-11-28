@@ -1,8 +1,5 @@
 import { useEffect, useRef } from 'react'
-import { geoGraticule10, geoOrthographic, geoPath } from 'd3-geo'
-import land from '../assets/earth-land.json'
 
-// Coastlines from the public-domain Natural Earth 1:110m land dataset.
 export default function Earth() {
   const globe = useRef(null)
   const coast = useRef(null)
@@ -10,21 +7,39 @@ export default function Earth() {
 
   useEffect(() => {
     const el = globe.current
-    const projection = geoOrthographic().translate([200, 200]).scale(164).precision(.65)
-    const path = geoPath(projection)
-    const meridians = geoGraticule10()
     const reduced = matchMedia('(prefers-reduced-motion: reduce)')
     let yaw = -32, pitch = -18, pointer = null, frame = 0, visible = false
+    let drawGlobe, disposed = false, loading = false
+    let lastYaw, lastPitch
 
     function paint() {
       frame = 0
-      const bounds = el.getBoundingClientRect()
-      const progress = (innerHeight - bounds.top) / (innerHeight + bounds.height)
-      projection.rotate([yaw + (reduced.matches ? 0 : (progress - .5) * 100), pitch])
-      coast.current.setAttribute('d', path(land))
-      grid.current.setAttribute('d', path(meridians))
+      let heading = yaw
+      if (!reduced.matches) {
+        const bounds = el.getBoundingClientRect()
+        const progress = (innerHeight - bounds.top) / (innerHeight + bounds.height)
+        heading += (progress - .5) * 100
+      }
+      if (heading === lastYaw && pitch === lastPitch) return
+      drawGlobe(heading, pitch)
+      lastYaw = heading
+      lastPitch = pitch
     }
-    function schedule() { if (visible && !frame) frame = requestAnimationFrame(paint) }
+    function schedule() {
+      if (visible && drawGlobe && !frame) frame = requestAnimationFrame(paint)
+    }
+    function onScroll() {
+      if (!reduced.matches) schedule()
+    }
+    function prepare() {
+      if (loading) return
+      loading = true
+      import('./drawGlobe').then(({ createGlobeDrawer }) => {
+        if (disposed) return
+        drawGlobe = createGlobeDrawer(coast.current, grid.current)
+        schedule()
+      }).catch(() => { loading = false })
+    }
     function down(e) {
       pointer = [e.clientX, e.clientY]
       el.setPointerCapture(e.pointerId)
@@ -45,19 +60,34 @@ export default function Earth() {
       pitch = Math.max(-75, Math.min(75, pitch + steps[e.key][1]))
       schedule()
     }
-    const observer = new IntersectionObserver(([entry]) => { visible = entry.isIntersecting; schedule() })
+    const preload = new IntersectionObserver(([entry]) => {
+      if (!entry.isIntersecting) return
+      prepare()
+      preload.disconnect()
+    }, {rootMargin:'500px'})
+    const observer = new IntersectionObserver(([entry]) => {
+      visible = entry.isIntersecting
+      if (visible) {
+        prepare()
+        schedule()
+      }
+    })
+    preload.observe(el)
     observer.observe(el)
-    paint()
-    window.addEventListener('scroll', schedule, {passive:true})
+    window.addEventListener('scroll', onScroll, {passive:true})
+    window.addEventListener('resize', schedule)
     reduced.addEventListener('change',schedule)
     el.addEventListener('pointerdown',down)
     el.addEventListener('pointermove',move)
     el.addEventListener('lostpointercapture',up)
     el.addEventListener('keydown',key)
     return () => {
+      disposed = true
+      preload.disconnect()
       observer.disconnect()
       cancelAnimationFrame(frame)
-      window.removeEventListener('scroll',schedule)
+      window.removeEventListener('scroll',onScroll)
+      window.removeEventListener('resize',schedule)
       reduced.removeEventListener('change',schedule)
       el.removeEventListener('pointerdown',down)
       el.removeEventListener('pointermove',move)

@@ -1,0 +1,69 @@
+import { ArrowUpRight, BookOpenCheck, Layers3, ScanLine, Trophy as TrophyIcon } from 'lucide-react'
+import { participantReference } from '../participantContent'
+import SectionIntro from './SectionIntro'
+import ParticipantForm from './ParticipantForm'
+import Trophy from './Trophy'
+import Atmosphere from './Atmosphere'
+import Breadcrumb from './Breadcrumb'
+import EditorialSteps from './EditorialSteps'
+
+const recognitionIcons = [BookOpenCheck, ScanLine, TrophyIcon]
+
+function RecognitionCards({ items }) {
+  return <div className="reference-grid recognition-cards">
+    {items.map(([title, description], index) => {
+      const Icon = recognitionIcons[index]
+      return <article key={title} className="route-card participant-card" data-spotlight>
+        <div className="participant-card-icon" aria-hidden="true"><Icon size={24} strokeWidth={1.65} /></div>
+        <h3>{title}</h3><p>{description}</p>
+      </article>
+    })}
+  </div>
+}
+
+export default function ParticipantPage() {
+  const { home, benefits, eligibility, selection, questions } = participantReference
+  return <div className="dedicated-page participant-page">
+    <section className="route-hero participant-intro">
+      <Atmosphere className="hero-atmosphere" />
+      <div className="shell participant-hero">
+        <div>
+          <Breadcrumb current="Founding Participant" />
+          <p className="eyebrow">{home.label}</p>
+          <h1>{home.title.slice(0,-home.accent.length)}<em>{home.accent}</em></h1>
+          <p className="lead">{home.lead}</p><p className="route-fee">{home.fee}</p>
+          <div className="route-actions"><a className="button" href="#apply">{home.links[0]}</a><a className="route-secondary" href="#benefits">{home.links[1]}</a></div>
+          <p className="route-note">{home.micro}</p>
+        </div>
+        <Trophy className="route-trophy" />
+      </div>
+    </section>
+    <section id="benefits" className="section"><div className="shell">
+      <SectionIntro id="benefits-title" info={benefits} />
+      <RecognitionCards items={benefits.items} />
+      <p className="route-note">{benefits.note}</p>
+    </div></section>
+    <section id="eligibility" className="section"><div className="shell split">
+      <div><SectionIntro id="eligibility-title" info={eligibility} />{eligibility.body.map(text => <p className="route-note" key={text}>{text}</p>)}</div>
+      <div className="route-card participant-card discipline-card" data-spotlight>
+        <div className="discipline-heading">
+          <div className="participant-card-icon" aria-hidden="true"><Layers3 size={24} strokeWidth={1.65} /></div>
+          <h3>Creative disciplines</h3>
+        </div>
+        <ul className="discipline-list">
+          {eligibility.disciplines.flatMap(row => row.split(' · ')).map(item => <li key={item}>{item}</li>)}
+        </ul>
+        <a className="route-link" href="/#tracks">Explore the summit creative tracks <ArrowUpRight size={18} aria-hidden="true" /></a>
+      </div>
+    </div></section>
+    <section id="selection" className="section"><div className="shell editorial-layout">
+      <div><SectionIntro id="selection-title" info={selection} /><p className="route-note">{selection.note}</p></div>
+      <EditorialSteps items={selection.items} className="selection-steps" />
+    </div></section>
+    <ParticipantForm />
+    <section className="section participant-questions" id="questions"><div className="shell route-callout">
+      <div><SectionIntro id="questions-title" info={questions} />{questions.note && <p className="route-note">{questions.note}</p>}</div>
+      <a className="button" href="/faq">View All FAQs →</a>
+    </div></section>
+  </div>
+}

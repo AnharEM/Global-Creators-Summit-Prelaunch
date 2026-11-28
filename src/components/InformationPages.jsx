@@ -1,6 +1,6 @@
 import { useEffect, useRef, useState } from 'react'
 import { ArrowRight, ArrowUpRight, Check, ChevronDown, Globe2, Mail, Phone, ShieldCheck } from 'lucide-react'
-import { informationPages, policySections, socialUrls, sourceLines } from '../informationPages'
+import { socialUrls } from '../informationPages'
 
 const connections = /(\b[\w.+-]+@[\w.-]+\.[a-z]{2,}\b|\+\d{1,3}(?:-\d{2,}){2,})/gi
 
@@ -55,9 +55,7 @@ function PolicyBody({ lines }) {
   return blocks
 }
 
-export function PolicyPage({ route }) {
-  const {title,text} = informationPages[route]
-  const sections = policySections(text)
+export function PolicyPage({ title, sections }) {
   const disclosure = useRef(null)
   useEffect(() => {
     const desktop = matchMedia('(min-width:1024px)')
@@ -89,8 +87,7 @@ export function PolicyPage({ route }) {
   </div>
 }
 
-export function ContactPage() {
-  const lines = sourceLines(informationPages['/contact'].text)
+export function ContactPage({ lines }) {
   const emailIndex = lines.indexOf('Email')
   const telephoneIndex = lines.indexOf('Telephone')
   const websiteIndex = lines.indexOf('Official Website')

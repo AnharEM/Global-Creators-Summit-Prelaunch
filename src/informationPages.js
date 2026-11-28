@@ -1,17 +1,10 @@
-import privacy from '../pages/GCS Privacy Policy.txt?raw'
-import terms from '../pages/GCS Terms and Conditions.txt?raw'
-import accessibility from '../pages/GCS_Accessibility Statement.txt?raw'
-import communication from '../pages/GCS_Communication Policy.txt?raw'
-import contact from '../pages/GCS_Contact Page.txt?raw'
-import cookies from '../pages/GCS_Cookie Policy.txt?raw'
-
 export const informationPages = {
-  '/contact': {title:'Contact', text:contact},
-  '/privacy-policy': {title:'Privacy Policy', text:privacy},
-  '/terms-and-conditions': {title:'Terms & Conditions', text:terms},
-  '/cookie-policy': {title:'Cookie Policy', text:cookies},
-  '/accessibility': {title:'Accessibility Statement', text:accessibility},
-  '/communication-policy': {title:'Communication Policy', text:communication},
+  '/contact': {title:'Contact', loadText: () => import('../pages/GCS_Contact Page.txt?raw')},
+  '/privacy-policy': {title:'Privacy Policy', loadText: () => import('../pages/GCS Privacy Policy.txt?raw')},
+  '/terms-and-conditions': {title:'Terms & Conditions', loadText: () => import('../pages/GCS Terms and Conditions.txt?raw')},
+  '/cookie-policy': {title:'Cookie Policy', loadText: () => import('../pages/GCS_Cookie Policy.txt?raw')},
+  '/accessibility': {title:'Accessibility Statement', loadText: () => import('../pages/GCS_Accessibility Statement.txt?raw')},
+  '/communication-policy': {title:'Communication Policy', loadText: () => import('../pages/GCS_Communication Policy.txt?raw')},
 }
 
 export const informationLinks = Object.entries(informationPages).map(([href, page]) => [page.title, href])

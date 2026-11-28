@@ -1,4 +1,4 @@
-import { homeReference } from '../referenceContent'
+import { homeReference } from '../homeContent'
 import { content } from '../content'
 import Trophy from './Trophy'
 import InterestForm from './InterestForm'
@@ -10,7 +10,7 @@ export default function Founding() {
   return (
     <section id="founding" className="section founding" tabIndex={-1} aria-labelledby="founding-title">
       <div className="shell">
-        <div className="split founding-split" data-reveal>
+        <div className="split founding-split">
           <div>
             <SectionIntro info={homeReference.founding} id="founding-title" />
             <p className="route-fee">{homeReference.founding.fee}</p>

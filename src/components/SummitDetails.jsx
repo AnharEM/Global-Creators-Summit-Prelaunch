@@ -2,7 +2,7 @@ import { Select } from 'radix-ui'
 import { Check, ChevronDown } from 'lucide-react'
 import Earth from './Earth'
 import { useState } from 'react'
-import { homeReference } from '../referenceContent'
+import { homeReference } from '../homeContent'
 import { content } from '../content'
 import SectionIntro from './SectionIntro'
 
@@ -26,7 +26,7 @@ export function Scale() {
         </div>
       </section>
       <section className="section impact light" aria-label="Summit impact">
-        <div className="shell impact-grid grid md:grid-cols-3" data-reveal>
+        <div className="shell impact-grid grid md:grid-cols-3">
           {impact.map(([title, description]) => (
             <article key={title}><h3>{title}</h3><p>{description}</p></article>
           ))}
@@ -41,7 +41,7 @@ export function Vision() {
   return (
     <>
       <section className="section light" aria-labelledby="destination-title">
-        <div className="shell split destination" data-reveal>
+        <div className="shell split destination">
           <div><SectionIntro info={destination} id="destination-title" />{destination.body.map(text => <p className="route-note" key={text}>{text}</p>)}</div>
           <ol className="destination-list">
             {destination.items.map(([title, description], index) => (
@@ -55,7 +55,7 @@ export function Vision() {
       </section>
 
       <section id="vision" className="section vision" tabIndex={-1} aria-labelledby="vision-title">
-        <div className="shell" data-reveal>
+        <div className="shell">
           <div className="vision-heading"><div><SectionIntro info={vision} id="vision-title" />{vision.body.map(text => <p className="route-note" key={text}>{text}</p>)}</div><Earth /></div>
           <ol className="timeline grid md:grid-cols-2">
             {vision.stats.map(([title, description]) => (
@@ -73,7 +73,7 @@ export function FAQ() {
   const [selected, setSelected] = useState(0)
   return (
     <section id="faq" className="section light" tabIndex={-1} aria-labelledby="faq-title">
-      <div className="shell faq-layout" data-reveal>
+      <div className="shell faq-layout">
         <div><SectionIntro info={faq} id="faq-title" />
           <a className="button faq-preview-cta" href="/faq">View All FAQs →</a>
         </div>

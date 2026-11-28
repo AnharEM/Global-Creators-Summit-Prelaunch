@@ -1,6 +1,6 @@
-import { StrictMode } from 'react'
-import { createRoot } from 'react-dom/client'
-import App from './App'
+import { StrictMode, Suspense } from 'react'
+import { createRoot, hydrateRoot } from 'react-dom/client'
+import App, { currentRoute, pageRoute } from './App'
 import './index.css'
 
 window.history.scrollRestoration = 'manual'
@@ -9,8 +9,14 @@ if (navigation?.type === 'reload' && window.location.pathname === '/' && window.
   window.history.replaceState(window.history.state, '', window.location.pathname + window.location.search)
 }
 
-createRoot(document.getElementById('root')).render(
+const root = document.getElementById('root')
+const app = (
   <StrictMode>
-    <App />
-  </StrictMode>,
+    <Suspense>
+      <App />
+    </Suspense>
+  </StrictMode>
 )
+
+if (root.dataset.prerendered === pageRoute(currentRoute())) hydrateRoot(root, app)
+else createRoot(root).render(app)

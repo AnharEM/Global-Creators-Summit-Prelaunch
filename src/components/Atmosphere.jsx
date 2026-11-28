@@ -5,30 +5,35 @@ export default function Atmosphere({ className = '' }) {
   useEffect(() => {
     const element = host.current
     const preference = matchMedia('(prefers-reduced-motion: reduce)')
-    let visible = false
+    let intersecting = false
     let disposed = false
     let visual
     let loading = false
-    const observer = new IntersectionObserver(([entry]) => {
-      visible = entry.isIntersecting
-      if (visible && !preference.matches && !visual && !loading) {
+    function updateMotion() {
+      const visible = intersecting && !document.hidden && !preference.matches
+      if (visible && !visual && !loading) {
         loading = true
         import('../summitAtmosphere').then(({ createAtmosphere }) => {
-          if (disposed || preference.matches) return
+          if (disposed) return
           visual = createAtmosphere(element)
-          visual?.setVisible(visible)
+          updateMotion()
         }).catch(() => {})
       } else {
-        visual?.setVisible(visible && !preference.matches)
+        visual?.setVisible(visible)
       }
+    }
+    const observer = new IntersectionObserver(([entry]) => {
+      intersecting = entry.isIntersecting
+      updateMotion()
     })
     observer.observe(element)
-    const updateMotion = () => visual?.setVisible(visible && !preference.matches)
     preference.addEventListener('change', updateMotion)
+    document.addEventListener('visibilitychange', updateMotion)
     return () => {
       disposed = true
       observer.disconnect()
       preference.removeEventListener('change', updateMotion)
+      document.removeEventListener('visibilitychange', updateMotion)
       visual?.destroy()
     }
   }, [])
