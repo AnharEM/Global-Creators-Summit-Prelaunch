@@ -15,7 +15,7 @@ const missing = {
 
 function issue(field) {
   if (field.required && !field.value.trim()) return missing[field.name]
-  if (field.validity.typeMismatch) {
+  if (field.validity.typeMismatch || (field.type === 'url' && field.value && !/^https?:\/\//i.test(field.value))) {
     return field.type === 'email' ? 'Use an email address such as name@example.com.' : 'Enter a complete profile URL, including https://.'
   }
   return ''

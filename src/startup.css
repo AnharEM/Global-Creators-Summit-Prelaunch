@@ -1,0 +1,3 @@
+html { color-scheme: dark; background-color: #020a1d; }
+body { margin: 0; }
+.opening-sequence { display: var(--opening-sequence-display, none); }
