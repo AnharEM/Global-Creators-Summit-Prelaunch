@@ -1,0 +1,141 @@
+1. Introduction
+Global Creators Summit (hereinafter referred to as “GCS”, “we”, “us” or “our”), an initiative by WellMade Network, is committed to respecting and protecting the privacy, dignity and personal information of its website visitors, applicants, creators, participants, partners and other stakeholders.
+This Privacy Policy & Personal Data Protection Notice outlines our principles, responsibilities and practices concerning the collection, processing, verification, storage, protection, disclosure and responsible use of personal information in connection with our website, services and associated activities.
+2. Scope of this Policy
+This Policy applies to:
+	•	GlobalCreatorsSummit.com and its associated webpages.
+	•	Founding Participant applications.
+	•	Pre-registration and participant registration processes.
+	•	Creator profile creation and management.
+	•	Official communications and digital campaigns.
+	•	Business, institutional and partnership enquiries.
+	•	Associated digital services operated by GCS.
+3. Information We May Collect
+Depending on your interaction with GCS, we may collect the following categories of information:
+3.1 Personal Information
+	•	Full name
+	•	Country of residence
+	•	City
+	•	Email address
+	•	Telephone and WhatsApp number
+	•	Birthday information, where voluntarily provided
+	•	Other relevant contact information
+3.2 Educational and Professional Information
+	•	Educational qualifications
+	•	Field of study and specialisation
+	•	Awarding institutions
+	•	Professional qualifications
+	•	Current occupation
+	•	Professional experience
+	•	Awards, achievements and recognitions
+	•	Professional and institutional affiliations
+3.3 Creator Information
+	•	Creator identity and classification
+	•	Creative disciplines
+	•	Content languages
+	•	Years of experience in content creation
+	•	Digital and social media platforms
+	•	Public profile and portfolio URLs
+	•	Published content and relevant public activities
+	•	Information voluntarily provided through applications and profiles
+3.4 Technical Information
+When the website is operational, certain technical information may be collected, depending on the services implemented and applicable consent requirements, including:
+	•	IP address
+	•	Browser and device information
+	•	Operating system
+	•	Website interaction data
+	•	Referral sources
+	•	Approximate geographical information
+	•	Cookie and consent preferences
+4. Purpose of Information Collection
+Personal information may be processed for the following legitimate and specified purposes, using an appropriate legal basis under applicable law:
+	•	Application processing and eligibility assessment.
+	•	Identity and profile verification.
+	•	Open Source Digital Assessment.
+	•	Selection Committee evaluation.
+	•	Participant registration and event administration.
+	•	Creation and management of official creator profiles.
+	•	Fraud prevention and protection of platform integrity.
+	•	Communication regarding applications and participation.
+	•	Responding to enquiries and providing assistance.
+	•	Website security and service improvement.
+	•	Compliance with applicable legal and regulatory obligations.
+Optional promotional communications, personalised greetings, research involving identifiable individuals and unrelated future uses will be subject to appropriate notice and consent or another applicable lawful basis.
+5. Open Source Digital Assessment
+As part of its participant selection and verification processes, GCS may assess lawfully accessible public information concerning an applicant's digital presence.
+Such assessment may include published content, public professional credentials, authenticity, credibility, originality, audience engagement and responsible digital conduct.
+GCS does not authorise unlawful access to private accounts, confidential communications, protected personal information or restricted digital systems.
+Public accessibility of information does not automatically remove applicable privacy and data protection obligations.
+Assessment findings will be used only for legitimate and disclosed purposes and will be accessible to authorised personnel where necessary.
+6. Verification of Submitted Information
+Global Creators Summit reserves the right to verify information submitted by applicants and participants.
+Where reasonably necessary, GCS may request supporting documents, academic certificates, official records, professional references or additional verification from relevant institutions and authorities.
+Such verification may include educational qualifications, professional designations, academic titles, awards, achievements and institutional affiliations.
+Additional documentation will be requested through appropriate official and secure communication channels.
+7. Official Founding Participant Profiles
+Eligible Founding Participants may receive individual login credentials to create, manage and update their official public profiles.
+Newly created, revised or updated profile content will be subject to review, verification and approval before publication.
+Approved profiles may be published with:
+	•	A unique public profile URL.
+	•	A dedicated QR code.
+	•	Approved biographical information.
+	•	Verified educational and professional information.
+	•	Approved achievements and recognitions.
+	•	Relevant public digital platform links.
+Applicants will be informed of the information intended for public disclosure before publication.
+Private contact details, supporting verification documents and confidential assessment records will not ordinarily form part of public profiles.
+Published profiles may be indexed by search engines or shared by members of the public. GCS cannot guarantee the removal of independently retained copies from third-party platforms.
+8. Personalised Communications
+Where an individual provides optional birthday information and separately consents to personalised communications, Global Creators Summit (GCS) may send birthday greetings, special occasion messages and other relevant communications.
+Consent to such communications is voluntary and is not a condition of selection or participation.
+Individuals may withdraw their consent at any time.
+9. Information Sharing
+GCS does not sell personal information.
+Information may be shared, where necessary and legally permitted, with authorised:
+	•	Selection Committee members.
+	•	Verification personnel.
+	•	Technology and hosting service providers.
+	•	Event administration service providers.
+	•	Professional and legal advisers.
+	•	Relevant educational or professional institutions for verification.
+	•	Government or regulatory authorities where disclosure is legally required.
+Access will be limited to information reasonably necessary for the relevant purpose.
+Personal contact information will not be provided to sponsors, advertisers or commercial partners for their independent marketing activities without an appropriate lawful basis and notice.
+10. International Data Processing
+As an internationally oriented initiative, GCS may process or transfer information across national boundaries, including India and the United Arab Emirates.
+International data processing and transfers will be subject to applicable legal requirements and appropriate safeguards.
+11. Data Security
+GCS is committed to implementing reasonable technical and organisational measures to protect personal information against unauthorised access, misuse, alteration, disclosure, loss and destruction.
+However, no digital platform or electronic communication system can guarantee absolute security.
+Users are responsible for protecting their account credentials and promptly reporting suspected unauthorised access.
+Where legally required, GCS will notify affected individuals and relevant authorities of qualifying personal data breaches.
+12. Data Retention
+Personal information will be retained only for as long as reasonably necessary for the purposes for which it was collected, including application assessment, event administration, profile management, legal compliance and dispute resolution.
+Retention periods may vary according to the nature of the information, the applicant's status and applicable legal requirements.
+Information no longer required will be securely deleted, anonymised or otherwise handled in accordance with applicable law.
+13. Individual Privacy Rights
+Subject to applicable law, individuals may have the right to:
+	•	Request access to their personal information.
+	•	Request correction of inaccurate information.
+	•	Request deletion of eligible personal information.
+	•	Withdraw consent for optional processing.
+	•	Object to or request restriction of certain processing activities.
+	•	Raise a privacy-related complaint.
+	•	Exercise other applicable statutory rights.
+Privacy requests may require reasonable identity verification.
+14. Children's Privacy
+Applications involving individuals below the applicable legal age will be subject to separately established eligibility requirements and parental or guardian consent procedures where legally required.
+GCS will not knowingly process children's personal information in circumstances prohibited by applicable law.
+15. Third-Party Platforms
+The GCS website may contain links to social media platforms, creator portfolios and external websites.
+Such platforms operate under their own privacy policies and terms. GCS is not responsible for their independent data processing practices.
+16. Applicable Data Protection Requirements
+GCS will process personal information in accordance with applicable data protection and privacy requirements, including relevant provisions of Indian and United Arab Emirates legislation, where applicable, and other mandatory laws governing its activities.
+17. Changes to this Privacy Policy
+This Privacy Policy may be updated to reflect operational developments, changes in technology, legal requirements or additional GCS services.
+Material changes will be communicated as required by applicable law. Fresh consent will be obtained where necessary.
+18. Privacy Enquiries
+For privacy-related enquiries, correction requests, consent withdrawal or complaints, please contact:
+WellMade Network Style Enclave, Thrikkakara Kochi 682021, Kerala, India
+Email: CreatorsGlobalSummit@gmail.com Mail@CreatorsGlobalSummit.com
+Telephone: India: +91-9048-456789 UAE: +971-5060-12456

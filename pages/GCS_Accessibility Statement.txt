@@ -1,0 +1,36 @@
+1. Our Commitment
+Global Creators Summit (GCS), an initiative by WellMade Network, is committed to promoting an inclusive and accessible digital environment that respects diversity, individuality, dignity and equal opportunity.
+We aim to ensure that our official website, digital platforms and associated services are accessible to individuals of different abilities and backgrounds, regardless of the devices, assistive technologies or accessibility requirements they may have.
+2. Digital Accessibility
+GCS seeks to improve website accessibility by considering:
+	•	Clear and readable typography.
+	•	Appropriate colour contrast.
+	•	Responsive website layouts.
+	•	Logical navigation structures.
+	•	Keyboard-accessible functionality.
+	•	Descriptive labels for application fields.
+	•	Alternative text for meaningful images.
+	•	Compatibility with assistive technologies.
+	•	Accessible error and validation messages.
+	•	Appropriate controls for animated content.
+	•	Alternatives to audio-dependent communication where practicable.
+3. Accessibility Standards
+GCS aims to align its digital services with internationally recognised accessibility principles, including the Web Content Accessibility Guidelines (WCAG) 2.2, Level AA, where reasonably practicable.
+Formal accessibility conformance will be assessed as website development progresses.
+4. Prelaunch Development
+The GCS website is being developed in phases.
+Certain features, third-party integrations, media elements or application facilities may require further accessibility improvements.
+We welcome constructive feedback to help identify and address potential barriers.
+5. Application Assistance
+Individuals experiencing difficulty accessing the website, completing an application or understanding participation information may contact GCS for reasonable assistance.
+Requesting accessibility assistance will not, by itself, adversely affect an applicant's selection eligibility.
+6. Accessible Communication
+GCS recognises that some individuals may experience difficulties with telephone-based or audio-dependent communication.
+Alternative written communication through official email channels is available.
+7. Feedback and Accessibility Enquiries
+Please contact us if you experience an accessibility-related difficulty or wish to suggest an improvement.
+Where possible, include the relevant webpage, device, browser and a description of the difficulty encountered.
+Email: CreatorsGlobalSummit@gmail.com Mail@CreatorsGlobalSummit.com
+Telephone: India: +91-9048-456789 UAE: +971-5060-12456
+We will make reasonable efforts to review accessibility concerns and identify appropriate solutions.
+GLOBAL CREATORS SUMMIT Shaping the Responsible Economy.
