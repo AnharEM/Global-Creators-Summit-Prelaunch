@@ -13,7 +13,8 @@ export default function ParticipantForm() {
   const [step, setStep] = useState(0)
   const [values, setValues] = useState({})
   const [errors, setErrors] = useState({})
-  const [complete, setComplete] = useState(false)
+  const [previewComplete, setPreviewComplete] = useState(false)
+  const [confirmed, setConfirmed] = useState(false)
   const [sending, setSending] = useState(false)
   const [status, setStatus] = useState('')
   const current = applicationSteps[step]
@@ -67,8 +68,13 @@ export default function ParticipantForm() {
         }
       }
       setValues({})
-      setComplete(true)
-      if (!formsConnected) requestAnimationFrame(() => document.getElementById('application-confirmation')?.focus())
+      if (formsConnected) {
+        setStep(0)
+        setConfirmed(true)
+      } else {
+        setPreviewComplete(true)
+        requestAnimationFrame(() => document.getElementById('application-confirmation')?.focus())
+      }
     }
   }
 
@@ -107,15 +113,12 @@ export default function ParticipantForm() {
         </div>
         <div className="reserve-entry">
         <ol className="application-progress" aria-label="Application progress">
-          {progressLabels.map((label, index) => <li key={label} data-reached={index <= step} aria-current={index === step && !complete ? 'step' : undefined}>
+          {progressLabels.map((label, index) => <li key={label} data-reached={index <= step} aria-current={index === step && !previewComplete ? 'step' : undefined}>
             <span>0{index + 1}</span> {label}
           </li>)}
         </ol>
-        {complete ? (
-          formsConnected ? (
-            <FormConfirmation message="Your Founding Participant application has been received."
-              onClose={() => document.getElementById('apply-title')?.focus({preventScroll:true})} />
-          ) : <p role="status" tabIndex={-1} id="application-confirmation" className="preview-notice">Preview complete. Live registration is unavailable.</p>
+        {previewComplete ? (
+          <p role="status" tabIndex={-1} id="application-confirmation" className="preview-notice">Preview complete. Live registration is unavailable.</p>
         ) : (
           <form noValidate autoComplete="off" onSubmit={submit}>
             <fieldset key={step} className="application-step" disabled={sending}>
@@ -151,6 +154,11 @@ export default function ParticipantForm() {
             <p className="form-status" role="status">{status}</p>
           </form>
         )}
+        {confirmed && <FormConfirmation message="Your Founding Participant application has been received."
+          onClose={() => {
+            setConfirmed(false)
+            document.getElementById('application-legend')?.focus()
+          }} />}
         </div>
       </div>
     </div>

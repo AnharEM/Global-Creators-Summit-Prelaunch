@@ -29,6 +29,7 @@ export default function InterestForm() {
   const [errors, setErrors] = useState({})
 
   function validateField(event) {
+    if (sending || confirmed) return
     const field = event.target
     setErrors(current => ({ ...current, [field.name]: issue(field) }))
   }

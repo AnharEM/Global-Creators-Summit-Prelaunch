@@ -141,7 +141,9 @@ export function ContactPage({ lines }) {
     try {
       await sendForm('contact', { category: category.slice(0, -1), email: email.value, message })
       form.reset()
+      setCategory(categories[0].title)
       setMessage('')
+      setError(false)
       setConfirmed(true)
     } catch {
       setStatus(requestFailed)
