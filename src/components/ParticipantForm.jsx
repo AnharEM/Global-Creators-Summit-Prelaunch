@@ -1,5 +1,6 @@
-import { useState } from 'react'
+import { useEffect, useRef, useState } from 'react'
 import { ChevronDown } from 'lucide-react'
+import mark from '../assets/summit-mark.png'
 import { applicationSteps, participantReference } from '../participantContent'
 
 import { formsConnected, requestFailed, sendForm } from '../formSubmission'
@@ -16,6 +17,11 @@ export default function ParticipantForm() {
   const [sending, setSending] = useState(false)
   const [status, setStatus] = useState('')
   const current = applicationSteps[step]
+  const confirmation = useRef(null)
+
+  useEffect(() => {
+    if (complete && formsConnected && !confirmation.current.open) confirmation.current.showModal()
+  }, [complete])
 
   function move(index) {
     setErrors({})
@@ -67,7 +73,7 @@ export default function ParticipantForm() {
       }
       setValues({})
       setComplete(true)
-      requestAnimationFrame(() => document.getElementById('application-confirmation')?.focus())
+      if (!formsConnected) requestAnimationFrame(() => document.getElementById('application-confirmation')?.focus())
     }
   }
 
@@ -101,7 +107,7 @@ export default function ParticipantForm() {
     <div className="shell">
       <div className="interest-form application-card">
         <div className="reserve-intro">
-          <h3 id="apply-title">{participantReference.apply.title}</h3>
+          <h3 id="apply-title" tabIndex={-1}>{participantReference.apply.title}</h3>
           <p>{participantReference.apply.lead}</p>
         </div>
         <div className="reserve-entry">
@@ -111,7 +117,16 @@ export default function ParticipantForm() {
           </li>)}
         </ol>
         {complete ? (
-          <p role="status" tabIndex={-1} id="application-confirmation" className="preview-notice">{formsConnected ? 'Your Founding Participant application has been received.' : 'Preview complete. Live registration is unavailable.'}</p>
+          formsConnected ? (
+            <dialog ref={confirmation} className="application-confirmation-dialog"
+              aria-labelledby="application-confirmation-title" aria-describedby="application-confirmation-message"
+              onClose={() => document.getElementById('apply-title')?.focus({preventScroll:true})}>
+              <img src={mark} width="175" height="192" alt="" />
+              <h2 id="application-confirmation-title">Thank you!</h2>
+              <p id="application-confirmation-message">Your Founding Participant application has been received.</p>
+              <button className="button" type="button" autoFocus onClick={() => confirmation.current.close()}>Done</button>
+            </dialog>
+          ) : <p role="status" tabIndex={-1} id="application-confirmation" className="preview-notice">Preview complete. Live registration is unavailable.</p>
         ) : (
           <form noValidate autoComplete="off" onSubmit={submit}>
             <fieldset key={step} className="application-step" disabled={sending}>
