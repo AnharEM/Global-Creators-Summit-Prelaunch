@@ -1,3 +1,15 @@
 html { color-scheme: dark; background-color: #020a1d; }
 body { margin: 0; }
 .opening-sequence { display: var(--opening-sequence-display, none); }
+@media (max-width:1023px), (hover:none) and (any-pointer:coarse) {
+  .dev-home-root:empty {
+    min-height: 100svh;
+    background: linear-gradient(transparent 55%, #020a1d), url('./assets/scene-1.webp') center / cover no-repeat;
+  }
+}
+@media (max-width:767px) {
+  .dev-home-root:empty {
+    background-image: linear-gradient(transparent 55%, #020a1d), url('./assets/scene-1-mobile-v2.webp');
+    background-position: center, center 10%;
+  }
+}

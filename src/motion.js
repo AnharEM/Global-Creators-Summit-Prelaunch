@@ -183,9 +183,9 @@ export function startMotion(root, resetScroll = false) {
       }
       const accents = root.querySelectorAll('.section-intro h2 em, .impact h3, .scale h2, .interest-form h3, .social-handle')
       for (const accent of accents) {
-        const split = SplitText.create(accent, {type:'words', wordsClass:'scroll-word'})
-        const words = split.words.slice(-3)
-        gsap.fromTo(words, {yPercent:51, rotation:3, opacity:.32}, {
+        const targets = accent.matches('.section-intro h2 em') ? accent
+          : SplitText.create(accent, {type:'words', wordsClass:'scroll-word'}).words.slice(-3)
+        gsap.fromTo(targets, {yPercent:51, rotation:3, opacity:.32}, {
           yPercent:0, rotation:0, opacity:1, stagger:.14, duration:.8, ease:'power3.out',
           scrollTrigger:{trigger:accent, start:'top 88%', end:'bottom 16%', toggleActions:'restart complete restart complete'},
         })

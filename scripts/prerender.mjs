@@ -57,6 +57,14 @@ export function prerenderPages() {
           const hints = [...preload].map(file =>
             '<link rel="modulepreload" crossorigin href="' + encodeURI(config.base + file).replaceAll('&', '&amp;') + '">',
           )
+          if (path === '/') {
+            // Start the first hero image before the browser parses the page body.
+            const picture = body.match(/<picture[^>]*data-scene="1"[^>]*>(.*?)<\/picture>/s)?.[1]
+            const mobile = picture?.match(/<source[^>]*srcSet="([^"]+)"/i)?.[1]
+            const tablet = picture?.match(/<img[^>]*\ssrc="([^"]+)"/i)?.[1]
+            if (mobile) hints.unshift('<link rel="preload" as="image" fetchpriority="high" href="' + mobile + '" media="(max-width:767px)">')
+            if (tablet) hints.unshift('<link rel="preload" as="image" fetchpriority="high" href="' + tablet + '" media="(min-width:768px) and (hover:none) and (any-pointer:coarse)">')
+          }
           const html = template
             .replace(/<title data-seo>.*?<\/title>/, () => [head, ...hints].join('\n    '))
             .replace('<div id="root"></div>', () => '<div id="root" data-prerendered="' + path + '">' + body + '</div>')

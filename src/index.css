@@ -338,8 +338,6 @@ body {font-size:1.25rem;line-height:1.65}
 .faq-reader select {width:100%;max-width:100%;min-height:48px;padding:.7rem .75rem;border:1px solid var(--line);border-radius:.5rem;background:var(--ink2);color:var(--white);font:inherit}
 .faq-reader h3 {font-size:1.3rem;font-weight:650;line-height:1.35;margin:1.1rem 0 .4rem}
 .faq-reader p {max-width:64ch}
-.section-intro em:has(.scroll-word) {background:none;color:var(--cyan)}
-.section-intro em .scroll-word {background:var(--grad);background-clip:text;color:transparent;padding-inline-end:.09em;margin-inline-end:-.09em}
 .scroll-word {transform-origin:0 100%}
 @media(prefers-reduced-motion:reduce) {.page-entrance {display:none}}
 
@@ -408,7 +406,7 @@ body {font-size:1.25rem;line-height:1.65}
   100% {opacity:0;visibility:hidden;clip-path:inset(0 0 100%)}
 }
 .hero .tagline {margin-top:clamp(.8rem,1.6vw,1.5rem)}
-@media(prefers-reduced-motion:no-preference) {
+@media(min-width:1024px) and (prefers-reduced-motion:no-preference) and (not ((hover:none) and (pointer:coarse))) {
   .opening-sequence {--opening-sequence-display:grid}
   .hero .line-mask > span {
     animation:word-light .58s cubic-bezier(.22,.8,.3,1) both;
@@ -792,8 +790,9 @@ body {font-size:1.25rem;line-height:1.65}
 /* Keep gradient glyph overhang and long headings visible at narrow widths. */
 .section-intro h2,.route-hero h1,.knowledge-item h2 {overflow-wrap:anywhere}
 .section-intro h2 {line-height:1.09}
-.section-intro em .scroll-word {
-  max-width:100%;padding-block:.075em .13em;margin-block:-.075em -.13em;
+.section-intro em {
+  display:inline-block;max-width:100%;transform-origin:0 100%;
+  padding:.075em .09em .13em 0;margin:-.075em -.09em -.13em 0;
 }
 .knowledge-item h2 button,.faq-question {min-width:0;overflow-wrap:anywhere}
 .knowledge-item h2 {font-size:clamp(1.08rem,1.55vw,1.42rem);line-height:1.4}
@@ -1195,8 +1194,7 @@ body {background-color:#050B18}
     background:linear-gradient(110deg,rgba(8,18,37,.98),rgba(13,23,47,.92));
     box-shadow:0 6px 24px rgba(2,7,18,.45);
   }
-  .masthead {--nav-logo-size:clamp(1.95rem,1.35rem + 3.2vw,3.3rem)}
-  .masthead[data-compact=true] {--nav-logo-size:clamp(1.75rem,1.2rem + 2.8vw,2.65rem)}
+  .masthead,.masthead[data-compact=true] {--nav-logo-size:clamp(1.95rem,1.35rem + 3.2vw,3.3rem)}
   .masthead .brand {
     font-size:clamp(.75rem,.38rem + 1.95vw,1.23rem);
     line-height:1.12;text-shadow:none;
@@ -1204,7 +1202,7 @@ body {background-color:#050B18}
   .masthead .brand > span {min-width:0}
   .masthead .brand-name {display:block;text-wrap:balance}
   .masthead .brand small {font-size:clamp(.6875rem,.48rem + 1vw,.875rem);margin-top:.15rem}
-  .masthead .brand img {filter:drop-shadow(0 0 8px rgba(38,194,255,.33))}
+  .masthead .brand img {filter:none;transition:none}
   .masthead .brand small {color:#d0e0fa}
   .section .route-note,.section .lead,.knowledge-answer {font-size:1.1875rem}
   .section :is(.impact-grid,.destination-list,.editorial-steps,.media-panel,.route-card,.programme-caption) p,
@@ -1242,7 +1240,6 @@ body {background-color:#050B18}
     box-shadow:0 1px 0 rgba(120,159,226,.28),0 5px 17px rgba(3,8,22,.3);
   }
   .masthead .brand {gap:.53rem}
-  .masthead .brand img {filter:drop-shadow(0 1px 6px rgba(37,187,255,.45))}
   .masthead .nav-bar .drawer-toggle {background:#192b48;border-color:#45648e}
 }
 
@@ -1615,5 +1612,16 @@ body {background-color:#050B18}
 @media(max-width:299px) {
   .dedicated-page .route-hero {
     padding-block-start:max(7.25rem,calc(env(safe-area-inset-top) + 6.75rem));
+  }
+}
+
+@media (max-width:1023px) and (prefers-reduced-motion:no-preference),
+       (hover:none) and (any-pointer:coarse) and (prefers-reduced-motion:no-preference) {
+  .opening-sequence {--opening-sequence-display:grid}
+  .opening-title > * {display:none}
+  .opening-title::before {
+    content:'';display:block;width:clamp(4.5rem,18vw,8rem);aspect-ratio:175 / 192;
+    background:url('./assets/summit-mark.png') center / contain no-repeat;
+    animation:mark-in .45s ease-out both;
   }
 }
