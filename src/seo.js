@@ -1,5 +1,5 @@
 import { informationPages, socialUrls } from './informationPages.js'
-import shareImage from './assets/scene-3.webp'
+import shareImage from './assets/summit-social-preview.jpg'
 
 export const siteOrigin = 'https://globalcreatorssummit.com'
 const siteName = 'Global Creators Summit'
@@ -15,6 +15,18 @@ const descriptions = {
   '/cookie-policy': 'Learn how the Global Creators Summit website uses cookies and local storage, and how you can manage your preferences.',
   '/accessibility': 'Read the Global Creators Summit accessibility statement and find out how to request assistance or report a website accessibility issue.',
   '/communication-policy': 'Find the official Global Creators Summit communication channels, expected response times and guidance for verifying messages.',
+}
+
+const socialDescriptions = {
+  '/': 'Explore the inaugural Global Creators Summit and learn how to become a Founding Participant.',
+  '/founding-participant': 'Check Founding Participant eligibility, see how selection works and preview the free pre-registration application.',
+  '/faq': 'Find answers about the summit, Founding Participant eligibility, selection and pre-registration.',
+  '/contact': 'Find official contacts for summit participation, partnerships, media, privacy and accessibility enquiries.',
+  '/privacy-policy': 'See how Global Creators Summit handles application data, communications and your privacy rights.',
+  '/terms-and-conditions': 'Read the terms for using the summit website and pre-registering as a Founding Participant.',
+  '/cookie-policy': 'See how the summit website uses cookies and local storage and how to manage your preferences.',
+  '/accessibility': 'Learn how to request accessibility assistance or report a website issue to Global Creators Summit.',
+  '/communication-policy': 'Find official summit channels, expected response times and guidance on verifying messages.',
 }
 
 const pageLabels = {
@@ -34,7 +46,7 @@ export function pageHead(path) {
   const image = siteOrigin + shareImage
   const label = pageLabels[path]
   const pageTitle = label ? label + ' | ' + siteTitle : siteTitle
-  const description = descriptions[path]
+  const socialDescription = socialDescriptions[path]
   const og = (property, content) => ['meta', { property: 'og:' + property, content }]
 
   const schema = path === '/'
@@ -63,21 +75,21 @@ export function pageHead(path) {
 
   return [
     title(pageTitle),
-    meta('description', description),
+    meta('description', descriptions[path]),
     ['link', { rel: 'canonical', href: url }],
     og('type', 'website'),
     og('site_name', siteName),
     og('url', url),
     og('title', pageTitle),
-    og('description', description),
+    og('description', socialDescription),
     og('image', image),
-    og('image:type', 'image/webp'),
-    og('image:width', '1920'),
-    og('image:height', '1080'),
+    og('image:type', 'image/jpeg'),
+    og('image:width', '1200'),
+    og('image:height', '630'),
     og('image:alt', 'Concept illustration of a Global Creators Summit billboard'),
     meta('twitter:card', 'summary_large_image'),
     meta('twitter:title', pageTitle),
-    meta('twitter:description', description),
+    meta('twitter:description', socialDescription),
     meta('twitter:image', image),
     meta('twitter:image:alt', 'Concept illustration of a Global Creators Summit billboard'),
     ['script', { type: 'application/ld+json' }, JSON.stringify(schema).replaceAll('<', '\\u003c')],
