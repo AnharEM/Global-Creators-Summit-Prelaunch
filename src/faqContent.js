@@ -31,7 +31,7 @@ export const faqEntries = [
     "General & Summit",
     "Can I express interest as a business or institution?",
     [
-      "See Business & Institutional Opportunities for the proposed ways to engage."
+      "See Exceptional Opportunities for the proposed ways to engage."
     ]
   ],
   [

@@ -15,8 +15,6 @@ const slides = [
   [lounge, mobileLounge, tabletLoungeBackdrop, 'Speaker lounge'],
   [billboard, mobileBillboard, tabletBillboard, 'Global Creators Summit billboard'],
 ]
-const heroTitle = content.hero.title.split(' ')
-const summit = heroTitle.pop()
 
 export default function Hero() {
   const [index, setIndex] = useState(0)
@@ -102,14 +100,12 @@ export default function Hero() {
         <div className="film-lines" aria-hidden="true">{slides.map(([src],i) => <i key={src} data-active={i === index} />)}</div>
       </div>
       <div className="hero-copy">
-        <p className="eyebrow">{content.footer.meta[0]}</p>
-        <h1 aria-label={`${content.hero.title} ${content.hero.year}`}>
-          {heroTitle.map(word => <span className="line-mask" key={word}><span>{word + ' '}</span></span>)}
-          <span className="line-mask hero-title-accent">
-            <span>{summit} {content.hero.year}</span>
-          </span>
+        <p className="eyebrow hero-edition">{content.footer.meta[0]}</p>
+        <h1 className="hero-title sr-only">
+          <span>{content.hero.title.slice(0, -' Summit'.length)} </span>
+          <span className="hero-title-accent">Summit {content.hero.year}</span>
         </h1>
-        <p className="tagline">{content.hero.tagline}</p>
+        <p className="tagline hero-tagline">{content.hero.tagline}</p>
         <div className="hero-actions"><a className="button magnet" href="#reserve"
           onPointerMove={event => {
             if (event.pointerType !== 'mouse' || matchMedia('(prefers-reduced-motion: reduce)').matches) return

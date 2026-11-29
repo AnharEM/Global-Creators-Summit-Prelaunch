@@ -4,14 +4,23 @@ import Footer from './components/Footer'
 import { informationPages, policySections, sourceLines } from './informationPages'
 import { updatePageHead } from './seo'
 
+const pageEntry = {
+  '/': '/src/Home.jsx',
+  '/founding-participant': '/src/components/ParticipantPage.jsx',
+  '/faq': '/src/components/KnowledgeBase.jsx',
+}
+const informationEntry = '/src/components/InformationPages.jsx'
+const loadComponent = import.meta.glob([
+  '/src/Home.jsx', '/src/components/{ParticipantPage,KnowledgeBase,InformationPages}.jsx',
+])
+const loadText = import.meta.glob('/pages/*.txt', {query:'?raw', import:'default'})
+
 const pages = {
-  '/': lazy(() => import('./Home')),
-  '/founding-participant': lazy(() => import('./components/ParticipantPage')),
-  '/faq': lazy(() => import('./components/KnowledgeBase')),
-  ...Object.fromEntries(Object.entries(informationPages).map(([path, {title, loadText}]) => [
+  ...Object.fromEntries(Object.entries(pageEntry).map(([route, entry]) => [route, lazy(loadComponent[entry])])),
+  ...Object.fromEntries(Object.entries(informationPages).map(([path, {title, source}]) => [
     path, lazy(async () => {
-      const [{ContactPage, PolicyPage}, {default: text}] = await Promise.all([
-        import('./components/InformationPages'), loadText(),
+      const [{ContactPage, PolicyPage}, text] = await Promise.all([
+        loadComponent[informationEntry](), loadText[source](),
       ])
       if (path === '/contact') {
         const lines = sourceLines(text)
@@ -23,6 +32,11 @@ const pages = {
   ])),
 }
 export const pagePaths = Object.keys(pages)
+
+export function pageModules(route) {
+  const source = informationPages[route]?.source
+  return source ? [informationEntry, source + '?raw'] : [pageEntry[route] ?? pageEntry['/']]
+}
 
 export function currentRoute() {
   return window.location.pathname.replace(/\/$/, '') || '/'
@@ -102,10 +116,13 @@ export default function App({ initialRoute } = {}) {
     if (next.pathname === route) {
       nextLocation.current = null
       startTransition(() => setRoute(route))
-      if (next.hash) return
+      const anchor = next.hash && document.getElementById(next.hash.slice(1))
+      if (next.hash && !anchor) return
       event.preventDefault()
+      smoothReset.current = false
       if (next.href !== window.location.href) window.history.pushState(null, '', next.href)
-      window.scrollTo({top:0, behavior:'instant'})
+      if (anchor) anchor.scrollIntoView({behavior:'instant'})
+      else window.scrollTo({top:0, behavior:'instant'})
       return
     }
     event.preventDefault()

@@ -22,10 +22,14 @@ export function createAtmosphere(element) {
   scene.add(lattice)
   element.append(renderer.domElement)
   let visible = false, frame = 0, cursorX = 0, cursorY = 0
+  let canvasWidth = 0, canvasHeight = 0
+  let pointerX, pointerY
 
   function resize() {
     const { clientWidth: width, clientHeight: height } = element
-    if (!width || !height) return
+    if (!width || !height || (width === canvasWidth && height === canvasHeight)) return
+    canvasWidth = width
+    canvasHeight = height
     renderer.setSize(width, height, false)
     camera.aspect = width / height
     camera.updateProjectionMatrix()
@@ -33,7 +37,13 @@ export function createAtmosphere(element) {
 
   function render(time) {
     if (!visible) return
-    const progress = (innerHeight - element.getBoundingClientRect().top) / (innerHeight + element.clientHeight)
+    const bounds = element.getBoundingClientRect()
+    if (pointerX !== undefined && bounds.width && bounds.height) {
+      cursorX = Math.max(-1, Math.min(1, 2 * (pointerX - bounds.left) / bounds.width - 1))
+      cursorY = Math.max(-1, Math.min(1, 2 * (pointerY - bounds.top) / bounds.height - 1))
+    }
+    pointerX = undefined
+    const progress = (innerHeight - bounds.top) / (innerHeight + canvasHeight)
     lattice.rotation.x += (cursorY * .44 + progress * .45 - lattice.rotation.x) * .06
     lattice.rotation.y += (cursorX * .6 + progress * 1.6 + Math.sin(time / 3100) * .42 - lattice.rotation.y) * .055
     lattice.rotation.z = -.27 + progress * .38
@@ -42,9 +52,8 @@ export function createAtmosphere(element) {
   }
 
   function pointer(event) {
-    const bounds = element.getBoundingClientRect()
-    cursorX = Math.max(-1, Math.min(1, 2 * (event.clientX - bounds.left) / bounds.width - 1))
-    cursorY = Math.max(-1, Math.min(1, 2 * (event.clientY - bounds.top) / bounds.height - 1))
+    pointerX = event.clientX
+    pointerY = event.clientY
   }
   const sizing = new ResizeObserver(resize)
   sizing.observe(element)
@@ -59,6 +68,7 @@ export function createAtmosphere(element) {
     } else {
       window.removeEventListener('pointermove',pointer)
       cancelAnimationFrame(frame)
+      pointerX = undefined
     }
   }
   return {

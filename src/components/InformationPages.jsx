@@ -1,5 +1,6 @@
+import { formsConnected, requestFailed, sendForm } from '../formSubmission'
 import { useEffect, useRef, useState } from 'react'
-import { ArrowRight, ArrowUpRight, Check, ChevronDown, Globe2, Mail, Phone, ShieldCheck } from 'lucide-react'
+import { ArrowUpRight, Check, ChevronDown, Mail, Phone, ShieldCheck } from 'lucide-react'
 import { socialUrls } from '../informationPages'
 
 const connections = /(\b[\w.+-]+@[\w.-]+\.[a-z]{2,}\b|\+\d{1,3}(?:-\d{2,}){2,})/gi
@@ -100,24 +101,51 @@ export function ContactPage({ lines }) {
   })
   const [category,setCategory] = useState(categories[0].title)
   const [message,setMessage] = useState('')
+  const [status,setStatus] = useState('')
+  const [sending,setSending] = useState(false)
   const [preview,setPreview] = useState(null)
   const [error,setError] = useState(false)
   const messageField = useRef(null)
   const limit = 3000
 
   function chooseCategory(title) {
+    if (sending) return
+    setStatus('')
     setCategory(title)
     setPreview(null)
   }
 
-  function previewMessage(event) {
+  async function submitMessage(event) {
     event.preventDefault()
+    if (sending) return
+    setStatus('')
     if (!message.trim()) {
       setError(true)
       messageField.current.focus()
       return
     }
-    setPreview({category, message})
+    if (!formsConnected) {
+      setPreview({category, message})
+      return
+    }
+    const form = event.currentTarget
+    const email = form.elements.email
+    if (!email.validity.valid) {
+      setStatus('Enter a valid email address so we can reply.')
+      email.focus()
+      return
+    }
+    setSending(true)
+    try {
+      await sendForm('contact', { category: category.slice(0, -1), email: email.value, message })
+      form.reset()
+      setMessage('')
+      setStatus('Your inquiry has been received.')
+    } catch {
+      setStatus(requestFailed)
+    } finally {
+      setSending(false)
+    }
   }
 
   return <div className="dedicated-page information-page contact-page">
@@ -125,7 +153,7 @@ export function ContactPage({ lines }) {
       <div className="contact-opening">
         <div className="contact-intro">
           {lines.slice(1,3).map(line => <p key={line} className="lead">{line}</p>)}
-          <a className="route-link" href="#enquiry">Preview an enquiry <ArrowUpRight size={17} aria-hidden="true" /></a>
+          <a className="route-link" href="#enquiry">Submit an Inquiry <ArrowUpRight size={17} aria-hidden="true" /></a>
         </div>
         <section className="contact-direct" aria-labelledby="contact-direct-title">
           <h2 id="contact-direct-title">Contact us directly</h2>
@@ -153,22 +181,27 @@ export function ContactPage({ lines }) {
           </div>
         </section>
         <section className="route-card information-card contact-form">
-          <h2>Message preview</h2>
-          <p>Preview your enquiry here. The form does not send your message.</p>
-          <form onSubmit={previewMessage} noValidate>
+          <h2>{formsConnected ? 'Send an enquiry' : 'Message preview'}</h2>
+          {!formsConnected && <p>Online enquiries are unavailable in this preview.</p>}
+          <form onSubmit={submitMessage} noValidate>
             <label htmlFor="contact-category">Enquiry category</label>
-            <select id="contact-category" value={category} onChange={event => chooseCategory(event.target.value)}>
+            <select id="contact-category" value={category} disabled={sending} onChange={event => chooseCategory(event.target.value)}>
               {categories.map(item => <option key={item.title} value={item.title}>{item.title.slice(0,-1)}</option>)}
             </select>
+            {formsConnected && <>
+              <label htmlFor="contact-email">Email address</label>
+              <input id="contact-email" name="email" type="email" autoComplete="email" required maxLength={254} disabled={sending} />
+            </>}
             <label htmlFor="contact-message">Message</label>
-            <textarea ref={messageField} id="contact-message" name="message" value={message} required rows={6} maxLength={limit}
+            <textarea ref={messageField} id="contact-message" name="message" value={message} disabled={sending} required rows={6} maxLength={limit}
               aria-invalid={error || undefined} aria-describedby={error ? 'contact-error contact-count' : 'contact-count'}
               onChange={event => {setMessage(event.target.value);setPreview(null);if (error) setError(false)}} />
             <small id="contact-count">{limit - message.length} characters remaining</small>
-            {error && <p className="contact-error" id="contact-error">Enter a message to preview your enquiry.</p>}
-            <button className="button" type="submit">Preview message</button>
+            {error && <p className="contact-error" id="contact-error">Enter a message.</p>}
+            <button className="button" type="submit" disabled={sending}>{sending ? 'Sending…' : formsConnected ? 'Send message' : 'Preview message'}</button>
           </form>
           <div role="status">
+            {status && <p>{status}</p>}
             {preview && <div className="contact-preview"><strong>{preview.category}</strong><p>{preview.message}</p></div>}
           </div>
         </section>
@@ -184,10 +217,6 @@ export function ContactPage({ lines }) {
           )}
         </div>
         <div className="contact-social-panel">
-          <a href="/" className="contact-official-link">
-            <Globe2 size={20} aria-hidden="true" /><span>{lines[websiteIndex]}</span>
-            <ArrowRight size={17} aria-hidden="true" />
-          </a>
           <h3>{lines[websiteIndex+1]}</h3>
           <p className="contact-handle">{lines[websiteIndex+2]}</p>
           <ul className="contact-socials">

@@ -5,11 +5,17 @@ import { build } from 'vite'
 
 export function prerenderPages() {
   let config
+  let chunks
   return {
     name: 'prerender-pages',
     apply: (_, { command, isSsrBuild }) => command === 'build' && !isSsrBuild,
     configResolved(resolvedConfig) {
       config = resolvedConfig
+    },
+    generateBundle(_, bundle) {
+      chunks = new Map(Object.values(bundle)
+        .filter(asset => asset.type === 'chunk')
+        .map(chunk => [chunk.fileName, chunk]))
     },
     async closeBundle() {
       if (!config.build.write) return
@@ -30,11 +36,29 @@ export function prerenderPages() {
           logLevel: 'warn',
           build: { ssr: 'src/prerender.jsx', outDir: serverOutput, copyPublicDir: false },
         })
-        const { renderPage, pagePaths, siteOrigin } = await import(pathToFileURL(resolve(serverOutput, 'prerender.mjs')).href)
+        const { renderPage, pageModules, pagePaths, siteOrigin } = await import(pathToFileURL(resolve(serverOutput, 'prerender.mjs')).href)
+        const entries = new Map([...chunks.values()].map(chunk => [chunk.facadeModuleId, chunk.fileName]))
         for (const path of [...pagePaths, '/404']) {
           const { head, body } = await renderPage(path)
+          const preload = new Set()
+          function addChunk(filename) {
+            const chunk = chunks.get(filename)
+            if (!chunk || chunk.isEntry || preload.has(filename)) return
+            preload.add(filename)
+            chunk.imports.forEach(addChunk)
+          }
+          if (config.build.modulePreload !== false) {
+            for (const module of pageModules(path)) {
+              const filename = entries.get(resolve(config.root, '.' + module))
+              if (!filename) throw new Error('Missing page chunk for ' + module)
+              addChunk(filename)
+            }
+          }
+          const hints = [...preload].map(file =>
+            '<link rel="modulepreload" crossorigin href="' + encodeURI(config.base + file).replaceAll('&', '&amp;') + '">',
+          )
           const html = template
-            .replace(/<title data-seo>.*?<\/title>/, () => head)
+            .replace(/<title data-seo>.*?<\/title>/, () => [head, ...hints].join('\n    '))
             .replace('<div id="root"></div>', () => '<div id="root" data-prerendered="' + path + '">' + body + '</div>')
           await writeFile(resolve(output, path === '/' ? 'index.html' : path.slice(1) + '.html'), html)
         }

@@ -14,7 +14,6 @@ export function Scale() {
       <section id="scale" className="scale" tabIndex={-1} aria-labelledby="scale-title">
         <div className="shell">
           <h2 className="eyebrow" id="scale-title">{scale.label}</h2>
-          <p className="scale-location">{scale.location} <span>· {scale.note}</span></p>
           <dl className="stats grid grid-cols-2 lg:grid-cols-4">
             {scale.stats.map(([value, label]) => (
               <div key={value}>

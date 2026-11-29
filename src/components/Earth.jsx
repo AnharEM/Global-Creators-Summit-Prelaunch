@@ -9,11 +9,16 @@ export default function Earth() {
     const el = globe.current
     const reduced = matchMedia('(prefers-reduced-motion: reduce)')
     let yaw = -32, pitch = -18, pointer = null, frame = 0, visible = false
-    let drawGlobe, disposed = false, loading = false
+    let drawGlobe, worker, disposed = false, loading = false, drawing = false
     let lastYaw, lastPitch
 
+    function applyPaths([land, meridians]) {
+      coast.current.setAttribute('d', land)
+      grid.current.setAttribute('d', meridians)
+    }
     function paint() {
       frame = 0
+      if (!visible || drawing) return
       let heading = yaw
       if (!reduced.matches) {
         const bounds = el.getBoundingClientRect()
@@ -21,24 +26,49 @@ export default function Earth() {
         heading += (progress - .5) * 100
       }
       if (heading === lastYaw && pitch === lastPitch) return
-      drawGlobe(heading, pitch)
       lastYaw = heading
       lastPitch = pitch
+      drawGlobe(heading, pitch)
     }
     function schedule() {
-      if (visible && drawGlobe && !frame) frame = requestAnimationFrame(paint)
+      if (visible && drawGlobe && !drawing && !frame) frame = requestAnimationFrame(paint)
     }
     function onScroll() {
       if (!reduced.matches) schedule()
     }
+    function fallback() {
+      worker?.terminate()
+      worker = null
+      drawGlobe = null
+      lastYaw = undefined
+      drawing = false
+      import('./drawGlobe').then(({ createGlobePaths }) => {
+        if (disposed) return
+        const paths = createGlobePaths()
+        drawGlobe = (yaw, pitch) => applyPaths(paths(yaw, pitch))
+        schedule()
+      }).catch(() => { loading = false })
+    }
     function prepare() {
       if (loading) return
       loading = true
-      import('./drawGlobe').then(({ createGlobeDrawer }) => {
-        if (disposed) return
-        drawGlobe = createGlobeDrawer(coast.current, grid.current)
-        schedule()
-      }).catch(() => { loading = false })
+      try {
+        worker = new Worker(new URL('./globe.worker.js', import.meta.url), {type:'module'})
+        worker.onmessage = ({ data }) => {
+          if (disposed) return
+          drawing = false
+          if (visible) applyPaths(data)
+          else lastYaw = undefined
+          schedule()
+        }
+        worker.onerror = fallback
+        drawGlobe = (yaw, pitch) => {
+          drawing = true
+          worker.postMessage([yaw, pitch])
+        }
+      } catch {
+        fallback()
+      }
     }
     function down(e) {
       pointer = [e.clientX, e.clientY]
@@ -86,6 +116,7 @@ export default function Earth() {
       preload.disconnect()
       observer.disconnect()
       cancelAnimationFrame(frame)
+      worker?.terminate()
       window.removeEventListener('scroll',onScroll)
       window.removeEventListener('resize',schedule)
       reduced.removeEventListener('change',schedule)

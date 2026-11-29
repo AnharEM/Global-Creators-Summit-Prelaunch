@@ -178,7 +178,7 @@ export function Experience() {
         <SectionIntro info={partners} id="partners-title" />
         <EditorialSteps items={partners.items} />
         <p className="route-note">{partners.note}</p>
-        <a className="route-secondary" href="#reserve">Reserve your interest</a>
+        <a className="route-secondary" href="/contact">Let's Connect</a>
       </div></section>
     </>
   )

@@ -1,6 +1,6 @@
 export const homeReference = {
   "founding": {
-    "label": "An exclusive inaugural edition opportunity",
+    "label": "An Exclusive Opportunity",
     "title": "History has only one first edition. Be part of it.",
     "accent": "Be part of it.",
     "lead": "Become a Founding Participant of the Global Creators Summit. Make your name part of its global journey.",
@@ -232,7 +232,7 @@ export const homeReference = {
     "note": ""
   },
   "partners": {
-    "label": "Business & institutional opportunities",
+    "label": "Exceptional Opportunities",
     "title": "Build with GCS.",
     "accent": "GCS.",
     "lead": "Brands, platforms, exhibitors, investors, academic institutions and public bodies can explore roles in the developing summit ecosystem.",
@@ -259,18 +259,18 @@ export const homeReference = {
     "accent": "beyond one city.",
     "lead": "The ambition is to grow GCS into a recurring international event, with future editions in different markets as the platform develops.",
     "body": [
-      "Regional forums, research, creator communities, awards and media initiatives are possible extensions beyond the annual summit."
+      "Beyond the annual summit, regional forums, research initiatives, creator communities, awards and media ventures are also being developed as part of the GCS ecosystem."
     ],
     "items": [],
     "note": "",
     "stats": [
       [
         "50+",
-        "Countries targeted in the longer term"
+        "Targeted country representation by the third edition"
       ],
       [
         "15000 - 20000",
-        "Participants envisaged, subject to growth and execution"
+        "Projected participation by the fifth edition"
       ]
     ]
   },
@@ -306,7 +306,7 @@ export const homeReference = {
       [
         "Can I express interest as a business or institution?",
         [
-          "See Business & Institutional Opportunities for the proposed ways to engage."
+          "See Exceptional Opportunities for the proposed ways to engage."
         ]
       ],
       [
@@ -344,13 +344,10 @@ export const homeReference = {
         "Planned summit format"
       ],
       [
-        "One Stage",
-        "A connected international platform"
+        "In 2027",
+        "Host Destination & Date To Be Confirmed"
       ]
     ],
-    "label": "Launch edition ambition",
-    "location": "Kerala / Goa, India",
-    "note": "Host destination under discussion",
-    "date": "Dates to be announced"
+    "label": "Launch edition ambition"
   }
 }

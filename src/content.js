@@ -3,9 +3,9 @@ export const content = {
     title: "Global Creators Summit",
     year: "2027",
     tagline: "Shaping the Responsible Economy",
-    cta: "Join Early",
+    cta: "Get summit updates",
   },
-  "brand": "PRELAUNCH WEBSITE",
+  "brand": "Prelaunch Website",
   "nav": [
     [
       "Scale",
@@ -81,46 +81,20 @@ export const content = {
     "accent": "first chapter.",
     "lead": "The inaugural edition can recognise eligible attendees as Founding Participants, creating a permanent connection to the beginning of GCS.",
     "benefits": [
-      "✓Exclusive profile page on GlobalCreatorsSummit.com",
+      "✓Your Profile on GlobalCreatorsSummit.com",
       "✓Founding Participant recognition",
-      "✓Physical memento linked to the inaugural edition",
+      "✓Founding participant memento",
       "✓Founding registry inclusion",
-      "✓Early access to official summit updates and selected opportunities"
+      "✓Special entry discounts until edition 3"
     ]
   },
   "form": {
-    "label": "Reserve your interest",
+    "label": "Stay Connected. Stay Informed.",
     "fields": [
-      [
-        "Full name",
-        "Your name",
-        "text"
-      ],
-      [
-        "Email",
-        "name@example.com",
-        "email"
-      ],
-      [
-        "Country",
-        "Country",
-        "text"
-      ],
-      [
-        "I am joining as",
-        null,
-        "select"
-      ],
-      [
-        "Primary interest",
-        "Your primary interest",
-        "text"
-      ],
-      [
-        "Social profile",
-        "Profile link",
-        "url"
-      ]
+      ["Full Name", "Your full name", "text"],
+      ["Email Address", "name@example.com", "email"],
+      ["Country", "Your country", "text"],
+      ["I am interested as", "Select your category", "select"]
     ],
     "roles": [
       "Creator",
@@ -130,9 +104,9 @@ export const content = {
       "Institution",
       "Other"
     ],
-    "submit": "Reserve my interest",
-    "note": "No payment is required at this stage. Final participation details will be announced after the launch location and dates are confirmed.",
-    "preview": "Review version: form submission will be connected before public launch."
+    "submit": "Keep Me Updated",
+    "note": "Be among the first to receive official announcements, summit updates, programme details and exclusive opportunities from Global Creators Summit.",
+    "preview": "Subscriptions are unavailable in this preview. Your details have not been sent."
   },
   "concept": {
     "label": "The concept",
@@ -286,8 +260,8 @@ export const content = {
         "The three day format allows the programme to move through Spark, Build and Share, combining keynotes, workshops, demonstrations, networking, collaboration and recognition."
       ],
       [
-        "How can I join early?",
-        "Creators, brands, partners and other interested participants can register their interest through the prelaunch website. No payment is required at this stage. Final participation options will be announced after the launch destination and dates are confirmed."
+        "How can I receive summit updates?",
+        "Use the updates form to subscribe to official announcements from Global Creators Summit."
       ]
     ]
   },

@@ -22,20 +22,41 @@ export default function Navbar({ route }) {
   const desktopLinks = route === '/founding-participant' ? participantLinks : route === '/faq' || informationPages[route] ? faqLinks : links
   useEffect(() => {
     const sections = desktopLinks.filter(([,href]) => href.startsWith(route + '#'))
-      .map(([,href]) => document.getElementById(href.split('#')[1]))
+      .map(([,href]) => document.getElementById(href.split('#')[1])).filter(Boolean)
+    const application = route === '/founding-participant' ? document.getElementById('apply') : null
+    if (application) sections.push(application)
+    let frame = 0
+    let previousCompact, previousSection
     function update() {
-      setCompact(window.scrollY > 72)
-      const current = sections.filter(el => el && el.getBoundingClientRect().top < innerHeight * .42).at(-1)
-      setActive(current ? '#' + current.id : '')
+      frame = 0
+      const isCompact = window.scrollY > 72
+      const threshold = innerHeight * .42
+      const current = sections.findLast(section => section.getBoundingClientRect().top < threshold) ?? null
+      if (previousCompact !== isCompact) {
+        previousCompact = isCompact
+        setCompact(isCompact)
+      }
+      if (previousSection !== current) {
+        previousSection = current
+        setActive(current ? '#' + current.id : '')
+      }
     }
     const desktop = matchMedia('(min-width:1024px)')
-    function resize() { if (desktop.matches) dialog.current?.close() }
-    setActive('')
+    function schedule() {
+      if (!frame) frame = requestAnimationFrame(update)
+    }
+    function resize() {
+      if (desktop.matches) dialog.current?.close()
+      schedule()
+    }
     update()
-    window.addEventListener('scroll',update,{passive:true})
+    window.addEventListener('scroll',schedule,{passive:true})
+    window.addEventListener('resize',schedule)
     desktop.addEventListener('change',resize)
     return () => {
-      window.removeEventListener('scroll',update)
+      cancelAnimationFrame(frame)
+      window.removeEventListener('scroll',schedule)
+      window.removeEventListener('resize',schedule)
       desktop.removeEventListener('change',resize)
       delete document.documentElement.dataset.menuOpen
     }
@@ -49,9 +70,10 @@ export default function Navbar({ route }) {
   return (
     <header className="masthead" data-route={route} data-compact={compact}>
       <div className="nav-bar">
-        <a className="brand" href="/"><img src={logo} width="35" height="38" alt="" /><span>Global Creators Summit<small>{content.brand}</small></span></a>
+        <a className="brand" href="/"><img src={logo} width="35" height="38" alt="" /><span><span className="brand-name">GLOBAL CREATORS SUMMIT</span><small>{content.brand}</small></span></a>
         <nav className="desktop-nav" aria-label="Primary">{desktopLinks.map(([label, href]) => <a href={href} key={href} aria-current={route === href && (route !== '/' || !active) ? 'page' : active && route + active === href ? 'location' : undefined}>{label}</a>)}</nav>
         <a className="button nav-join" href={route === '/founding-participant' ? '#apply' : '/founding-participant'}
+          aria-current={active === '#apply' ? 'location' : undefined}
           aria-label={route === '/founding-participant' ? 'Start application' : 'Preregister'}>
           <span className="nav-join-full">{route === '/founding-participant' ? 'Start application' : 'Preregister'}</span>
           <span className="nav-join-short" aria-hidden="true">{route === '/founding-participant' ? 'Apply' : 'Join'}</span>

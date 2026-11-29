@@ -25,23 +25,26 @@ export default function ParticipantPage() {
   const { home, benefits, eligibility, selection, questions } = participantReference
   return <div className="dedicated-page participant-page">
     <section className="route-hero participant-intro">
-      <Atmosphere className="hero-atmosphere" />
       <div className="shell participant-hero">
-        <div>
+        <Trophy className="route-trophy" loading="eager">
+          <Atmosphere className="trophy-atmosphere" />
+        </Trophy>
+        <div className="participant-hero-copy">
           <Breadcrumb current="Founding Participant" />
           <p className="eyebrow">{home.label}</p>
           <h1>{home.title.slice(0,-home.accent.length)}<em>{home.accent}</em></h1>
           <p className="lead">{home.lead}</p><p className="route-fee">{home.fee}</p>
           <div className="route-actions"><a className="button" href="#apply">{home.links[0]}</a><a className="route-secondary" href="#benefits">{home.links[1]}</a></div>
-          <p className="route-note">{home.micro}</p>
+          <p className="route-note participant-hero-note">{home.micro}</p>
         </div>
-        <Trophy className="route-trophy" />
       </div>
     </section>
+    <aside className="participant-recognition-note" aria-label="Selection and recognition">
+      <p className="shell">{home.micro}</p>
+    </aside>
     <section id="benefits" className="section"><div className="shell">
       <SectionIntro id="benefits-title" info={benefits} />
       <RecognitionCards items={benefits.items} />
-      <p className="route-note">{benefits.note}</p>
     </div></section>
     <section id="eligibility" className="section"><div className="shell split">
       <div><SectionIntro id="eligibility-title" info={eligibility} />{eligibility.body.map(text => <p className="route-note" key={text}>{text}</p>)}</div>

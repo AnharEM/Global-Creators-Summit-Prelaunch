@@ -37,6 +37,8 @@ export function startMotion(root, resetScroll = false) {
       const finePointer = matchMedia('(hover: hover) and (pointer: fine)').matches
       let hovered
       let moveX, moveY
+      let pointerFrame = 0
+      let latestPointer
       function resetPointer() {
         if (!hovered) return
         moveX.tween.kill()
@@ -44,8 +46,9 @@ export function startMotion(root, resetScroll = false) {
         gsap.to(hovered, {x:0,y:0,duration:.5,ease:'power3.out',clearProps:'transform',overwrite:true})
         hovered = null
       }
-      function pointer(event) {
-        if (event.pointerType !== 'mouse' || !(event.target instanceof Element)) return
+      function updatePointer() {
+        pointerFrame = 0
+        const event = latestPointer
         const target = event.target.closest('[data-spotlight], .route-secondary, .button:not(.magnet)')
         const button = target?.matches('.button,.route-secondary') ? target : null
         if (button !== hovered) resetPointer()
@@ -65,9 +68,19 @@ export function startMotion(root, resetScroll = false) {
         moveX((x-.5)*9)
         moveY((y-.5)*7)
       }
+      function pointer(event) {
+        if (event.pointerType !== 'mouse' || !(event.target instanceof Element)) return
+        latestPointer = event
+        if (!pointerFrame) pointerFrame = requestAnimationFrame(updatePointer)
+      }
+      function leavePointer() {
+        cancelAnimationFrame(pointerFrame)
+        pointerFrame = 0
+        resetPointer()
+      }
       if (finePointer) {
         document.addEventListener('pointermove',pointer,{passive:true})
-        document.addEventListener('pointerleave',resetPointer)
+        document.addEventListener('pointerleave',leavePointer)
       }
       let removeTilt
       if (root.querySelector('.hero')) {
@@ -80,13 +93,34 @@ export function startMotion(root, resetScroll = false) {
       }
       const trophyStage = root.querySelector('.trophy-stage')
       if (trophyStage) {
+        const memento = trophyStage.closest('.memento')
+        const hero = memento.closest('.participant-intro')
+        const [from, to] = hero ? [1, 0] : [0, 1]
+        const imageStates = [
+          {yPercent:18, rotationY:-24, rotationZ:-5, scale:.8, opacity:.18},
+          {yPercent:0, rotationY:0, rotationZ:0, scale:1, opacity:1},
+        ]
+        const orbitStates = [
+          {rotationZ:-32, scale:.65, opacity:0},
+          {rotationZ:0, scale:1, opacity:1},
+        ]
         const trophy = gsap.timeline({defaults:{ease:'none'}, scrollTrigger:{
-          trigger:'.memento', start:'top 98%', end:'center 46%', scrub:.45,
+          trigger:hero || memento,
+          endTrigger:memento,
+          start:hero ? 'top top' : 'top 98%',
+          end:hero ? 'bottom 18%' : 'bottom 12%',
+          scrub:.45,
         }})
-        trophy.fromTo('.memento img', {yPercent:18, rotationY:-24, rotationZ:-5, scale:.8, opacity:.18},
-          {yPercent:0, rotationY:0, rotationZ:0, scale:1, opacity:1}, 0)
-        trophy.fromTo('.trophy-orbits', {rotationZ:-32, scale:.65, opacity:0},
-          {rotationZ:0, scale:1, opacity:1}, 0)
+        const image = trophyStage.querySelector('img')
+        const orbits = memento.querySelector('.trophy-orbits')
+        trophy.fromTo(image, imageStates[from], imageStates[to], 0)
+        trophy.fromTo(orbits, orbitStates[from], orbitStates[to], 0)
+        const atmosphere = memento.querySelector('.trophy-atmosphere')
+        if (!hero) {
+          trophy.to(image, {...imageStates[0], yPercent:-12, rotationY:18}, .65)
+          trophy.to(orbits, orbitStates[0], .65)
+        }
+        if (atmosphere) trophy.to(atmosphere, {scale:.8, opacity:0}, hero ? 0 : .65)
         const tiltLayer = trophyStage.querySelector('.trophy-angle')
         const tiltX = gsap.quickTo(tiltLayer, 'rotationX', {duration:.65, ease:'power3.out'})
         const tiltY = gsap.quickTo(tiltLayer, 'rotationY', {duration:.65, ease:'power3.out'})
@@ -116,7 +150,6 @@ export function startMotion(root, resetScroll = false) {
           scrollTrigger:{trigger:'#scale',start:'top 80%',once:true},
         })
         launchReveal
-          .from('#scale .scale-location', {x:-16,opacity:.35,duration:.55,ease:'power3.out'}, 0)
           .from(launchMetrics.children, {'--metric-line':0,duration:.55,stagger:.13,ease:'power3.out'}, .12)
           .from(launchMetrics.querySelectorAll('dt'), {
             clipPath:'inset(100% -12% 0 0)',y:16,opacity:.45,duration:.8,stagger:.13,ease:'power4.out',
@@ -161,7 +194,8 @@ export function startMotion(root, resetScroll = false) {
 
       return () => {
         document.removeEventListener('pointermove',pointer)
-        document.removeEventListener('pointerleave',resetPointer)
+        document.removeEventListener('pointerleave',leavePointer)
+        cancelAnimationFrame(pointerFrame)
         if (hovered) {
           moveX.tween.kill()
           moveY.tween.kill()

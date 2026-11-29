@@ -82,7 +82,7 @@ export default function KnowledgeBase() {
         {!matching.length && <p className="route-card">No questions match. Try a different keyword or category.</p>}
       </div>
       <section className="route-card route-callout">
-        <h2>Still have questions?</h2><a className="button" href="/founding-participant">Explore Founding Participant →</a>
+        <h2>Still have questions?</h2><a className="button" href="/contact">Let's Connect</a>
       </section>
     </div>
   </div>

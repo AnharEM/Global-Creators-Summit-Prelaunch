@@ -2,16 +2,19 @@ import { useState } from 'react'
 import { ChevronDown } from 'lucide-react'
 import { applicationSteps, participantReference } from '../participantContent'
 
+import { formsConnected, requestFailed, sendForm } from '../formSubmission'
+
 const progressLabels = ['Personal profile', 'Creator profile', 'Final application']
 const autocomplete = { fullname:'name', country:'country-name', city:'address-level2', email:'email', whatsapp:'tel' }
 const disciplinedOptions = ['Video & Film','Art & Design','Music & Sound','Writing & Podcasts','Business of Creating','Social & Short Video','AI & New Tech','Gaming & Interactive Media']
-const disclaimer = '* Required fields. No documents, passwords or sensitive identification numbers are requested in this preview. Final terms and the privacy notice must be published before live registration.'
 
 export default function ParticipantForm() {
   const [step, setStep] = useState(0)
   const [values, setValues] = useState({})
   const [errors, setErrors] = useState({})
   const [complete, setComplete] = useState(false)
+  const [sending, setSending] = useState(false)
+  const [status, setStatus] = useState('')
   const current = applicationSteps[step]
 
   function move(index) {
@@ -20,12 +23,14 @@ export default function ParticipantForm() {
     requestAnimationFrame(() => {
       const legend = document.getElementById('application-legend')
       legend?.focus({preventScroll:true})
-      legend?.scrollIntoView({block:'start'})
+      legend?.scrollIntoView({block:'start', behavior:'instant'})
     })
   }
 
-  function submit(event) {
+  async function submit(event) {
     event.preventDefault()
+    if (sending) return
+    setStatus('')
     const problems = {}
     for (const field of event.currentTarget.querySelectorAll('input,select,textarea')) {
       if (field.validity.valueMissing || (field.required && field.type !== 'checkbox' && !field.value.trim())) {
@@ -49,6 +54,17 @@ export default function ParticipantForm() {
     } else if (step < applicationSteps.length - 1) {
       move(step + 1)
     } else {
+      if (formsConnected) {
+        setSending(true)
+        try {
+          await sendForm('participant', values)
+        } catch {
+          setStatus(requestFailed)
+          return
+        } finally {
+          setSending(false)
+        }
+      }
       setValues({})
       setComplete(true)
       requestAnimationFrame(() => document.getElementById('application-confirmation')?.focus())
@@ -89,17 +105,16 @@ export default function ParticipantForm() {
           <p>{participantReference.apply.lead}</p>
         </div>
         <div className="reserve-entry">
-        <p className="preview-notice">{participantReference.apply.banner}</p>
         <ol className="application-progress" aria-label="Application progress">
           {progressLabels.map((label, index) => <li key={label} data-reached={index <= step} aria-current={index === step && !complete ? 'step' : undefined}>
             <span>0{index + 1}</span> {label}
           </li>)}
         </ol>
         {complete ? (
-          <p role="status" tabIndex={-1} id="application-confirmation" className="preview-notice">Preview complete. No information has been sent or stored. Live registration is not connected.</p>
+          <p role="status" tabIndex={-1} id="application-confirmation" className="preview-notice">{formsConnected ? 'Your Founding Participant application has been received.' : 'Preview complete. Live registration is unavailable.'}</p>
         ) : (
           <form noValidate autoComplete="off" onSubmit={submit}>
-            <fieldset key={step} className="application-step">
+            <fieldset key={step} className="application-step" disabled={sending}>
               <legend id="application-legend" tabIndex={-1}>{current.title}</legend>
               <p>{current.lead}</p>
               <div className="application-fields">
@@ -126,12 +141,12 @@ export default function ParticipantForm() {
               </div>
             </fieldset>
             <div className="route-actions">
-              {step > 0 && <button className="route-secondary" type="button" onClick={() => move(step - 1)}>Back</button>}
-              <button className="button" type="submit">{step === 2 ? 'Preview application' : 'Continue →'}</button>
+              {step > 0 && <button className="route-secondary" type="button" disabled={sending} onClick={() => move(step - 1)}>Back</button>}
+              <button className="button" type="submit" disabled={sending}>{sending ? 'Sending…' : step < applicationSteps.length - 1 ? 'Continue →' : formsConnected ? 'Submit application' : 'Preview application'}</button>
             </div>
+            <p className="form-status" role="status">{status}</p>
           </form>
         )}
-        <p className="application-disclaimer">{disclaimer}</p>
         </div>
       </div>
     </div>

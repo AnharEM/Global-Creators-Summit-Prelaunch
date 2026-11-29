@@ -1,6 +1,6 @@
 export const participantReference = {
   "home": {
-    "label": "Global Creators Summit · Inaugural Edition 2027",
+    "label": "MAKE YOUR IDENTITY STAND OUT",
     "title": "History has only one first edition. Be part of it.",
     "accent": "Be part of it.",
     "lead": "Become a Founding Participant. Make your name part of the Global Creators Summit journey.",
@@ -33,8 +33,7 @@ export const participantReference = {
         "Exclusive commemorative memento",
         "A physical token of recognition for eligible Founding Participants."
       ]
-    ],
-    "note": "Early access to official updates and selected opportunities is also planned. The memento shown is a concept; final production details will be confirmed."
+    ]
   },
   "eligibility": {
     "label": "Who can apply?",
@@ -91,15 +90,14 @@ export const participantReference = {
     "label": "Preregistration",
     "title": "Start your application.",
     "accent": "application.",
-    "lead": "No preregistration fee. Complete your creator profile for consideration when applications open.",
+    "lead": "There is no fee to apply for Founding Participant consideration. You will be notified of your selection status via email and WhatsApp at least 30 days before the Global Creators Summit.",
     "body": [
       "Tell us who you are. Birthday greetings are optional.",
       "Describe your creative approach, background and public work.",
       "Tell us why you wish to join the founding generation."
     ],
     "items": [],
-    "note": "JavaScript is disabled. All sections are visible for review. No data can be submitted.",
-    "banner": "Review version only: This form is a preview. It does not transmit, submit or store personal information. Please use sample details for testing."
+    "note": "JavaScript is disabled. All sections are visible for review. No data can be submitted."
   },
   "questions": {
     "label": "Frequently asked questions",

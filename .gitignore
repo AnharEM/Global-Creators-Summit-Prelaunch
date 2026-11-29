@@ -15,3 +15,6 @@ dist/
 *.p12
 *.pfx
 npm-debug.log*
+
+# Public Vite build settings. Keep credentials in ignored local files.
+!.env.production

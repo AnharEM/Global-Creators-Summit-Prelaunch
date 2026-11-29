@@ -1,10 +1,10 @@
 export const informationPages = {
-  '/contact': {title:'Contact', loadText: () => import('../pages/GCS_Contact Page.txt?raw')},
-  '/privacy-policy': {title:'Privacy Policy', loadText: () => import('../pages/GCS Privacy Policy.txt?raw')},
-  '/terms-and-conditions': {title:'Terms & Conditions', loadText: () => import('../pages/GCS Terms and Conditions.txt?raw')},
-  '/cookie-policy': {title:'Cookie Policy', loadText: () => import('../pages/GCS_Cookie Policy.txt?raw')},
-  '/accessibility': {title:'Accessibility Statement', loadText: () => import('../pages/GCS_Accessibility Statement.txt?raw')},
-  '/communication-policy': {title:'Communication Policy', loadText: () => import('../pages/GCS_Communication Policy.txt?raw')},
+  '/contact': {title:'Contact', source:'/pages/GCS_Contact Page.txt'},
+  '/privacy-policy': {title:'Privacy Policy', source:'/pages/GCS Privacy Policy.txt'},
+  '/terms-and-conditions': {title:'Terms & Conditions', source:'/pages/GCS Terms and Conditions.txt'},
+  '/cookie-policy': {title:'Cookie Policy', source:'/pages/GCS_Cookie Policy.txt'},
+  '/accessibility': {title:'Accessibility Statement', source:'/pages/GCS_Accessibility Statement.txt'},
+  '/communication-policy': {title:'Communication Policy', source:'/pages/GCS_Communication Policy.txt'},
 }
 
 export const informationLinks = Object.entries(informationPages).map(([href, page]) => [page.title, href])

@@ -3,7 +3,7 @@ import { renderToReadableStream, renderToStaticMarkup } from 'react-dom/server'
 import App from './App.jsx'
 import { pageHead } from './seo.js'
 
-export { pagePaths } from './App.jsx'
+export { pageModules, pagePaths } from './App.jsx'
 export { siteOrigin } from './seo.js'
 
 export async function renderPage(path) {
