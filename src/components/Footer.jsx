@@ -3,7 +3,7 @@ import { content } from '../content'
 import logo from '../assets/summit-logo.png'
 import { informationLinks, socialUrls } from '../informationPages'
 
-export default function Footer({ children }) {
+export default function Footer() {
   const { social, footer } = content
   return (
     <footer className="footer summit-footer">
@@ -40,7 +40,6 @@ export default function Footer({ children }) {
             <h2 id="footer-information">Contact &amp; policies</h2>
             <ul className="footer-links">
               {informationLinks.map(([name,href]) => <li key={href}><a href={href}>{name}</a></li>)}
-              {children && <li>{children}</li>}
             </ul>
           </nav>
           <div className="footer-launch">

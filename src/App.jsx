@@ -1,9 +1,9 @@
 import { lazy, startTransition, useEffect, useLayoutEffect, useRef, useState } from 'react'
 import Navbar from './components/Navbar'
 import Footer from './components/Footer'
-import AnalyticsConsent from './components/AnalyticsConsent'
 import { informationPages, policySections, sourceLines } from './informationPages'
 import { updatePageHead } from './seo'
+import { trackPageView } from './analytics'
 
 const pageEntry = {
   '/': '/src/Home.jsx',
@@ -85,6 +85,10 @@ export default function App({ initialRoute } = {}) {
   }, [route])
 
   useEffect(() => {
+    trackPageView(pageRoute(route))
+  }, [route])
+
+  useEffect(() => {
     const reduced = matchMedia('(prefers-reduced-motion: reduce)')
     let stop
     let active = true
@@ -139,9 +143,7 @@ export default function App({ initialRoute } = {}) {
         <div className="reading-progress" aria-hidden="true" />
         <Page />
       </main>
-      <Footer>
-        <AnalyticsConsent route={pageRoute(route)} />
-      </Footer>
+      <Footer />
     </div>
   )
 }
