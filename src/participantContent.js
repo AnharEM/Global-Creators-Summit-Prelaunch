@@ -9,10 +9,7 @@ export const participantReference = {
     "note": "",
     "fee": "ZERO PREREGISTRATION FEE",
     "micro": "Selection is subject to profile verification and Selection Committee approval. Recognition requires confirmed participation in the inaugural edition.",
-    "links": [
-      "Start your application →",
-      "Explore your recognition"
-    ]
+    "applyLabel": "Start your application →"
   },
   "benefits": {
     "label": "The founding generation",

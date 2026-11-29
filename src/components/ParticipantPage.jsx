@@ -26,17 +26,17 @@ export default function ParticipantPage() {
   return <div className="dedicated-page participant-page">
     <section className="route-hero participant-intro">
       <div className="shell participant-hero">
-        <Trophy className="route-trophy" loading="eager">
-          <Atmosphere className="trophy-atmosphere" />
-        </Trophy>
         <div className="participant-hero-copy">
           <Breadcrumb current="Founding Participant" />
           <p className="eyebrow">{home.label}</p>
           <h1>{home.title.slice(0,-home.accent.length)}<em>{home.accent}</em></h1>
           <p className="lead">{home.lead}</p><p className="route-fee">{home.fee}</p>
-          <div className="route-actions"><a className="button" href="#apply">{home.links[0]}</a><a className="route-secondary" href="#benefits">{home.links[1]}</a></div>
+          <div className="route-actions"><a className="button" href="#apply">{home.applyLabel}</a></div>
           <p className="route-note participant-hero-note">{home.micro}</p>
         </div>
+        <Trophy className="route-trophy" loading="eager">
+          <Atmosphere className="trophy-atmosphere" />
+        </Trophy>
       </div>
     </section>
     <aside className="participant-recognition-note" aria-label="Selection and recognition">

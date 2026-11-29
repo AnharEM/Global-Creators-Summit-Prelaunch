@@ -105,9 +105,8 @@ export function startMotion(root, resetScroll = false) {
           {rotationZ:0, scale:1, opacity:1},
         ]
         const trophy = gsap.timeline({defaults:{ease:'none'}, scrollTrigger:{
-          trigger:hero || memento,
-          endTrigger:memento,
-          start:hero ? 'top top' : 'top 98%',
+          trigger:memento,
+          start:hero ? 'top 16%' : 'top 98%',
           end:hero ? 'bottom 18%' : 'bottom 12%',
           scrub:.45,
         }})

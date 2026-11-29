@@ -5,7 +5,6 @@ import Breadcrumb from './Breadcrumb'
 
 const categories = ['All', 'General & Summit', 'Eligibility & Selection', 'Recognition & Benefits', 'Application & Privacy']
 
-const questionMarkDepth = Array.from({length: 12}, (_, index) => index)
 const questions = faqEntries.map(([group, question, answer], index) => ({
   group, question, answer, index,
   searchableText: [group, question, ...answer].join(' ').toLowerCase(),
@@ -31,18 +30,12 @@ export default function KnowledgeBase() {
 
   return <div className="dedicated-page knowledge-base">
     <section className="route-hero faq-hero">
-      <div className="shell faq-hero-layout">
+      <div className="shell">
         <div>
           <Breadcrumb current="FAQ" />
           <p className="knowledge-label">Knowledge base</p>
           <h1>Frequently Asked <em>Questions</em></h1>
           <p className="lead">Explore the summit, Founding Participant eligibility, recognition, and the application preview.</p>
-        </div>
-        <div className="faq-graphic" aria-hidden="true">
-          <div className="faq-question-mark">
-            {questionMarkDepth.map(layer => <span key={layer} style={{'--depth': layer}}>?</span>)}
-            <span className="faq-question-face">?</span>
-          </div>
         </div>
       </div>
     </section>
@@ -57,6 +50,12 @@ export default function KnowledgeBase() {
             <button className="route-secondary" type="button" onClick={() => updateAll(false)} disabled={noneExpanded}>Collapse All</button>
           </div>
         </div>
+        <label className="faq-category-picker">
+          <span className="sr-only">Filter by category</span>
+          <select value={category} onChange={event => setCategory(event.target.value)}>
+            {categories.map(label => <option key={label} value={label}>{label === 'All' ? 'All categories' : label}</option>)}
+          </select>
+        </label>
         <div className="faq-filters" role="group" aria-label="Filter by category"><span>Filter:</span>
           {categories.map(label => <button type="button" key={label} aria-pressed={category === label} onClick={() => setCategory(label)}>{label}</button>)}
         </div>
