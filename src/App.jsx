@@ -1,6 +1,7 @@
 import { lazy, startTransition, useEffect, useLayoutEffect, useRef, useState } from 'react'
 import Navbar from './components/Navbar'
 import Footer from './components/Footer'
+import AnalyticsConsent from './components/AnalyticsConsent'
 import { informationPages, policySections, sourceLines } from './informationPages'
 import { updatePageHead } from './seo'
 
@@ -138,7 +139,9 @@ export default function App({ initialRoute } = {}) {
         <div className="reading-progress" aria-hidden="true" />
         <Page />
       </main>
-      <Footer />
+      <Footer>
+        <AnalyticsConsent route={pageRoute(route)} />
+      </Footer>
     </div>
   )
 }

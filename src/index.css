@@ -1637,3 +1637,32 @@ body {background-color:#050B18}
     animation:mark-in .45s ease-out both;
   }
 }
+
+.analytics-preferences {
+  color: inherit;
+  text-align: left;
+  text-decoration: underline;
+  text-underline-offset: .2em;
+}
+
+.analytics-consent {
+  position: fixed;
+  inset: auto 1rem 1rem;
+  z-index: 120;
+  width: min(28rem, calc(100% - 2rem));
+  padding: 1rem;
+  border: 1px solid #677589;
+  border-radius: .75rem;
+  background: #111b2a;
+  color: #fff;
+}
+
+.analytics-consent p { margin: 0 0 .75rem; }
+.analytics-consent div { display: flex; flex-wrap: wrap; gap: .5rem; }
+.analytics-consent button {
+  padding: .5rem .75rem;
+  border: 1px solid currentColor;
+  border-radius: .35rem;
+  color: inherit;
+}
+.analytics-consent :focus-visible { outline: 2px solid #fff; outline-offset: 3px; }
