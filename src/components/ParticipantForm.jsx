@@ -1,13 +1,13 @@
-import { useEffect, useRef, useState } from 'react'
+import { useState } from 'react'
 import { ChevronDown } from 'lucide-react'
-import mark from '../assets/summit-mark.png'
+import FormConfirmation from './FormConfirmation'
 import { applicationSteps, participantReference } from '../participantContent'
 
 import { formsConnected, requestFailed, sendForm } from '../formSubmission'
 
 const progressLabels = ['Personal profile', 'Creator profile', 'Final application']
 const autocomplete = { fullname:'name', country:'country-name', city:'address-level2', email:'email', whatsapp:'tel' }
-const disciplinedOptions = ['Video & Film','Art & Design','Music & Sound','Writing & Podcasts','Business of Creating','Social & Short Video','AI & New Tech','Gaming & Interactive Media']
+const disciplinedOptions = ['Video & Film','Art & Design','Music & Sound','Writing & Podcasts','Business of Creating','Social & Short Video','AI & New Tech','Gaming & Interactive Media','Other']
 
 export default function ParticipantForm() {
   const [step, setStep] = useState(0)
@@ -17,11 +17,6 @@ export default function ParticipantForm() {
   const [sending, setSending] = useState(false)
   const [status, setStatus] = useState('')
   const current = applicationSteps[step]
-  const confirmation = useRef(null)
-
-  useEffect(() => {
-    if (complete && formsConnected && !confirmation.current.open) confirmation.current.showModal()
-  }, [complete])
 
   function move(index) {
     setErrors({})
@@ -118,14 +113,8 @@ export default function ParticipantForm() {
         </ol>
         {complete ? (
           formsConnected ? (
-            <dialog ref={confirmation} className="application-confirmation-dialog"
-              aria-labelledby="application-confirmation-title" aria-describedby="application-confirmation-message"
-              onClose={() => document.getElementById('apply-title')?.focus({preventScroll:true})}>
-              <img src={mark} width="175" height="192" alt="" />
-              <h2 id="application-confirmation-title">Thank you!</h2>
-              <p id="application-confirmation-message">Your Founding Participant application has been received.</p>
-              <button className="button" type="button" autoFocus onClick={() => confirmation.current.close()}>Done</button>
-            </dialog>
+            <FormConfirmation message="Your Founding Participant application has been received."
+              onClose={() => document.getElementById('apply-title')?.focus({preventScroll:true})} />
           ) : <p role="status" tabIndex={-1} id="application-confirmation" className="preview-notice">Preview complete. Live registration is unavailable.</p>
         ) : (
           <form noValidate autoComplete="off" onSubmit={submit}>

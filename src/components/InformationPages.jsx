@@ -1,3 +1,4 @@
+import FormConfirmation from './FormConfirmation'
 import { formsConnected, requestFailed, sendForm } from '../formSubmission'
 import { useEffect, useRef, useState } from 'react'
 import { ArrowUpRight, Check, ChevronDown, Mail, Phone, ShieldCheck } from 'lucide-react'
@@ -102,6 +103,7 @@ export function ContactPage({ lines }) {
   const [category,setCategory] = useState(categories[0].title)
   const [message,setMessage] = useState('')
   const [status,setStatus] = useState('')
+  const [confirmed,setConfirmed] = useState(false)
   const [sending,setSending] = useState(false)
   const [preview,setPreview] = useState(null)
   const [error,setError] = useState(false)
@@ -140,7 +142,7 @@ export function ContactPage({ lines }) {
       await sendForm('contact', { category: category.slice(0, -1), email: email.value, message })
       form.reset()
       setMessage('')
-      setStatus('Your inquiry has been received.')
+      setConfirmed(true)
     } catch {
       setStatus(requestFailed)
     } finally {
@@ -149,6 +151,8 @@ export function ContactPage({ lines }) {
   }
 
   return <div className="dedicated-page information-page contact-page">
+    {confirmed && <FormConfirmation message="Your inquiry has been received."
+      onClose={() => setConfirmed(false)} />}
     <InformationHero title={lines[0]} current="Contact" badge="Contact">
       <div className="contact-opening">
         <div className="contact-intro">

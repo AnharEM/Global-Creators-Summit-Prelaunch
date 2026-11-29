@@ -1,3 +1,4 @@
+import FormConfirmation from './FormConfirmation'
 import { useState } from 'react'
 import { ChevronDown } from 'lucide-react'
 import { content } from '../content'
@@ -23,6 +24,7 @@ function issue(field) {
 
 export default function InterestForm() {
   const [status, setStatus] = useState('')
+  const [confirmed, setConfirmed] = useState(false)
   const [sending, setSending] = useState(false)
   const [errors, setErrors] = useState({})
 
@@ -66,7 +68,7 @@ export default function InterestForm() {
     try {
       await sendForm('updates', { ...fields, consent: fields.consent === 'on' })
       element.reset()
-      setStatus('Your subscription request has been received.')
+      setConfirmed(true)
     } catch {
       setStatus(requestFailed)
     } finally {
@@ -127,6 +129,8 @@ export default function InterestForm() {
         <p>Please complete our dedicated <a href="/founding-participant#apply">pre-registration form <span aria-hidden="true">↗</span></a> to be considered for this exclusive recognition.</p>
         <p className="subscription-note">Subscribing to updates does not constitute pre-registration, an application for selection or confirmed participation.</p>
       </div>
+      {confirmed && <FormConfirmation message="Your subscription request has been received."
+        onClose={() => setConfirmed(false)} />}
     </form>
   )
 }
