@@ -39,7 +39,7 @@ export function pageHead(path) {
   const meta = (name, content) => ['meta', { name, content }]
   const title = text => ['title', {}, text]
   if (!Object.hasOwn(descriptions, path)) {
-    return [title(siteTitle), meta('robots', 'noindex')]
+    return [title('Page not found | ' + siteTitle), meta('robots', 'noindex')]
   }
 
   const url = siteOrigin + path

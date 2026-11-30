@@ -3,15 +3,26 @@ import { siteOrigin } from './seo'
 const measurementId = 'G-GSBJYHC6TY'
 let previousPage = ''
 
+function gtag() {
+  window.dataLayer.push(arguments)
+}
+
+export function trackFormSuccess(formType) {
+  if (window.location.origin !== siteOrigin || !previousPage || !Array.isArray(window.dataLayer)) return
+  gtag('event', 'gcs_form_success', {
+    send_to: measurementId,
+    form_type: formType,
+    page_location: previousPage,
+    page_referrer: '',
+  })
+}
+
 export function trackPageView(route) {
   if (window.location.origin !== siteOrigin || route === '/404') return
   const page = siteOrigin + route
   if (page === previousPage) return
 
   window.dataLayer ??= []
-  function gtag() {
-    window.dataLayer.push(arguments)
-  }
 
   if (!previousPage) {
     gtag('js', new Date())

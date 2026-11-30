@@ -15,6 +15,7 @@ const loadComponent = import.meta.glob([
   '/src/Home.jsx', '/src/components/{ParticipantPage,KnowledgeBase,InformationPages}.jsx',
 ])
 const loadText = import.meta.glob('/pages/*.txt', {query:'?raw', import:'default'})
+const NotFoundPage = lazy(async () => ({ default: (await loadComponent[informationEntry]()).NotFoundPage }))
 
 const pages = {
   ...Object.fromEntries(Object.entries(pageEntry).map(([route, entry]) => [route, lazy(loadComponent[entry])])),
@@ -35,6 +36,7 @@ const pages = {
 export const pagePaths = Object.keys(pages)
 
 export function pageModules(route) {
+  if (route === '/404') return [informationEntry]
   const source = informationPages[route]?.source
   return source ? [informationEntry, source + '?raw'] : [pageEntry[route] ?? pageEntry['/']]
 }
@@ -53,7 +55,7 @@ export default function App({ initialRoute } = {}) {
   const nextLocation = useRef(null)
   const previousRoute = useRef(null)
   const smoothReset = useRef(false)
-  const Page = Object.hasOwn(pages, route) ? pages[route] : pages['/']
+  const Page = Object.hasOwn(pages, route) ? pages[route] : NotFoundPage
 
   useEffect(() => {
     function onPopState() {

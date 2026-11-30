@@ -88,7 +88,11 @@ export function Concept() {
 export function Programme() {
   const { tracks } = content
   const { plan } = homeReference
-  const dayVisuals = [dayOne, dayTwo, dayThree]
+  const dayVisuals = [
+    [dayOne, 'A speaker addresses a seated audience from a blue-lit stage.'],
+    [dayTwo, 'Four creators review a tablet beside a video camera in a studio.'],
+    [dayThree, 'A presenter raises a trophy as the audience applauds.'],
+  ]
   return (
     <>
       <section id="plan" className="section programme light" tabIndex={-1} aria-labelledby="plan-title">
@@ -97,8 +101,9 @@ export function Programme() {
           <ol className="days programme-days">
             {plan.items.map(([heading, description], index) => {
               const [day, title] = heading.split(' · ')
+              const [image, alt] = dayVisuals[index]
               return <li key={heading} className="programme-photo-day">
-                <div className="programme-photo"><img src={dayVisuals[index]} width="840" height="630" loading="lazy" decoding="async" alt="" /></div>
+                <div className="programme-photo"><img src={image} width="840" height="630" loading="lazy" decoding="async" alt={alt} /></div>
                 <div className="programme-caption">
                   <p className="programme-day-label">{day}</p>
                   <div><h3>{title}</h3><p>{description}</p></div>

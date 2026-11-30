@@ -28,6 +28,17 @@ function InformationHero({ title, badge, children, current = title }) {
   </section>
 }
 
+export function NotFoundPage() {
+  return <div className="dedicated-page information-page">
+    <InformationHero title="Page not found" badge="Error 404">
+      <div className="contact-intro">
+        <p className="lead">The page you’re looking for may have moved or been removed.</p>
+        <div><a className="button" href="/">Back to the homepage</a></div>
+      </div>
+    </InformationHero>
+  </div>
+}
+
 function PolicyBody({ lines }) {
   const blocks = []
   for (let index = 0; index < lines.length;) {
