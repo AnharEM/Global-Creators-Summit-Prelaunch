@@ -1,6 +1,9 @@
 import { siteOrigin } from './seo'
 
 const recordingPaths = new Set([
+  '/',
+  '/contact',
+  '/founding-participant',
   '/faq',
   '/privacy-policy',
   '/terms-and-conditions',
@@ -10,7 +13,7 @@ const recordingPaths = new Set([
 ])
 
 export function isClarityPage({ origin, pathname, search }) {
-  return origin === siteOrigin && !search && recordingPaths.has(pathname.replace(/\/$/, ''))
+  return origin === siteOrigin && !search && recordingPaths.has(pathname.replace(/\/$/, '') || '/')
 }
 
 export function startClarity() {

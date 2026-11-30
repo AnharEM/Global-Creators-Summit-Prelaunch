@@ -200,7 +200,7 @@ export function ContactPage({ lines }) {
         <section className="route-card information-card contact-form">
           <h2>{formsConnected ? 'Send an enquiry' : 'Message preview'}</h2>
           {!formsConnected && <p>Online enquiries are unavailable in this preview.</p>}
-          <form onSubmit={submitMessage} noValidate>
+          <form onSubmit={submitMessage} noValidate data-clarity-mask="true">
             <label htmlFor="contact-category">Enquiry category</label>
             <select id="contact-category" value={category} disabled={sending} onChange={event => chooseCategory(event.target.value)}>
               {categories.map(item => <option key={item.title} value={item.title}>{item.title.slice(0,-1)}</option>)}

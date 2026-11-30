@@ -120,7 +120,7 @@ export default function ParticipantForm() {
         {previewComplete ? (
           <p role="status" tabIndex={-1} id="application-confirmation" className="preview-notice">Preview complete. Live registration is unavailable.</p>
         ) : (
-          <form noValidate autoComplete="off" onSubmit={submit}>
+          <form noValidate autoComplete="off" onSubmit={submit} data-clarity-mask="true">
             <fieldset key={step} className="application-step" disabled={sending}>
               <legend id="application-legend" tabIndex={-1}>{current.title}</legend>
               <p>{current.lead}</p>

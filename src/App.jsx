@@ -123,7 +123,7 @@ export default function App({ initialRoute } = {}) {
     if (!link || link.target || link.hasAttribute('download')) return
     const next = new URL(link.href)
     if (next.origin !== window.location.origin || !Object.hasOwn(pages, next.pathname)) return
-    // Keep recorded pages and any page with a form in separate documents.
+    // Keep URLs excluded from Clarity in a separate document.
     if (isClarityPage(next) !== isClarityPage(window.location)) return
     if (next.pathname === route) {
       nextLocation.current = null

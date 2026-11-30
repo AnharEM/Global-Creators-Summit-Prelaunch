@@ -78,7 +78,7 @@ export default function InterestForm() {
   }
 
   return (
-    <form noValidate id="reserve" className="interest-form subscription-form" aria-labelledby="reserve-title" onSubmit={handleSubmit}>
+    <form noValidate id="reserve" className="interest-form subscription-form" aria-labelledby="reserve-title" onSubmit={handleSubmit} data-clarity-mask="true">
       <div className="reserve-intro">
         <h3 id="reserve-title">{form.label}</h3>
         <p id="reserve-note">{form.note}</p>
