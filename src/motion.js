@@ -187,6 +187,7 @@ export function startMotion(root, resetScroll = false) {
       const headings = Array.from(root.querySelectorAll('h1, h2, .impact h3, .interest-form h3, .social-handle'))
         .filter(heading => !heading.closest('dialog') && !heading.querySelector('a, button'))
       const headingPlayback = new Map()
+      const originalTracking = new Map()
       const headingVisibility = new IntersectionObserver(entries => {
         for (const entry of entries) {
           if (!entry.isIntersecting) headingPlayback.get(entry.target)?.rearm()
@@ -201,8 +202,12 @@ export function startMotion(root, resetScroll = false) {
         const pieces = accent ? [...words, accent] : words
         // Keep the original tracking inside words without compressing the spaces between them.
         if (words.length && parseFloat(letterSpacing) < 0) {
-          gsap.set(pieces, {letterSpacing})
-          gsap.set(heading, {letterSpacing:0})
+          originalTracking.set(heading, heading.style.letterSpacing)
+          if (accent) originalTracking.set(accent, accent.style.letterSpacing)
+          // Match GSAP's pixel rounding for the existing negative tracking.
+          const tracking = -Math.round(-parseFloat(letterSpacing)) + 'px'
+          for (const piece of pieces) piece.style.letterSpacing = tracking
+          heading.style.letterSpacing = '0px'
         }
         const targets = pieces.slice(-3)
         if (!targets.length) return
@@ -247,6 +252,7 @@ export function startMotion(root, resetScroll = false) {
       return () => {
         headingPreload.disconnect()
         headingVisibility.disconnect()
+        for (const [heading, tracking] of originalTracking) heading.style.letterSpacing = tracking
         document.removeEventListener('pointermove',pointer)
         document.removeEventListener('pointerleave',leavePointer)
         cancelAnimationFrame(pointerFrame)
