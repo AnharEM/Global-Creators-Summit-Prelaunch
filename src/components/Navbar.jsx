@@ -1,7 +1,7 @@
 import { useEffect, useRef, useState } from 'react'
 import { ArrowUpRight } from 'lucide-react'
 import { shellContent } from '../shellContent'
-import logo from '../assets/summit-mark.png'
+import logo from '../assets/summit-mark.webp'
 import { informationLinks, informationPages } from '../informationPages'
 
 const links = shellContent.nav.filter(([,href]) => ['#concept','#plan','#experience'].includes(href))

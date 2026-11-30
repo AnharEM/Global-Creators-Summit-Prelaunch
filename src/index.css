@@ -1619,7 +1619,7 @@ body {background-color:#050B18}
   .opening-title > * {display:none}
   .opening-title::before {
     content:'';display:block;width:clamp(4.5rem,18vw,8rem);aspect-ratio:175 / 192;
-    background:url('./assets/summit-mark.png') center / contain no-repeat;
+    background:url('./assets/summit-mark.webp') center / contain no-repeat;
     animation:mark-in .45s ease-out both;
   }
 }

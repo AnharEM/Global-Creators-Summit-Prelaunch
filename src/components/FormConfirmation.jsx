@@ -1,5 +1,5 @@
 import { useEffect, useId, useRef } from 'react'
-import mark from '../assets/summit-mark.png'
+import mark from '../assets/summit-mark.webp'
 
 export default function FormConfirmation({ message, onClose }) {
   const dialog = useRef(null)
