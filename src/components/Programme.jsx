@@ -9,7 +9,7 @@ import creatorCollageSmall from '../assets/summit-creator-collage-560.webp'
 import creatorCollageMedium from '../assets/summit-creator-collage-960.webp'
 import EditorialSteps from './EditorialSteps'
 import creatorImage from '../assets/creator-panel.webp'
-import loungeImage from '../assets/lounge.jpg'
+import loungeImage from '../assets/lounge.webp'
 import SectionIntro from './SectionIntro'
 
 import TrackArtwork from './TrackArtwork'

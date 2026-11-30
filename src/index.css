@@ -387,6 +387,7 @@ body {font-size:1.25rem;line-height:1.65}
   opacity:.68;
 }
 .opening-title {position:relative;display:flex;flex-direction:column;align-items:center;gap:clamp(.65rem,2vw,1.25rem)}
+.opening-logo {display:contents}
 .opening-title img {width:min(79vw,clamp(16rem,38vw,32rem));height:auto;animation:mark-in .45s ease-out both}
 .opening-year {
   font-size:clamp(2.1rem,5.7vw,4.2rem);line-height:1.05;letter-spacing:-.035em;font-weight:780;
