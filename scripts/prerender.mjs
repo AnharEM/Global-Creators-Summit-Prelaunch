@@ -21,7 +21,10 @@ export function prerenderPages() {
       if (!config.build.write) return
       const output = resolve(config.root, config.build.outDir)
       const index = resolve(output, 'index.html')
-      const template = await readFile(index, 'utf8')
+      const template = (await readFile(index, 'utf8')).replace(
+        /(<title data-seo>.*?<\/title>)([\s\S]*?)(\n[ \t]*<link rel="stylesheet"[^>]*>)/,
+        (_, title, scripts, stylesheet) => `${stylesheet.trim()}\n    ${title}${scripts}`,
+      )
       if (!template.includes('<div id="root"></div>') || !template.includes('<title data-seo>')) {
         throw new Error('Missing SEO title or root element in the built HTML template.')
       }

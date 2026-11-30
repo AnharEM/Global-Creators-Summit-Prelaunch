@@ -7,6 +7,13 @@ function gtag() {
   window.dataLayer.push(arguments)
 }
 
+function loadAnalytics() {
+  const script = document.createElement('script')
+  script.async = true
+  script.src = 'https://www.googletagmanager.com/gtag/js?id=' + measurementId
+  document.head.append(script)
+}
+
 export function trackFormSuccess(formType) {
   if (window.location.origin !== siteOrigin || !previousPage || !Array.isArray(window.dataLayer)) return
   gtag('event', 'gcs_form_success', {
@@ -31,10 +38,9 @@ export function trackPageView(route) {
       allow_google_signals: false,
       allow_ad_personalization_signals: false,
     })
-    const script = document.createElement('script')
-    script.async = true
-    script.src = 'https://www.googletagmanager.com/gtag/js?id=' + measurementId
-    document.head.append(script)
+    // Queue events immediately and let the page finish loading before fetching the tag.
+    if (document.readyState === 'complete') loadAnalytics()
+    else window.addEventListener('load', loadAnalytics, { once: true })
   }
 
   gtag('event', 'page_view', {

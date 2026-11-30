@@ -5,6 +5,8 @@ import dayOne from '../assets/programme-spark.webp'
 import dayTwo from '../assets/programme-build.webp'
 import dayThree from '../assets/programme-share.webp'
 import creatorCollage from '../assets/summit-creator-collage.webp'
+import creatorCollageSmall from '../assets/summit-creator-collage-560.webp'
+import creatorCollageMedium from '../assets/summit-creator-collage-960.webp'
 import EditorialSteps from './EditorialSteps'
 import creatorImage from '../assets/creator-panel.webp'
 import loungeImage from '../assets/lounge.jpg'
@@ -34,7 +36,9 @@ export function Concept() {
       <div className="shell reference-gathering">
         <SectionIntro id="gathering-title" info={aboutHeading} />
         <div className="gathering-photo">
-          <img src={creatorCollage} width="1440" height="970" alt="A filmmaker, a musician and two creators collaborating" loading="lazy" decoding="async" />
+          <img src={creatorCollage}
+            srcSet={`${creatorCollageSmall} 560w, ${creatorCollageMedium} 960w, ${creatorCollage} 1440w`}
+            sizes="auto, 100vw" width="1440" height="970" alt="A filmmaker, a musician and two creators collaborating" loading="lazy" decoding="async" />
         </div>
         <div className="gathering-copy">
           <p className="lead">{lead}</p>
