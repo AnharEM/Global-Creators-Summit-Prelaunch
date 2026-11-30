@@ -1,4 +1,3 @@
-import FormCaptcha from './FormCaptcha'
 import FormConfirmation from './FormConfirmation'
 import { formsConnected, formFailureMessage, sendForm } from '../formSubmission'
 import { useEffect, useRef, useState } from 'react'
@@ -151,7 +150,7 @@ export function ContactPage({ lines }) {
     }
     setSending(true)
     try {
-      await sendForm('contact', { category: category.slice(0, -1), email: email.value, message }, form)
+      await sendForm('contact', { category: category.slice(0, -1), email: email.value, message })
       form.reset()
       setCategory(categories[0].title)
       setMessage('')
@@ -216,7 +215,6 @@ export function ContactPage({ lines }) {
               onChange={event => {setMessage(event.target.value);setPreview(null);if (error) setError(false)}} />
             <small id="contact-count">{limit - message.length} characters remaining</small>
             {error && <p className="contact-error" id="contact-error">Enter a message.</p>}
-            {formsConnected && <FormCaptcha />}
             <button className="button" type="submit" disabled={sending}>{sending ? 'Sending…' : formsConnected ? 'Send message' : 'Preview message'}</button>
           </form>
           <div role="status">

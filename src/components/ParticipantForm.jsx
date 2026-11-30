@@ -1,4 +1,3 @@
-import FormCaptcha from './FormCaptcha'
 import { useState } from 'react'
 import { ChevronDown } from 'lucide-react'
 import FormConfirmation from './FormConfirmation'
@@ -60,7 +59,7 @@ export default function ParticipantForm() {
       if (formsConnected) {
         setSending(true)
         try {
-          await sendForm('participant', values, event.currentTarget)
+          await sendForm('participant', values)
         } catch (error) {
           setStatus(formFailureMessage(error))
           return
@@ -148,7 +147,6 @@ export default function ParticipantForm() {
                 })}
               </div>
             </fieldset>
-            {formsConnected && step === applicationSteps.length - 1 && <FormCaptcha />}
             <div className="route-actions">
               {step > 0 && <button className="route-secondary" type="button" disabled={sending} onClick={() => move(step - 1)}>Back</button>}
               <button className="button" type="submit" disabled={sending}>{sending ? 'Sending…' : step < applicationSteps.length - 1 ? 'Continue →' : formsConnected ? 'Submit application' : 'Preview application'}</button>

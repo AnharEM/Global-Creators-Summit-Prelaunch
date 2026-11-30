@@ -1,4 +1,3 @@
-import FormCaptcha from './FormCaptcha'
 import FormConfirmation from './FormConfirmation'
 import { useState } from 'react'
 import { ChevronDown } from 'lucide-react'
@@ -65,10 +64,10 @@ export default function InterestForm() {
       setStatus(form.preview)
       return
     }
-    const { 'g-recaptcha-response': captchaResponse, ...fields } = Object.fromEntries(new FormData(element))
+    const fields = Object.fromEntries(new FormData(element))
     setSending(true)
     try {
-      await sendForm('updates', { ...fields, consent: fields.consent === 'on' }, element)
+      await sendForm('updates', { ...fields, consent: fields.consent === 'on' })
       element.reset()
       setConfirmed(true)
     } catch (error) {
@@ -120,7 +119,6 @@ export default function InterestForm() {
             {errors.consent && <p className="field-error" id="reserve-consent-error">{errors.consent}</p>}
           </div>
         </div>
-        {formsConnected && <FormCaptcha />}
         <div className="form-actions">
           <button type="submit" className="button" disabled={sending} aria-describedby="reserve-note">{sending ? 'Sending…' : form.submit}</button>
         </div>

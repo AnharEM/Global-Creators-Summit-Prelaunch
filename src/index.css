@@ -1638,5 +1638,6 @@ body {background-color:#050B18}
   }
 }
 
-.form-captcha {margin-block:.85rem .25rem;min-width:0}
-.form-captcha button {text-decoration:underline;text-underline-offset:.2em}
+.form-captcha-overlay {position:fixed;inset:0;z-index:1000;background:#020a1dbb}
+.form-captcha-dialog {height:fit-content;overscroll-behavior:contain}
+.form-captcha-widget {display:grid;justify-items:center;min-width:0;margin-block:.75rem}
