@@ -38,6 +38,8 @@ export function prerenderPages() {
         })
         const { renderPage, pageModules, pagePaths, siteOrigin } = await import(pathToFileURL(resolve(serverOutput, 'prerender.mjs')).href)
         const entries = new Map([...chunks.values()].map(chunk => [chunk.facadeModuleId, chunk.fileName]))
+        const motionFile = entries.get(resolve(config.root, 'src/motion.js'))
+        const assetHref = file => encodeURI(config.base + file).replaceAll('&', '&amp;')
         for (const path of [...pagePaths, '/404']) {
           const { head, body } = await renderPage(path)
           const preload = new Set()
@@ -55,8 +57,12 @@ export function prerenderPages() {
             }
           }
           const hints = [...preload].map(file =>
-            '<link rel="modulepreload" crossorigin href="' + encodeURI(config.base + file).replaceAll('&', '&amp;') + '">',
+            '<link rel="modulepreload" crossorigin href="' + assetHref(file) + '">',
           )
+          if (config.build.modulePreload !== false && motionFile) {
+            hints.push('<link rel="preload" as="script" crossorigin fetchpriority="low" href="' +
+              assetHref(motionFile) + '" media="(prefers-reduced-motion:no-preference)">')
+          }
           if (path === '/') {
             // Start the first hero image before the browser parses the page body.
             const picture = body.match(/<picture[^>]*data-scene="1"[^>]*>(.*?)<\/picture>/s)?.[1]

@@ -2,6 +2,7 @@ import { StrictMode, Suspense } from 'react'
 import { createRoot, hydrateRoot } from 'react-dom/client'
 import App, { currentRoute, pageRoute } from './App'
 import './index.css'
+import 'lenis/dist/lenis.css'
 
 window.history.scrollRestoration = 'manual'
 const navigation = performance.getEntriesByType('navigation')[0]

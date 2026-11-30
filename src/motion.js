@@ -1,8 +1,8 @@
 import { SplitText } from 'gsap/SplitText'
 import Lenis from 'lenis'
-import 'lenis/dist/lenis.css'
 import { gsap } from 'gsap'
 import { ScrollTrigger } from 'gsap/ScrollTrigger'
+import { createHeadingPlayback } from './headingPlayback'
 
 gsap.registerPlugin(ScrollTrigger, SplitText)
 
@@ -188,7 +188,7 @@ export function startMotion(root, resetScroll = false) {
       const headingStyles = Array.from(root.querySelectorAll('h1, h2, .impact h3, .interest-form h3, .social-handle'))
         .filter(heading => !heading.closest('dialog') && !heading.querySelector('a, button'))
         .map(heading => ({heading, letterSpacing:getComputedStyle(heading).letterSpacing}))
-      const textAnimations = []
+      const headingPlayback = new Map()
       for (const {heading, letterSpacing} of headingStyles) {
         const accent = heading.querySelector('em, .hero-title-accent')
         const words = SplitText.create(heading, {
@@ -205,17 +205,24 @@ export function startMotion(root, resetScroll = false) {
         const animation = gsap.fromTo(targets, {yPercent:51, rotation:3, opacity:.32}, {
           yPercent:0, rotation:0, opacity:1, stagger:.14, duration:.8, ease:'power3.out', paused:true,
         })
-        textAnimations.push({heading, animation})
+        headingPlayback.set(heading, createHeadingPlayback(animation))
       }
+      const headingVisibility = new IntersectionObserver(entries => {
+        for (const entry of entries) {
+          if (!entry.isIntersecting) headingPlayback.get(entry.target).rearm()
+        }
+      })
       // Measure trigger positions after the word wrappers and tracking are in place.
-      for (const {heading, animation} of textAnimations) {
+      for (const [heading, {enter, leave}] of headingPlayback) {
+        headingVisibility.observe(heading)
         ScrollTrigger.create({
-          trigger:heading, animation, start:'top 88%', end:'bottom 16%',
-          toggleActions:'restart complete restart complete',
+          trigger:heading, start:'top 88%', end:'bottom 16%',
+          onEnter:enter, onEnterBack:enter, onLeave:leave, onLeaveBack:leave,
         })
       }
 
       return () => {
+        headingVisibility.disconnect()
         document.removeEventListener('pointermove',pointer)
         document.removeEventListener('pointerleave',leavePointer)
         cancelAnimationFrame(pointerFrame)
