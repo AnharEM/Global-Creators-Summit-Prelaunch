@@ -13,14 +13,17 @@ import mobileBillboard512 from '../assets/scene-3-mobile-v2-512.webp'
 import mobileStage768 from '../assets/scene-1-mobile-v2-768.webp'
 import mobileLounge768 from '../assets/scene-2-mobile-v2-768.webp'
 import mobileBillboard768 from '../assets/scene-3-mobile-v2-768.webp'
+import mobileStage832 from '../assets/scene-1-mobile-v2-832.webp'
+import mobileLounge832 from '../assets/scene-2-mobile-v2-832.webp'
+import mobileBillboard832 from '../assets/scene-3-mobile-v2-832.webp'
 import tabletStageBackdrop from '../assets/scene-1-mobile.webp'
 import tabletLoungeBackdrop from '../assets/scene-2-mobile.webp'
 import tabletBillboard from '../assets/scene-3-mobile.webp'
 
 const slides = [
-  [stage, [mobileStage512, mobileStage768, mobileStage], tabletStageBackdrop, 'Creator showcase stage'],
-  [lounge, [mobileLounge512, mobileLounge768, mobileLounge], tabletLoungeBackdrop, 'Speaker lounge'],
-  [billboard, [mobileBillboard512, mobileBillboard768, mobileBillboard], tabletBillboard, 'Global Creators Summit billboard'],
+  [stage, `${mobileStage512} 512w, ${mobileStage768} 768w, ${mobileStage832} 832w, ${mobileStage} 936w`, tabletStageBackdrop, 'Creator showcase stage'],
+  [lounge, `${mobileLounge512} 512w, ${mobileLounge768} 768w, ${mobileLounge832} 832w, ${mobileLounge} 936w`, tabletLoungeBackdrop, 'Speaker lounge'],
+  [billboard, `${mobileBillboard512} 512w, ${mobileBillboard768} 768w, ${mobileBillboard832} 832w, ${mobileBillboard} 936w`, tabletBillboard, 'Global Creators Summit billboard'],
 ]
 
 export default function Hero() {
@@ -98,8 +101,8 @@ export default function Hero() {
         {slides.slice(0, requestedThrough + 1).map(([src, mobile, tabletBackdrop, alt], i) => (
           <picture key={src} data-scene={i + 1} data-active={i === index} aria-hidden={i !== index}
             style={{'--scene-backdrop': `url("${tabletBackdrop}")`}}>
-            <source media="(max-width:767px)" srcSet={`${mobile[0]} 512w, ${mobile[1]} 768w, ${mobile[2]} 936w`}
-              sizes="max(100vw, 56.25dvh)" width="936" height="1664" />
+            <source media="(max-width:767px)" srcSet={mobile}
+              sizes="max(100vw, 56.25vh)" width="936" height="1664" />
             {src === billboard && <source media="(max-width:1023px) and (orientation:portrait)" srcSet={tabletBillboard} />}
             <img ref={image => { images.current[i] = image }} src={src} alt={alt} width="1600" height="900"
               fetchPriority={i === 0 ? 'high' : 'low'} />
