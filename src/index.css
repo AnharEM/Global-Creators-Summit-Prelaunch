@@ -347,10 +347,9 @@ body {font-size:1.25rem;line-height:1.65}
 
 
 .memento img {max-height:clamp(27rem,48vw,41rem)}
-.destination {display:block}
-.destination .section-intro {display:grid;grid-template-columns:minmax(0,1.1fr) minmax(0,.9fr);align-items:end;column-gap:clamp(1.5rem,4vw,4rem)}
-.destination .eyebrow {grid-column:1/-1}
-.destination .lead {margin-bottom:.65rem}
+.destination .lead {max-width:65ch}
+.destination-section {padding-block-end:clamp(2rem,3.5vw,3.5rem)}
+.destination .route-note {margin-top:clamp(1.1rem,1.75vw,1.5rem)}
 .destination-list {grid-template-columns:repeat(3,minmax(0,1fr));margin-top:1.4rem}
 .destination-list li {display:block;padding:clamp(1rem,1.8vw,1.6rem)}
 .destination-list li > span {display:block;margin-bottom:.5rem}
@@ -367,7 +366,7 @@ body {font-size:1.25rem;line-height:1.65}
 .vision-globe:focus-visible circle:first-of-type {stroke:var(--cyan);stroke-width:3;stroke-dasharray:none}
 
 @media(max-width:767px) {
-  .destination .section-intro,.destination-list {display:grid;grid-template-columns:1fr}
+  .destination-list {grid-template-columns:1fr}
 }
 
 .opening-sequence {

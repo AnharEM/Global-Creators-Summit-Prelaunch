@@ -39,9 +39,9 @@ export function Vision() {
   const { destination, vision } = homeReference
   return (
     <>
-      <section className="section light" aria-labelledby="destination-title">
-        <div className="shell split destination">
-          <div><SectionIntro info={destination} id="destination-title" />{destination.body.map(text => <p className="route-note" key={text}>{text}</p>)}</div>
+      <section className="section light destination-section" aria-labelledby="destination-title">
+        <div className="shell destination">
+          <SectionIntro info={destination} id="destination-title" />
           <ol className="destination-list">
             {destination.items.map(([title, description], index) => (
               <li key={title}>
@@ -50,6 +50,7 @@ export function Vision() {
               </li>
             ))}
           </ol>
+          {destination.body.map(text => <p className="route-note" key={text}>{text}</p>)}
         </div>
       </section>
 
