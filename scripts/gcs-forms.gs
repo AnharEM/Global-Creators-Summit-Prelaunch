@@ -59,7 +59,7 @@ const FORM_ROUTES = {
 
 function doPost(e) {
   const raw = e?.postData?.contents;
-  if (!raw || raw.length > 16000) return respond('invalid_request');
+  if (!raw || raw.length > 22000) return respond('invalid_request');
 
   let request;
   try {
@@ -71,11 +71,14 @@ function doPost(e) {
     return respond('invalid_request');
   }
 
+  const properties = PropertiesService.getScriptProperties();
+  const relaySecret = properties.getProperty('GCS_FORMS_RELAY_SECRET');
+  if (!relaySecret || request.relaySecret !== relaySecret) return respond('unauthorized');
+
   const route = FORM_ROUTES[request.form];
   const values = readFields(route, request.fields);
   if (!values) return respond('invalid_request');
 
-  const properties = PropertiesService.getScriptProperties();
   const spreadsheetId = properties.getProperty('SPREADSHEET_ID');
   const receivedAt = new Date();
 

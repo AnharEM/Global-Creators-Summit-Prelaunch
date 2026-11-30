@@ -4,6 +4,7 @@ const statuses = {
   invalid_request: 400,
   rate_limited: 429,
   busy: 503,
+  unauthorized: 502,
   processing_error: 502,
 }
 
@@ -12,20 +13,24 @@ function reply(status, code) {
 }
 
 export async function onRequestPost({ request, env }) {
+  const captchaSecret = env.GCS_RECAPTCHA_SECRET_KEY?.trim()
+  const relaySecret = env.GCS_FORMS_RELAY_SECRET
+  if (!captchaSecret || !relaySecret) return reply('unavailable', 503)
+
   const endpoint = (env.GCS_FORMS_WEBHOOK_URL || env.VITE_GCS_FORMS_WEBHOOK_URL || '').trim()
   if (!/^https:\/\/script\.google\.com\/macros\/s\/[\w-]+\/exec$/.test(endpoint)) {
     return reply('unavailable', 503)
   }
   if (request.headers.get('Origin') !== new URL(request.url).origin ||
       request.headers.get('Content-Type')?.split(';')[0] !== 'application/json' ||
-      Number(request.headers.get('Content-Length')) > 16000) {
+      Number(request.headers.get('Content-Length')) > 22000) {
     return reply('invalid_request', 400)
   }
 
   let payload
   try {
     const raw = await request.text()
-    if (raw.length > 16000) return reply('invalid_request', 400)
+    if (raw.length > 22000) return reply('invalid_request', 400)
     payload = JSON.parse(raw)
   } catch {
     return reply('invalid_request', 400)
@@ -35,11 +40,32 @@ export async function onRequestPost({ request, env }) {
     return reply('invalid_request', 400)
   }
 
+  if (typeof payload.token !== 'string' || !payload.token || payload.token.length > 6000) {
+    return reply('verification_failed', 403)
+  }
+
+  try {
+    const response = await fetch('https://www.google.com/recaptcha/api/siteverify', {
+      method: 'POST',
+      body: new URLSearchParams({ secret: captchaSecret, response: payload.token }),
+      signal: AbortSignal.timeout(5000),
+    })
+    if (!response.ok) return reply('verification_unavailable', 503)
+    const verdict = await response.json()
+    if (verdict?.['error-codes']?.length || verdict?.success !== true ||
+        verdict.action !== payload.form || verdict.hostname !== new URL(request.url).hostname ||
+        !Number.isFinite(verdict.score) || verdict.score < 0.5) {
+      return reply('verification_failed', 403)
+    }
+  } catch {
+    return reply('verification_unavailable', 503)
+  }
+
   try {
     const response = await fetch(endpoint, {
       method: 'POST',
       headers: { 'Content-Type': 'text/plain;charset=UTF-8' },
-      body: JSON.stringify({ form: payload.form, fields: payload.fields }),
+      body: JSON.stringify({ form: payload.form, fields: payload.fields, relaySecret }),
       signal: AbortSignal.timeout(18000),
     })
     if (response.ok) {

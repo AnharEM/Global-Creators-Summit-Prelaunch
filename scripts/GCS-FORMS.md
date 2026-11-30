@@ -19,7 +19,7 @@ All three forms send notifications to **FollowGCSummit@gmail.com**. A single Goo
 2. Replace the contents of `Code.gs` with the contents of [gcs-forms.gs](gcs-forms.gs), then save.
 3. Open **Project Settings → Script properties → Add script property**. Enter `SPREADSHEET_ID` as the property name and paste the ID as its value. Save.
 4. Select **Deploy → New deployment**, choose **Web app** as the type, set **Execute as** to **Me** and **Who has access** to **Anyone**. Deploy and approve the requested permissions under the GCS account.
-5. Copy the **Web app URL** ending in `/exec`. The web app accepts public form submissions, while the Sheet remains private. [Google Apps Script deployment guide](https://developers.google.com/apps-script/guides/web)
+5. Copy the **Web app URL** ending in `/exec`. The web app accepts requests authenticated by the Pages Function, while the Sheet remains private. [Google Apps Script deployment guide](https://developers.google.com/apps-script/guides/web)
 
 If updating an existing deployment, open **Deploy → Manage deployments**, edit the existing web app, select **New version**, and deploy. This keeps its URL.
 
@@ -28,6 +28,13 @@ If updating an existing deployment, open **Deploy → Manage deployments**, edit
 The tracked production configuration enables the forms with `VITE_GCS_FORMS_ENABLED=true`. In the Cloudflare Pages production environment, set `GCS_FORMS_WEBHOOK_URL` as a runtime secret using the Apps Script URL. Keep this URL in the Pages Function environment and use the ignored `.dev.vars` file for local Wrangler testing.
 
 Deploy from the repository with Cloudflare Pages Git integration or Wrangler so the deployment includes `functions/api/forms.js`. For local end-to-end testing, build the site and serve `dist` with `wrangler pages dev dist` and the runtime variable set. Vite preview serves static assets only.
+
+
+### Configure reCAPTCHA and relay authentication
+
+Create a [score-based reCAPTCHA key](https://developers.google.com/recaptcha/docs/v3) for the website’s hostnames. Set `VITE_GCS_RECAPTCHA_SITE_KEY` as a Cloudflare Pages build variable and `GCS_RECAPTCHA_SECRET_KEY` as a Pages Functions runtime secret.
+
+Generate a random relay secret, for example with `openssl rand -hex 32`. Set the same value as `GCS_FORMS_RELAY_SECRET` in Pages Functions secrets and in Apps Script properties. Update the Apps Script deployment and the Pages deployment together. Requests without a verified reCAPTCHA token or the relay secret are rejected. Retire any former public Apps Script deployments that remain on the unauthenticated version.
 
 ## 4. Verify all three forms
 
