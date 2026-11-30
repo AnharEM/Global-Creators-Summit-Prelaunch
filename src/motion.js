@@ -209,19 +209,23 @@ export function startMotion(root, resetScroll = false) {
         const animation = gsap.fromTo(targets, {yPercent:51, rotation:3, opacity:.32}, {
           yPercent:0, rotation:0, opacity:1, stagger:.14, duration:.8, ease:'power3.out', paused:true,
         })
-        const playback = createHeadingPlayback(animation)
-        headingPlayback.set(heading, playback)
-        headingVisibility.observe(heading)
-        ScrollTrigger.create({
-          trigger:heading, start:'top 88%', end:'bottom 16%',
-          onEnter:playback.enter, onEnterBack:playback.enter, onLeave:playback.leave, onLeaveBack:playback.leave,
-        })
+        headingPlayback.set(heading, createHeadingPlayback(animation))
       }
 
       function prepareHeadings(nearby) {
         // Batch tracking reads before SplitText and GSAP mutate the headings.
         const styles = nearby.map(heading => getComputedStyle(heading).letterSpacing)
         nearby.forEach((heading, index) => prepareHeading(heading, styles[index]))
+        // Measure trigger positions after all headings in this batch have been split and styled.
+        for (const heading of nearby) {
+          const playback = headingPlayback.get(heading)
+          if (!playback) continue
+          headingVisibility.observe(heading)
+          ScrollTrigger.create({
+            trigger:heading, start:'top 88%', end:'bottom 16%',
+            onEnter:playback.enter, onEnterBack:playback.enter, onLeave:playback.leave, onLeaveBack:playback.leave,
+          })
+        }
       }
 
       // Prepare the headings near the viewport and leave the rest until scrolling brings them closer.
