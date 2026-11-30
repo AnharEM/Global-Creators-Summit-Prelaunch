@@ -34,7 +34,7 @@ export function startMotion(root, resetScroll = false) {
       if (isScrolling !== 'native') ScrollTrigger.update()
     })
     gsap.ticker.add(tick)
-    const context = gsap.context(() => {
+    const context = gsap.context(scope => {
       gsap.to('.reading-progress', {scaleY: 1, ease:'none',
         scrollTrigger:{start:0, end:'max', scrub:true}})
       const finePointer = matchMedia('(hover: hover) and (pointer: fine)').matches
@@ -184,12 +184,16 @@ export function startMotion(root, resetScroll = false) {
         gsap.from(rows, {x:14, opacity:.4, duration:.58, stagger:.055, ease:'power3.out',
           scrollTrigger:{trigger:disciplines,start:'top 85%',once:true}})
       }
-      // Read tracking before SplitText and GSAP mutate the headings.
-      const headingStyles = Array.from(root.querySelectorAll('h1, h2, .impact h3, .interest-form h3, .social-handle'))
+      const headings = Array.from(root.querySelectorAll('h1, h2, .impact h3, .interest-form h3, .social-handle'))
         .filter(heading => !heading.closest('dialog') && !heading.querySelector('a, button'))
-        .map(heading => ({heading, letterSpacing:getComputedStyle(heading).letterSpacing}))
       const headingPlayback = new Map()
-      for (const {heading, letterSpacing} of headingStyles) {
+      const headingVisibility = new IntersectionObserver(entries => {
+        for (const entry of entries) {
+          if (!entry.isIntersecting) headingPlayback.get(entry.target)?.rearm()
+        }
+      })
+
+      function prepareHeading(heading, letterSpacing) {
         const accent = heading.querySelector('em, .hero-title-accent')
         const words = SplitText.create(heading, {
           type:'words', wordsClass:'scroll-word', ignore:accent || undefined, reduceWhiteSpace:false,
@@ -201,27 +205,43 @@ export function startMotion(root, resetScroll = false) {
           gsap.set(heading, {letterSpacing:0})
         }
         const targets = pieces.slice(-3)
-        if (!targets.length) continue
+        if (!targets.length) return
         const animation = gsap.fromTo(targets, {yPercent:51, rotation:3, opacity:.32}, {
           yPercent:0, rotation:0, opacity:1, stagger:.14, duration:.8, ease:'power3.out', paused:true,
         })
-        headingPlayback.set(heading, createHeadingPlayback(animation))
-      }
-      const headingVisibility = new IntersectionObserver(entries => {
-        for (const entry of entries) {
-          if (!entry.isIntersecting) headingPlayback.get(entry.target).rearm()
-        }
-      })
-      // Measure trigger positions after the word wrappers and tracking are in place.
-      for (const [heading, {enter, leave}] of headingPlayback) {
+        const playback = createHeadingPlayback(animation)
+        headingPlayback.set(heading, playback)
         headingVisibility.observe(heading)
         ScrollTrigger.create({
           trigger:heading, start:'top 88%', end:'bottom 16%',
-          onEnter:enter, onEnterBack:enter, onLeave:leave, onLeaveBack:leave,
+          onEnter:playback.enter, onEnterBack:playback.enter, onLeave:playback.leave, onLeaveBack:playback.leave,
         })
       }
 
+      function prepareHeadings(nearby) {
+        // Batch tracking reads before SplitText and GSAP mutate the headings.
+        const styles = nearby.map(heading => getComputedStyle(heading).letterSpacing)
+        nearby.forEach((heading, index) => prepareHeading(heading, styles[index]))
+      }
+
+      // Prepare the headings near the viewport and leave the rest until scrolling brings them closer.
+      const headingPreload = new IntersectionObserver(entries => {
+        const nearby = entries.filter(entry => entry.isIntersecting).map(entry => entry.target)
+        if (!nearby.length) return
+        nearby.forEach(heading => headingPreload.unobserve(heading))
+        scope.add(() => prepareHeadings(nearby))
+        ScrollTrigger.refresh(true)
+      }, {rootMargin:'100% 0px'})
+      const nearby = []
+      for (const heading of headings) {
+        const {top, bottom} = heading.getBoundingClientRect()
+        if (top < innerHeight * 2 && bottom > -innerHeight) nearby.push(heading)
+        else headingPreload.observe(heading)
+      }
+      prepareHeadings(nearby)
+
       return () => {
+        headingPreload.disconnect()
         headingVisibility.disconnect()
         document.removeEventListener('pointermove',pointer)
         document.removeEventListener('pointerleave',leavePointer)
