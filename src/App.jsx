@@ -4,6 +4,7 @@ import Footer from './components/Footer'
 import { informationPages, policySections, sourceLines } from './informationPages'
 import { updatePageHead } from './seo'
 import { trackPageView } from './analytics'
+import { isClarityPage, startClarity } from './clarity'
 
 const pageEntry = {
   '/': '/src/Home.jsx',
@@ -90,6 +91,8 @@ export default function App({ initialRoute } = {}) {
     trackPageView(pageRoute(route))
   }, [route])
 
+  useEffect(startClarity, [])
+
   useEffect(() => {
     const reduced = matchMedia('(prefers-reduced-motion: reduce)')
     let stop
@@ -120,6 +123,8 @@ export default function App({ initialRoute } = {}) {
     if (!link || link.target || link.hasAttribute('download')) return
     const next = new URL(link.href)
     if (next.origin !== window.location.origin || !Object.hasOwn(pages, next.pathname)) return
+    // Keep recorded pages and any page with a form in separate documents.
+    if (isClarityPage(next) !== isClarityPage(window.location)) return
     if (next.pathname === route) {
       nextLocation.current = null
       startTransition(() => setRoute(route))
