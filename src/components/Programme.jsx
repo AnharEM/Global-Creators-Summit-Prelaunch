@@ -6,8 +6,7 @@ import dayTwo from '../assets/programme-build.webp'
 import dayThree from '../assets/programme-share.webp'
 import creatorCollage from '../assets/summit-creator-collage.webp'
 import EditorialSteps from './EditorialSteps'
-import conceptImage from '../assets/concept.jpg'
-import creatorImage from '../assets/creator.jpg'
+import creatorImage from '../assets/creator-panel.webp'
 import loungeImage from '../assets/lounge.jpg'
 import SectionIntro from './SectionIntro'
 
@@ -23,22 +22,31 @@ const summitPurposes = [
   ['Connect people', UsersRound, '#ff65b5'],
   ['Spark ideas', Zap, '#5bdcff'],
   ['Create opportunities', Layers3, '#b483ff'],
-  ['Build a responsible future', Sprout, '#92d77d'],
+  ['Responsible future', Sprout, '#92d77d'],
 ]
 
 export function Concept() {
   const { about, why, ecosystem, objectives } = homeReference
+  const { lead, body, ...aboutHeading } = about
   return (
     <>
-    <section id="concept" className="section light" tabIndex={-1} aria-labelledby="concept-title">
-      <div className="shell split">
-        <div>
-          <SectionIntro info={about} id="concept-title" />
-          {about.body.map(text => <p className="route-note" key={text}>{text}</p>)}
+    <section id="concept" className="section creator-community" tabIndex={-1} aria-labelledby="gathering-title">
+      <div className="shell reference-gathering">
+        <SectionIntro id="gathering-title" info={aboutHeading} />
+        <div className="gathering-photo">
+          <img src={creatorCollage} width="1440" height="970" alt="A filmmaker, a musician and two creators collaborating" loading="lazy" decoding="async" />
         </div>
-        <div className="photo concept-photo">
-          <img src={conceptImage} width="1536" height="1024" loading="lazy" decoding="async" alt="Concept illustration of Global Creators Summit venue branding" />
+        <div className="gathering-copy">
+          <p className="lead">{lead}</p>
+          {body.map(text => <p className="lead" key={text}>{text}</p>)}
         </div>
+        <ul className="concept-purpose">
+          {summitPurposes.map(([label, Icon, color]) =>
+            <li key={label}>
+              <Icon className="summit-purpose-icon" style={{color}} strokeWidth={1.8} aria-hidden="true" />
+              <span>{label}</span>
+            </li>)}
+        </ul>
       </div>
     </section>
     <section id="why" className="section"><div className="shell split">
@@ -47,22 +55,6 @@ export function Concept() {
     </div></section>
     <section id="ecosystem" className="section creator-community">
       <div className="shell">
-        <section className="reference-gathering" aria-labelledby="gathering-title">
-          <div className="gathering-photo">
-            <img src={creatorCollage} width="1440" height="970" alt="A filmmaker, a musician and two creators collaborating" loading="lazy" decoding="async" />
-          </div>
-          <div>
-            <SectionIntro id="gathering-title" info={{label:'What is Global Creators Summit?', title:'A global gathering for the creator economy.', accent:'creator economy.',
-              lead:'Global Creators Summit brings together the communities shaping the creator economy, from individual creators to brands, platforms, investors, and policy leaders.'}} />
-            <ul className="concept-purpose">
-              {summitPurposes.map(([label, Icon, color]) =>
-                <li key={label}>
-                  <Icon className="summit-purpose-icon" style={{color}} strokeWidth={1.8} aria-hidden="true" />
-                  <span>{label}</span>
-                </li>)}
-            </ul>
-          </div>
-        </section>
         <div className="community-layout">
           <SectionIntro info={ecosystem} id="ecosystem-title" />
           <div className="reference-grid community-grid">

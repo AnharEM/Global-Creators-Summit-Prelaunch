@@ -61,9 +61,9 @@ export function prerenderPages() {
             // Start the first hero image before the browser parses the page body.
             const picture = body.match(/<picture[^>]*data-scene="1"[^>]*>(.*?)<\/picture>/s)?.[1]
             const mobile = picture?.match(/<source[^>]*srcSet="([^"]+)"/i)?.[1]
-            const tablet = picture?.match(/<img[^>]*\ssrc="([^"]+)"/i)?.[1]
+            const desktop = picture?.match(/<img[^>]*\ssrc="([^"]+)"/i)?.[1]
             if (mobile) hints.unshift('<link rel="preload" as="image" fetchpriority="high" href="' + mobile + '" media="(max-width:767px)">')
-            if (tablet) hints.unshift('<link rel="preload" as="image" fetchpriority="high" href="' + tablet + '" media="(min-width:768px) and (hover:none) and (any-pointer:coarse)">')
+            if (desktop) hints.unshift('<link rel="preload" as="image" fetchpriority="high" href="' + desktop + '" media="(min-width:768px)">')
           }
           const html = template
             .replace(/<title data-seo>.*?<\/title>/, () => [head, ...hints].join('\n    '))

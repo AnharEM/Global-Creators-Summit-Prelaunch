@@ -1,10 +1,10 @@
 import { ArrowUpRight } from 'lucide-react'
-import { content } from '../content'
-import logo from '../assets/summit-logo.png'
+import { shellContent } from '../shellContent'
+import logo from '../assets/summit-logo.webp'
 import { informationLinks, socialUrls } from '../informationPages'
 
 export default function Footer() {
-  const { social, footer } = content
+  const { social, footer } = shellContent
   return (
     <footer className="footer summit-footer">
       <div className="shell">

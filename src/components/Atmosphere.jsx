@@ -8,19 +8,27 @@ export default function Atmosphere({ className = '' }) {
     let intersecting = false
     let disposed = false
     let visual
+    let createVisual
     let loading = false
     function updateMotion() {
       const visible = intersecting && !document.hidden && !preference.matches
-      if (visible && !visual && !loading) {
-        loading = true
-        import('../summitAtmosphere').then(({ createAtmosphere }) => {
-          if (disposed) return
-          visual = createAtmosphere(element)
-          updateMotion()
-        }).catch(() => {})
-      } else {
+      if (visual || !visible) {
         visual?.setVisible(visible)
+        return
       }
+      if (createVisual) {
+        visual = createVisual(element)
+        createVisual = null
+        visual?.setVisible(true)
+        return
+      }
+      if (loading) return
+      loading = true
+      import('../summitAtmosphere').then(({ createAtmosphere }) => {
+        if (disposed) return
+        createVisual = createAtmosphere
+        updateMotion()
+      }).catch(() => {})
     }
     const observer = new IntersectionObserver(([entry]) => {
       intersecting = entry.isIntersecting

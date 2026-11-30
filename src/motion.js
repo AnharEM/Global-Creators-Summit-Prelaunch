@@ -29,7 +29,10 @@ export function startMotion(root, resetScroll = false) {
     syncMenu()
     if (resetScroll) scroll.scrollTo(0, {duration:.45,force:true})
     const tick = seconds => scroll.raf(seconds * 1000)
-    scroll.on('scroll', ScrollTrigger.update)
+    scroll.on('scroll', ({ isScrolling }) => {
+      // ScrollTrigger already sees native touch, keyboard and scrollbar events.
+      if (isScrolling !== 'native') ScrollTrigger.update()
+    })
     gsap.ticker.add(tick)
     const context = gsap.context(() => {
       gsap.to('.reading-progress', {scaleY: 1, ease:'none',
@@ -181,13 +184,34 @@ export function startMotion(root, resetScroll = false) {
         gsap.from(rows, {x:14, opacity:.4, duration:.58, stagger:.055, ease:'power3.out',
           scrollTrigger:{trigger:disciplines,start:'top 85%',once:true}})
       }
-      const accents = root.querySelectorAll('.section-intro h2 em, .impact h3, .scale h2, .interest-form h3, .social-handle')
-      for (const accent of accents) {
-        const targets = accent.matches('.section-intro h2 em') ? accent
-          : SplitText.create(accent, {type:'words', wordsClass:'scroll-word'}).words.slice(-3)
-        gsap.fromTo(targets, {yPercent:51, rotation:3, opacity:.32}, {
-          yPercent:0, rotation:0, opacity:1, stagger:.14, duration:.8, ease:'power3.out',
-          scrollTrigger:{trigger:accent, start:'top 88%', end:'bottom 16%', toggleActions:'restart complete restart complete'},
+      // Read tracking before SplitText and GSAP mutate the headings.
+      const headingStyles = Array.from(root.querySelectorAll('h1, h2, .impact h3, .interest-form h3, .social-handle'))
+        .filter(heading => !heading.closest('dialog') && !heading.querySelector('a, button'))
+        .map(heading => ({heading, letterSpacing:getComputedStyle(heading).letterSpacing}))
+      const textAnimations = []
+      for (const {heading, letterSpacing} of headingStyles) {
+        const accent = heading.querySelector('em, .hero-title-accent')
+        const words = SplitText.create(heading, {
+          type:'words', wordsClass:'scroll-word', ignore:accent || undefined, reduceWhiteSpace:false,
+        }).words
+        const pieces = accent ? [...words, accent] : words
+        // Keep the original tracking inside words without compressing the spaces between them.
+        if (words.length && parseFloat(letterSpacing) < 0) {
+          gsap.set(pieces, {letterSpacing})
+          gsap.set(heading, {letterSpacing:0})
+        }
+        const targets = pieces.slice(-3)
+        if (!targets.length) continue
+        const animation = gsap.fromTo(targets, {yPercent:51, rotation:3, opacity:.32}, {
+          yPercent:0, rotation:0, opacity:1, stagger:.14, duration:.8, ease:'power3.out', paused:true,
+        })
+        textAnimations.push({heading, animation})
+      }
+      // Measure trigger positions after the word wrappers and tracking are in place.
+      for (const {heading, animation} of textAnimations) {
+        ScrollTrigger.create({
+          trigger:heading, animation, start:'top 88%', end:'bottom 16%',
+          toggleActions:'restart complete restart complete',
         })
       }
 

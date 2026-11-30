@@ -16,11 +16,11 @@ export const homeReference = {
   },
   "about": {
     "label": "What is Global Creators Summit?",
-    "title": "One summit. One connected ecosystem.",
-    "accent": "One connected ecosystem.",
-    "lead": "Global Creators Summit (GCS) is an annual international summit designed to bring together the diverse communities shaping the global creator economy.",
+    "title": "One Summit. One Connected Ecosystem.",
+    "accent": "One Connected Ecosystem.",
+    "lead": "Global Creators Summit (GCS) is an annual international summit bringing together creators, brands, digital and social media platforms, technology and AI companies, entrepreneurs, media organisations, investors, academics, institutions, industry leaders and policymakers.",
     "body": [
-      "It connects creativity, knowledge, technology, commerce, entrepreneurship and policy dialogue in a shared environment for responsible influence."
+      "Guided by its core philosophy, “Shaping the Responsible Economy,” GCS seeks to transform creativity, knowledge, technology and influence into meaningful social and economic value through authenticity, accountability, innovation and global collaboration."
     ],
     "items": [],
     "note": ""

@@ -1,10 +1,10 @@
 import { useEffect, useRef, useState } from 'react'
 import { ArrowUpRight } from 'lucide-react'
-import { content } from '../content'
+import { shellContent } from '../shellContent'
 import logo from '../assets/summit-mark.png'
 import { informationLinks, informationPages } from '../informationPages'
 
-const links = content.nav.filter(([,href]) => ['#concept','#plan','#experience'].includes(href))
+const links = shellContent.nav.filter(([,href]) => ['#concept','#plan','#experience'].includes(href))
   .map(([label,href]) => [label, '/' + href])
 links.unshift(['Home', '/'])
 const contactLink = ['Contact', '/contact']
@@ -70,7 +70,7 @@ export default function Navbar({ route }) {
   return (
     <header className="masthead" data-route={route} data-compact={compact}>
       <div className="nav-bar">
-        <a className="brand" href="/"><img src={logo} width="35" height="38" alt="" /><span><span className="brand-name">GLOBAL CREATORS SUMMIT</span><small>{content.brand}</small></span></a>
+        <a className="brand" href="/"><img src={logo} width="35" height="38" alt="" /><span><span className="brand-name">GLOBAL CREATORS SUMMIT</span><small>{shellContent.brand}</small></span></a>
         <nav className="desktop-nav" aria-label="Primary">{desktopLinks.map(([label, href]) => <a href={href} key={href} aria-current={route === href && (route !== '/' || !active) ? 'page' : active && route + active === href ? 'location' : undefined}>{label}</a>)}</nav>
         <a className="button nav-join" href={route === '/founding-participant' ? '#apply' : '/founding-participant'}
           aria-current={active === '#apply' ? 'location' : undefined}
@@ -85,7 +85,7 @@ export default function Navbar({ route }) {
         delete document.documentElement.dataset.menuOpen
         setOpen(false)
       }}>
-        <div className="drawer-top"><span className="drawer-brand"><img src={logo} alt="" />{content.brand}</span><button className="drawer-toggle" aria-label="Close menu" onClick={() => dialog.current.close()}><span className="toggle-word">Close</span>{toggleIcon}</button></div>
+        <div className="drawer-top"><span className="drawer-brand"><img src={logo} alt="" />{shellContent.brand}</span><button className="drawer-toggle" aria-label="Close menu" onClick={() => dialog.current.close()}><span className="toggle-word">Close</span>{toggleIcon}</button></div>
         <nav aria-label="Main pages">{primaryPages.map(([label, href]) => (
           <a key={href} href={href} aria-current={route === href ? 'page' : undefined} onClick={() => dialog.current.close()}>
             <span>{label}</span>
@@ -96,7 +96,7 @@ export default function Navbar({ route }) {
             <a key={href} href={href} aria-current={route === href ? 'page' : undefined} onClick={() => dialog.current.close()}><span>{label}</span></a>
           )}
         </nav>
-        <div className="drawer-edition">{content.footer.meta[0]}<span>{content.footer.meta[2]}</span></div>
+        <div className="drawer-edition">{shellContent.footer.meta[0]}<span>{shellContent.footer.meta[2]}</span></div>
       </dialog>
     </header>
   )

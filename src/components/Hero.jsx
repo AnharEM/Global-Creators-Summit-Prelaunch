@@ -1,5 +1,6 @@
 import { useEffect, useRef, useState } from 'react'
 import { content } from '../content'
+import { shellContent } from '../shellContent'
 import stage from '../assets/scene-1.webp'
 import lounge from '../assets/scene-2.webp'
 import billboard from '../assets/scene-3.webp'
@@ -100,7 +101,7 @@ export default function Hero() {
         <div className="film-lines" aria-hidden="true">{slides.map(([src],i) => <i key={src} data-active={i === index} />)}</div>
       </div>
       <div className="hero-copy">
-        <p className="eyebrow hero-edition">{content.footer.meta[0]}</p>
+        <p className="eyebrow hero-edition">{shellContent.footer.meta[0]}</p>
         <h1 className="hero-title sr-only">
           <span>{content.hero.title.slice(0, -' Summit'.length)} </span>
           <span className="hero-title-accent">Summit {content.hero.year}</span>
@@ -111,7 +112,7 @@ export default function Hero() {
             if (event.pointerType !== 'mouse' || matchMedia('(prefers-reduced-motion: reduce)').matches) return
             const rect = event.currentTarget.getBoundingClientRect()
             event.currentTarget.style.translate = `${(event.clientX - rect.left - rect.width/2)*.13}px ${(event.clientY - rect.top - rect.height/2)*.2}px`
-          }} onPointerLeave={event => { event.currentTarget.style.translate = '' }}>{content.hero.cta}</a><small>{content.footer.meta[2]}</small></div>
+          }} onPointerLeave={event => { event.currentTarget.style.translate = '' }}>{content.hero.cta}</a><small>{shellContent.footer.meta[2]}</small></div>
       </div>
     </section>
   )
