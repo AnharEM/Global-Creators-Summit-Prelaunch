@@ -7,16 +7,17 @@ function loadRecaptcha() {
   if (!siteKey) return Promise.reject(new Error('reCAPTCHA is not configured'))
   recaptchaScript ??= new Promise((resolve, reject) => {
     const script = document.createElement('script')
-    script.src = 'https://www.google.com/recaptcha/api.js?render=explicit'
+    script.src = 'https://www.google.com/recaptcha/api.js?onload=gcsRecaptchaReady&render=explicit'
     function finish(error) {
       clearTimeout(timer)
+      delete window.gcsRecaptchaReady
       if (error) {
         script.remove()
         reject(error)
       } else resolve(window.grecaptcha)
     }
     const timer = setTimeout(() => finish(new Error('reCAPTCHA load timed out')), 8000)
-    script.onload = () => finish(window.grecaptcha?.render ? undefined : new Error('reCAPTCHA unavailable'))
+    window.gcsRecaptchaReady = () => finish(window.grecaptcha?.render ? undefined : new Error('reCAPTCHA unavailable'))
     script.onerror = () => finish(new Error('reCAPTCHA load failed'))
     document.head.append(script)
   }).catch(error => {
