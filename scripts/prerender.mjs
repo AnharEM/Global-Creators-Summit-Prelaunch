@@ -21,9 +21,15 @@ export function prerenderPages() {
       if (!config.build.write) return
       const output = resolve(config.root, config.build.outDir)
       const index = resolve(output, 'index.html')
-      const template = (await readFile(index, 'utf8')).replace(
+      const builtIndex = await readFile(index, 'utf8')
+      const openingLogo = builtIndex.match(/<picture class="opening-logo">\s*<source\s+media="([^"]+)"\s+srcset="([^"]+)"/i)
+      // Use the same URL and media condition as the picture to preload only the visible logo.
+      const openingLogoHint = openingLogo
+        ? '<link rel="preload" as="image" fetchpriority="high" href="' + openingLogo[2] + '" media="' + openingLogo[1] + '">'
+        : ''
+      const template = builtIndex.replace(
         /(<title data-seo>.*?<\/title>)([\s\S]*?)(\n[ \t]*<link rel="stylesheet"[^>]*>)/,
-        (_, title, scripts, stylesheet) => `${stylesheet.trim()}\n    ${title}${scripts}`,
+        (_, title, scripts, stylesheet) => [stylesheet.trim(), openingLogoHint, title + scripts].filter(Boolean).join('\n    '),
       )
       if (!template.includes('<div id="root"></div>') || !template.includes('<title data-seo>')) {
         throw new Error('Missing SEO title or root element in the built HTML template.')

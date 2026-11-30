@@ -1628,4 +1628,9 @@ body {background-color:#050B18}
 .form-captcha-overlay {position:fixed;inset:0;z-index:1000;background:#020a1dbb}
 .form-captcha-dialog {height:fit-content;overscroll-behavior:contain}
 .form-captcha-widget {display:grid;justify-items:center;min-width:0;margin-block:.75rem}
-.form-captcha-widget iframe {clip-path:inset(2px round 4px)}
+/* Crop the iframe gutter in both the compact and standard Google widgets. */
+.form-captcha-widget iframe {
+  display:block;
+  border:0;
+  clip-path:inset(4px round 4px);
+}
