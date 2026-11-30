@@ -3,18 +3,18 @@ import shareImage from './assets/summit-social-preview.jpg'
 
 export const siteOrigin = 'https://globalcreatorssummit.com'
 const siteName = 'Global Creators Summit'
-const siteTitle = 'Global Creators Summit 2027'
+const homeTitle = siteName + ' - Shaping the Responsible Economy'
 
 const descriptions = {
-  '/': 'Explore Global Creators Summit 2027, the inaugural international summit on the responsible creator economy, and learn how to become a Founding Participant.',
-  '/founding-participant': 'Explore Founding Participant eligibility, selection and recognition at Global Creators Summit 2027. Preview the free pre-registration application.',
-  '/faq': 'Find answers about Global Creators Summit 2027, including event plans, Founding Participant eligibility, selection, recognition and pre-registration.',
-  '/contact': 'Find official contact channels for Global Creators Summit enquiries about participation, partnerships, media, accessibility and privacy.',
-  '/privacy-policy': 'Read how Global Creators Summit handles personal information, including application data, communications and privacy rights.',
-  '/terms-and-conditions': 'Read the terms governing use of the Global Creators Summit website, Founding Participant pre-registration and official communications.',
-  '/cookie-policy': 'Learn how the Global Creators Summit website uses cookies and local storage, and how you can manage your preferences.',
-  '/accessibility': 'Read the Global Creators Summit accessibility statement and find out how to request assistance or report a website accessibility issue.',
-  '/communication-policy': 'Find the official Global Creators Summit communication channels, expected response times and guidance for verifying messages.',
+  '/': 'Global Creators Summit is an international platform connecting creators, brands, technology leaders and industry experts to shape the responsible economy.',
+  '/founding-participant': 'Preregister for Global Creators Summit and express your interest in participating in an international gathering of the creator economy.',
+  '/faq': 'Find answers to frequently asked questions about Global Creators Summit, participation, registration, programmes and event information.',
+  '/contact': 'Connect with Global Creators Summit for general enquiries, partnerships, sponsorships, media opportunities and participation details.',
+  '/privacy-policy': 'Learn how Global Creators Summit collects, uses, protects and manages personal information and respects your privacy.',
+  '/terms-and-conditions': 'Review the terms and conditions governing the use of the Global Creators Summit website and its services.',
+  '/cookie-policy': 'Understand how Global Creators Summit uses cookies and related technologies and how you can manage your preferences.',
+  '/accessibility': "Learn about Global Creators Summit's commitment to digital accessibility and an inclusive website experience.",
+  '/communication-policy': "Understand Global Creators Summit's communication practices, official correspondence and information sharing policies.",
 }
 
 const socialDescriptions = {
@@ -35,17 +35,24 @@ const pageLabels = {
   ...Object.fromEntries(Object.entries(informationPages).map(([path, page]) => [path, page.title])),
 }
 
+const searchTitleLabels = {
+  '/founding-participant': 'Preregister',
+  '/faq': 'Frequently Asked Questions',
+  '/contact': 'Contact Us',
+}
+
 export function pageHead(path) {
   const meta = (name, content) => ['meta', { name, content }]
   const title = text => ['title', {}, text]
   if (!Object.hasOwn(descriptions, path)) {
-    return [title('Page not found | ' + siteTitle), meta('robots', 'noindex')]
+    return [title('Page not found | ' + siteName), meta('robots', 'noindex')]
   }
 
   const url = siteOrigin + path
   const image = siteOrigin + shareImage
   const label = pageLabels[path]
-  const pageTitle = label ? label + ' | ' + siteTitle : siteTitle
+  const titleLabel = searchTitleLabels[path] ?? label
+  const pageTitle = titleLabel ? titleLabel + ' | ' + siteName : homeTitle
   const socialDescription = socialDescriptions[path]
   const og = (property, content) => ['meta', { property: 'og:' + property, content }]
 
@@ -76,6 +83,7 @@ export function pageHead(path) {
   return [
     title(pageTitle),
     meta('description', descriptions[path]),
+    meta('robots', 'index, follow'),
     ['link', { rel: 'canonical', href: url }],
     og('type', 'website'),
     og('site_name', siteName),
