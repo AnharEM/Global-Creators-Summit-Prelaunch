@@ -14,7 +14,7 @@ function reply(status, code) {
 
 export async function onRequestPost({ request, env }) {
   const captchaSecret = env.GCS_RECAPTCHA_SECRET_KEY?.trim()
-  const relaySecret = env.GCS_FORMS_RELAY_SECRET
+  const relaySecret = env.GCS_FORMS_RELAY_SECRET?.trim()
   if (!captchaSecret || !relaySecret) return reply('unavailable', 503)
 
   const endpoint = (env.GCS_FORMS_WEBHOOK_URL || env.VITE_GCS_FORMS_WEBHOOK_URL || '').trim()

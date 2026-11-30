@@ -72,7 +72,7 @@ function doPost(e) {
   }
 
   const properties = PropertiesService.getScriptProperties();
-  const relaySecret = properties.getProperty('GCS_FORMS_RELAY_SECRET');
+  const relaySecret = properties.getProperty('GCS_FORMS_RELAY_SECRET')?.trim();
   if (!relaySecret || request.relaySecret !== relaySecret) return respond('unauthorized');
 
   const route = FORM_ROUTES[request.form];
