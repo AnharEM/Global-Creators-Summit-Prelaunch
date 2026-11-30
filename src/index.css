@@ -1637,3 +1637,6 @@ body {background-color:#050B18}
     animation:mark-in .45s ease-out both;
   }
 }
+
+.form-captcha {margin-block:.85rem .25rem;min-width:0}
+.form-captcha button {text-decoration:underline;text-underline-offset:.2em}

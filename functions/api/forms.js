@@ -53,8 +53,8 @@ export async function onRequestPost({ request, env }) {
     if (!response.ok) return reply('verification_unavailable', 503)
     const verdict = await response.json()
     if (verdict?.['error-codes']?.length || verdict?.success !== true ||
-        verdict.action !== payload.form || verdict.hostname !== new URL(request.url).hostname ||
-        !Number.isFinite(verdict.score) || verdict.score < 0.5) {
+        verdict.hostname !== new URL(request.url).hostname ||
+        Object.hasOwn(verdict, 'score')) {
       return reply('verification_failed', 403)
     }
   } catch {

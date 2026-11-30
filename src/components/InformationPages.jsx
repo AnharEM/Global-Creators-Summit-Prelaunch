@@ -1,5 +1,6 @@
+import FormCaptcha from './FormCaptcha'
 import FormConfirmation from './FormConfirmation'
-import { formsConnected, requestFailed, sendForm } from '../formSubmission'
+import { formsConnected, formFailureMessage, sendForm } from '../formSubmission'
 import { useEffect, useRef, useState } from 'react'
 import { ArrowUpRight, Check, ChevronDown, Mail, Phone, ShieldCheck } from 'lucide-react'
 import { socialUrls } from '../informationPages'
@@ -150,14 +151,14 @@ export function ContactPage({ lines }) {
     }
     setSending(true)
     try {
-      await sendForm('contact', { category: category.slice(0, -1), email: email.value, message })
+      await sendForm('contact', { category: category.slice(0, -1), email: email.value, message }, form)
       form.reset()
       setCategory(categories[0].title)
       setMessage('')
       setError(false)
       setConfirmed(true)
-    } catch {
-      setStatus(requestFailed)
+    } catch (error) {
+      setStatus(formFailureMessage(error))
     } finally {
       setSending(false)
     }
@@ -215,6 +216,7 @@ export function ContactPage({ lines }) {
               onChange={event => {setMessage(event.target.value);setPreview(null);if (error) setError(false)}} />
             <small id="contact-count">{limit - message.length} characters remaining</small>
             {error && <p className="contact-error" id="contact-error">Enter a message.</p>}
+            {formsConnected && <FormCaptcha />}
             <button className="button" type="submit" disabled={sending}>{sending ? 'Sending…' : formsConnected ? 'Send message' : 'Preview message'}</button>
           </form>
           <div role="status">

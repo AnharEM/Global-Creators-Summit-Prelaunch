@@ -32,7 +32,7 @@ Deploy from the repository with Cloudflare Pages Git integration or Wrangler so 
 
 ### Configure reCAPTCHA and relay authentication
 
-Create a [score-based reCAPTCHA key](https://developers.google.com/recaptcha/docs/v3) for the website’s hostnames. Set `VITE_GCS_RECAPTCHA_SITE_KEY` as a Cloudflare Pages build variable and `GCS_RECAPTCHA_SECRET_KEY` as a Pages Functions runtime secret.
+Create a new website key with challenges and the checkbox enabled. Use the [reCAPTCHA v2 Checkbox key type](https://developers.google.com/recaptcha/docs/display) for the website’s hostnames. Set both new keys before deploying this change. Set `VITE_GCS_RECAPTCHA_SITE_KEY` as a Cloudflare Pages build variable and `GCS_RECAPTCHA_SECRET_KEY` as a Pages Functions runtime secret.
 
 Generate a random relay secret, for example with `openssl rand -hex 32`. Set the same value as `GCS_FORMS_RELAY_SECRET` in Pages Functions secrets and in Apps Script properties. Update the Apps Script deployment and the Pages deployment together. Requests without a verified reCAPTCHA token or the relay secret are rejected. Retire any former public Apps Script deployments that remain on the unauthenticated version.
 

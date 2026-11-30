@@ -1,9 +1,10 @@
+import FormCaptcha from './FormCaptcha'
 import { useState } from 'react'
 import { ChevronDown } from 'lucide-react'
 import FormConfirmation from './FormConfirmation'
 import { applicationSteps, participantReference } from '../participantContent'
 
-import { formsConnected, requestFailed, sendForm } from '../formSubmission'
+import { formsConnected, formFailureMessage, sendForm } from '../formSubmission'
 
 const progressLabels = ['Personal profile', 'Creator profile', 'Final application']
 const autocomplete = { fullname:'name', country:'country-name', city:'address-level2', email:'email', whatsapp:'tel' }
@@ -59,9 +60,9 @@ export default function ParticipantForm() {
       if (formsConnected) {
         setSending(true)
         try {
-          await sendForm('participant', values)
-        } catch {
-          setStatus(requestFailed)
+          await sendForm('participant', values, event.currentTarget)
+        } catch (error) {
+          setStatus(formFailureMessage(error))
           return
         } finally {
           setSending(false)
@@ -147,6 +148,7 @@ export default function ParticipantForm() {
                 })}
               </div>
             </fieldset>
+            {formsConnected && step === applicationSteps.length - 1 && <FormCaptcha />}
             <div className="route-actions">
               {step > 0 && <button className="route-secondary" type="button" disabled={sending} onClick={() => move(step - 1)}>Back</button>}
               <button className="button" type="submit" disabled={sending}>{sending ? 'Sending…' : step < applicationSteps.length - 1 ? 'Continue →' : formsConnected ? 'Submit application' : 'Preview application'}</button>
