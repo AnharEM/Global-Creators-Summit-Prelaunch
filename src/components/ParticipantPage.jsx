@@ -29,7 +29,7 @@ export default function ParticipantPage() {
         <div className="participant-hero-copy">
           <Breadcrumb current="Founding Participant" />
           <p className="eyebrow">{home.label}</p>
-          <h1>{home.title.slice(0,-home.accent.length)}<em>{home.accent}</em></h1>
+          <h1>{home.title.slice(0,-home.accent.length)}<em><span>{home.accent}</span></em></h1>
           <p className="lead">{home.lead}</p><p className="route-fee">{home.fee}</p>
           <div className="route-actions"><a className="button" href="#apply">{home.applyLabel}</a></div>
           <p className="route-note participant-hero-note">{home.micro}</p>

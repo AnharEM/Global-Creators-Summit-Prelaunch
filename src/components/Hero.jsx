@@ -114,7 +114,7 @@ export default function Hero() {
         <p className="eyebrow hero-edition">{shellContent.footer.meta[0]}</p>
         <h1 className="hero-title sr-only">
           <span>{content.hero.title.slice(0, -' Summit'.length)} </span>
-          <span className="hero-title-accent">Summit {content.hero.year}</span>
+          <span className="hero-title-accent"><span>Summit {content.hero.year}</span></span>
         </h1>
         <p className="tagline hero-tagline">{content.hero.tagline}</p>
         <div className="hero-actions"><a className="button magnet" href="#reserve"

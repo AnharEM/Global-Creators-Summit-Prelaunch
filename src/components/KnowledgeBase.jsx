@@ -34,7 +34,7 @@ export default function KnowledgeBase() {
         <div>
           <Breadcrumb current="FAQ" />
           <p className="knowledge-label">Knowledge base</p>
-          <h1>Frequently Asked <em>Questions</em></h1>
+          <h1>Frequently Asked <em><span>Questions</span></em></h1>
           <p className="lead">Explore the summit, Founding Participant eligibility, recognition, and the application preview.</p>
         </div>
       </div>

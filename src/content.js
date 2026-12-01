@@ -7,16 +7,16 @@ export const content = {
   },
   "impact": [
     [
-      "Millions in potential business value.",
-      "Commercial conversations can grow through partnerships, sponsorships, technology, services, commerce and creator collaborations."
+      "Millions in Potential Business Value.",
+      "New commercial opportunities through brand partnerships, sponsorships, technology solutions, investments and creator collaborations."
     ],
     [
-      "Relationships beyond measure.",
-      "Connections formed between creators, brands, investors, institutions and platforms can create value far beyond the event itself."
+      "Connections That Create Lasting Value.",
+      "Meaningful relationships among creators, brands, investors, institutions and platforms, opening doors to long-term partnerships and cross-border opportunities."
     ],
     [
-      "A global spotlight for the host destination.",
-      "Creator content, business tourism and international media attention can strengthen the host region’s global positioning."
+      "A Global Spotlight for the Host Destination.",
+      "International media exposure, creator-generated content, business tourism and cultural engagement can strengthen the host destination’s global visibility and economic potential."
     ]
   ],
   "founding": {

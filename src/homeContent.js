@@ -1,3 +1,5 @@
+import { foundingStatusFAQ } from './faqContent'
+
 export const homeReference = {
   "founding": {
     "label": "An Exclusive Opportunity",
@@ -16,8 +18,8 @@ export const homeReference = {
   },
   "about": {
     "label": "What is Global Creators Summit?",
-    "title": "One Summit. One Connected Ecosystem.",
-    "accent": "One Connected Ecosystem.",
+    "title": "Creativity Meets Responsible Growth",
+    "accent": "Responsible Growth",
     "lead": "Global Creators Summit (GCS) is an annual international summit bringing together creators, brands, digital and social media platforms, technology and AI companies, entrepreneurs, media organisations, investors, academics, institutions, industry leaders and policymakers.",
     "body": [
       "Guided by its core philosophy, “Shaping the Responsible Economy,” GCS seeks to transform creativity, knowledge, technology and influence into meaningful social and economic value through authenticity, accountability, innovation and global collaboration."
@@ -27,11 +29,11 @@ export const homeReference = {
   },
   "why": {
     "label": "Why Global Creators Summit?",
-    "title": "Why influence needs responsibility.",
-    "accent": "responsibility.",
-    "lead": "Creators are no longer just creating content. They influence culture, public opinion, learning, consumer decisions and economic activity.",
+    "title": "Guiding Creators. Lighting the Way Forward",
+    "accent": "Lighting the Way Forward",
+    "lead": "As the Attention Economy and Recommendation Economy evolve toward a Responsible Economy, creators face emerging standards, technological disruption, changing audience expectations, and new economic realities.",
     "body": [
-      "The Attention Economy rewards visibility. The Recommendation Economy turns trust into decisions. GCS advances the idea of a Responsible Economy, where creative and commercial success are aligned with accountability."
+      "GCS exists to help creators navigate this transformation, understand opportunities and challenges, explore advanced equipment, AI, and emerging creative tools, and develop the capabilities needed to remain relevant and competitive."
     ],
     "items": [],
     "note": "",
@@ -174,25 +176,25 @@ export const homeReference = {
     "body": [],
     "items": [
       [
-        "Day 1 · Spark",
-        "Opening keynote, creator showcase and welcome networking."
+        "Day 1 · Connect",
+        "Opening keynote, leadership discussions, roundtable sessions, creator showcases, exhibition and booth experiences, and welcome networking with fellow participants."
       ],
       [
-        "Day 2 · Build",
-        "Workshops, live demonstrations and mentor sessions across creative tracks."
+        "Day 2 · Empower",
+        "Workshops, open policy debates with policymakers, launch pads, live demos, mentoring across creative tracks, two dedicated networking sessions, and a gala dinner."
       ],
       [
-        "Day 3 · Share",
-        "Collaboration lab, creator awards and closing celebration."
+        "Day 3 · Celebrate",
+        "Collaboration labs, special discount announcements, creator awards, closing celebration, and the announcement of a two-day host destination tour for pre-booked creators."
       ]
     ],
     "note": "Programme formats are indicative and subject to final confirmation."
   },
   "tracks": {
-    "label": "Pick your passion",
-    "title": "Many ways to create.",
-    "accent": "to create.",
-    "lead": "Eight proposed tracks bring distinct creative disciplines together.",
+    "label": "For passionate creators",
+    "title": "Come. Learn. Grow.",
+    "accent": "Grow.",
+    "lead": "GCS will offer practical knowledge, innovation, opportunities, and meaningful connections across eight creative and professional disciplines.",
     "body": [],
     "items": [],
     "note": ""
@@ -251,7 +253,7 @@ export const homeReference = {
         "Explore knowledge exchange, policy dialogue and destination partnerships."
       ]
     ],
-    "note": "Partnership formats, contact details and commercial terms will be announced through the official website. No partnership is implied or confirmed."
+    "note": "Interested in exploring these opportunities, building meaningful partnerships, and growing together? Simply use our 'Let's Connect' button."
   },
   "vision": {
     "label": "Our global vision",
@@ -291,6 +293,7 @@ export const homeReference = {
           "International participation requires careful coordination with relevant authorities across security, protocol, mobility, tourism, infrastructure and emergency services. The host destination will be finalised when the necessary operational and institutional arrangements can support the intended standard. Operational shortcomings could affect participants, the summit and the host destination’s reputation."
         ]
       ],
+      foundingStatusFAQ,
       [
         "Does preregistration cost anything?",
         [

@@ -34,12 +34,10 @@ export const participantReference = {
   },
   "eligibility": {
     "label": "Who can apply?",
-    "title": "Your work. Your identity.",
-    "accent": "Your identity.",
-    "lead": "Creators from different countries, languages and creative disciplines are invited to express their interest.",
-    "body": [
-      "Follower count alone does not determine selection. Applications are assessed through digital assessment, profile verification and Selection Committee review."
-    ],
+    "title": "Be One of the 100.",
+    "accent": "the 100.",
+    "lead": "Creators across countries, languages, and disciplines are invited to become Founding Participants. Only 100 early applicants will be selected through confidential criteria, digital assessment, profile verification, and committee review, not follower count alone.",
+    "body": [],
     "items": [],
     "note": "",
     "disciplines": [

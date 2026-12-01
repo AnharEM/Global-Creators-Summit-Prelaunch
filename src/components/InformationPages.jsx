@@ -22,7 +22,7 @@ function InformationHero({ title, badge, children, current = title }) {
     <div className="shell">
       <nav className="route-breadcrumb" aria-label="Breadcrumb"><a href="/">Home</a><span aria-hidden="true">›</span><span aria-current="page">{current}</span></nav>
       <p className="knowledge-label">{badge}</p>
-      <h1><em>{title}</em></h1>
+      <h1><em><span>{title}</span></em></h1>
       {children}
     </div>
   </section>

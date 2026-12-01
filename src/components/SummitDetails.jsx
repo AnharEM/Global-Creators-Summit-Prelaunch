@@ -24,11 +24,16 @@ export function Scale() {
           </dl>
         </div>
       </section>
-      <section className="section impact light" aria-label="Summit impact">
-        <div className="shell impact-grid grid md:grid-cols-3">
-          {impact.map(([title, description]) => (
-            <article key={title}><h3>{title}</h3><p>{description}</p></article>
-          ))}
+      <section className="section impact light" aria-labelledby="impact-title">
+        <div className="shell">
+          <div className="section-intro impact-intro">
+            <h2 id="impact-title">Value Beyond <em><span>the Summit</span></em></h2>
+          </div>
+          <div className="impact-grid grid md:grid-cols-3">
+            {impact.map(([title, description]) => (
+              <article key={title}><h3>{title}</h3><p>{description}</p></article>
+            ))}
+          </div>
         </div>
       </section>
     </>

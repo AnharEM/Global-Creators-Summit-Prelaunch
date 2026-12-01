@@ -131,8 +131,13 @@ h1,h2,h3 {text-wrap:balance}
 .hero h1 {font-size:clamp(3.8rem,6.5vw,7.1rem);line-height:.92;letter-spacing:-.078em;font-weight:760;margin:.24em 0}
 .line-mask,.line-mask > span {display:block}
 .line-mask {overflow:hidden;padding-bottom:.09em;margin-bottom:-.09em}
-.line-mask:last-child > span,.hero-title-accent,.opening-year,.section-intro em,.route-hero h1 em {
+.line-mask:last-child > span,.opening-year,.hero-title-accent > span,.section-intro em > span,.route-hero h1 em > span {
   background-image:var(--grad);background-clip:text;color:transparent;
+}
+/* Give each wrapped line the full gradient while the outer accent moves as one. */
+.hero-title-accent > span,.section-intro em > span,.route-hero h1 em > span {
+  -webkit-box-decoration-break:clone;box-decoration-break:clone;
+  padding-inline-end:.14em;margin-inline-end:-.14em;
 }
 .line-mask:last-child > span,.section-intro em {width:fit-content;font-style:normal}
 .tagline,.lead {font-size:clamp(1.06rem,1.5vw,1.45rem);color:#edf4ff}
@@ -155,8 +160,9 @@ h1,h2,h3 {text-wrap:balance}
 .stats dt {font-size:clamp(2rem,3.7vw,3.8rem);font-weight:730;line-height:1;letter-spacing:-.07em}
 .stats dd,p,dd {color:var(--muted)} .stats dd {margin-top:.4rem}
 .impact-grid,.days,.timeline {gap:1rem}
+.impact-intro {margin-bottom:clamp(1rem,2vw,1.5rem)}
 .impact article,.days li,.interest-form,.media-panel,.timeline li,.destination-list li {background:var(--reference-gradient-5);border:1px solid var(--line);border-radius:1rem;padding:clamp(1.3rem,2.8vw,2.6rem)}
-.impact article:first-child,.days li:nth-child(2) {background:var(--color-ink3)}
+.days li:nth-child(2) {background:var(--color-ink3)}
 .impact h3,.days h3,.destination-list h3,.timeline h3 {font-size:clamp(1.35rem,2.25vw,2.1rem);line-height:1.12;letter-spacing:-.045em;font-weight:690;margin-bottom:.65rem}
 .founding,.tracks-section,.media,.footer {background:var(--reference-gradient-5)}
 .memento {display:grid;place-items:center;background:var(--reference-gradient-4);perspective:900px}

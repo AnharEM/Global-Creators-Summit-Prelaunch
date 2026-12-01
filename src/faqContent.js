@@ -1,3 +1,10 @@
+export const foundingStatusFAQ = [
+  "Will all attendees receive Founding Participant status?",
+  [
+    "No. This historic recognition is limited to 100 applicants selected through a rigorous process involving digital assessment, profile verification, and Selection Committee review, subject to confirmed participation."
+  ]
+]
+
 export const faqEntries = [
   [
     "General & Summit",
@@ -13,6 +20,7 @@ export const faqEntries = [
       "International participation requires careful coordination with relevant authorities across security, protocol, mobility, tourism, infrastructure and emergency services. The host destination will be finalised when the necessary operational and institutional arrangements can support the intended standard. Operational shortcomings could affect participants, the summit and the host destination’s reputation."
     ]
   ],
+  ["Eligibility & Selection", ...foundingStatusFAQ],
   [
     "General & Summit",
     "Does preregistration cost anything?",
