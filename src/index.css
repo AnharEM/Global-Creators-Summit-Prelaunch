@@ -1578,3 +1578,4 @@ body {background-color:#050B18}
   border:0;
   clip-path:inset(4px round 4px);
 }
+.form-captcha-widget[data-size="compact"] iframe {clip-path:inset(4px 8px 8px 4px round 4px)}

@@ -87,10 +87,12 @@ export function requestCaptcha() {
 
     loadRecaptcha().then(api => {
       if (!overlay.isConnected) return
+      const size = widget.clientWidth < 304 ? 'compact' : 'normal'
+      widget.dataset.size = size
       api.render(widget, {
         sitekey: siteKey,
         theme: 'dark',
-        size: widget.clientWidth < 304 ? 'compact' : 'normal',
+        size,
         callback: token => finish(undefined, token),
         'expired-callback': () => {
           status.hidden = false
