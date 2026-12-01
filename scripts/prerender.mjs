@@ -85,6 +85,8 @@ export function prerenderPages() {
                 '" imagesizes="' + mobileSizes + '" media="' + mobileMedia + '">')
             }
             if (desktop) hints.unshift('<link rel="preload" as="image" fetchpriority="high" href="' + desktop + '" media="(min-width:768px)">')
+            // Set the mobile curtain's clock before the React entry and its dependencies execute.
+            hints.push('<script defer src="' + assetHref('opening-clock.js') + '"></script>')
           }
           const html = template
             .replace(/<title data-seo>.*?<\/title>/, () => [head, ...hints].join('\n    '))
