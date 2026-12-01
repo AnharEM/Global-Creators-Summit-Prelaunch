@@ -407,6 +407,15 @@ body {font-size:1.25rem;line-height:1.65}
   99% {clip-path:polygon(0 0,100% 0,100% -25%,0 0)}
   100% {opacity:0;visibility:hidden;clip-path:inset(0 0 100%)}
 }
+@media (max-width:767px) and (prefers-reduced-motion:no-preference) {
+  .opening-sequence {animation-name:stage-unveil-mobile}
+}
+@keyframes stage-unveil-mobile {
+  0%,69.6% {clip-path:polygon(0 0,100% 0,100% 100%,0 100%)}
+  99% {clip-path:polygon(0 0,100% 0,100% -25%,0 0)}
+  /* Both final polygons have no visible area inside the viewport. */
+  100% {opacity:0;clip-path:polygon(0 0,100% 0,100% 0,0 0)}
+}
 .hero .tagline {margin-top:clamp(.8rem,1.6vw,1.5rem)}
 @media(min-width:1024px) and (prefers-reduced-motion:no-preference) and (not ((hover:none) and (pointer:coarse))) {
   .opening-sequence {--opening-sequence-display:grid}
