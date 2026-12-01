@@ -2,7 +2,7 @@ import { trackFormSuccess } from './analytics'
 import { captchaError, requestCaptcha } from './components/FormCaptcha'
 
 export const formsConnected = import.meta.env.VITE_GCS_FORMS_ENABLED === 'true'
-export const requestFailed = 'We couldn’t confirm receipt. Your entries are still here. Contact FollowGCSummit@gmail.com for help before sending again.'
+export const requestFailed = 'We couldn’t confirm receipt. Your entries are still here. Contact Mail@GlobalCreatorsSummit.com for help before sending again.'
 
 export function formFailureMessage(error) {
   return error?.name === 'CaptchaError' ? error.message : requestFailed
