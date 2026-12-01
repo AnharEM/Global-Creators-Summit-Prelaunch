@@ -10,6 +10,7 @@ function gtag() {
 function loadAnalytics() {
   const script = document.createElement('script')
   script.async = true
+  script.fetchPriority = 'low'
   script.src = 'https://www.googletagmanager.com/gtag/js?id=' + measurementId
   document.head.append(script)
 }

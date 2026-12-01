@@ -1,4 +1,4 @@
-import { foundingStatusFAQ } from './faqContent'
+import { foundingStatusFAQ } from './foundingStatusFAQ'
 
 export const homeReference = {
   "founding": {

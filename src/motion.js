@@ -146,8 +146,23 @@ export function startMotion(root, resetScroll = false) {
         gsap.from(card, {y:18,opacity:.62,duration:.52,ease:'power3.out',clearProps:'opacity,transform',
           scrollTrigger:{trigger:card,start:'top 94%',once:true}})
       }
+      // Build below-the-fold reveals before their sections reach the screen.
+      const pendingReveals = new Map()
+      const revealPreload = new IntersectionObserver(entries => {
+        for (const entry of entries) {
+          if (!entry.isIntersecting) continue
+          revealPreload.unobserve(entry.target)
+          const prepare = pendingReveals.get(entry.target)
+          pendingReveals.delete(entry.target)
+          if (prepare) scope.add(prepare)
+        }
+      }, {rootMargin:'1000px 0px'})
+      function prepareNear(element, prepare) {
+        pendingReveals.set(element, prepare)
+        revealPreload.observe(element)
+      }
       const launchMetrics = root.querySelector('.scale .stats')
-      if (launchMetrics) {
+      if (launchMetrics) prepareNear(launchMetrics, () => {
         const launchReveal = gsap.timeline({
           scrollTrigger:{trigger:'#scale',start:'top 80%',once:true},
         })
@@ -173,17 +188,17 @@ export function startMotion(root, resetScroll = false) {
             onComplete:() => {display.textContent = label},
           }, .19 + index * .13)
         }
-      }
+      })
       for (const grid of root.querySelectorAll('.reference-grid, .editorial-steps, .programme-days, .concept-purpose, .venue-details')) {
-        gsap.from(grid.children, {y:36, opacity:.3, duration:.72, stagger:.085, ease:'power2.out',
-          scrollTrigger:{trigger:grid,start:'top 93%',once:true}})
+        prepareNear(grid, () => gsap.from(grid.children, {y:36, opacity:.3, duration:.72, stagger:.085, ease:'power2.out',
+          scrollTrigger:{trigger:grid,start:'top 93%',once:true}}))
       }
       const disciplines = root.querySelector('.discipline-card')
-      if (disciplines) {
+      if (disciplines) prepareNear(disciplines, () => {
         const rows = disciplines.querySelectorAll('.discipline-list li')
         gsap.from(rows, {x:14, opacity:.4, duration:.58, stagger:.055, ease:'power3.out',
           scrollTrigger:{trigger:disciplines,start:'top 85%',once:true}})
-      }
+      })
       const headings = Array.from(root.querySelectorAll('h1, h2, .impact h3, .interest-form h3, .social-handle'))
         .filter(heading => !heading.closest('dialog') && !heading.querySelector('a, button'))
       const headingPlayback = new Map()
@@ -250,6 +265,7 @@ export function startMotion(root, resetScroll = false) {
       prepareHeadings(nearby)
 
       return () => {
+        revealPreload.disconnect()
         headingPreload.disconnect()
         headingVisibility.disconnect()
         for (const [heading, tracking] of originalTracking) heading.style.letterSpacing = tracking

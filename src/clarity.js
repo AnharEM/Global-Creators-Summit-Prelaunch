@@ -26,6 +26,7 @@ export function startClarity() {
 
   const script = document.createElement('script')
   script.async = true
+  script.fetchPriority = 'low'
   script.src = 'https://www.clarity.ms/tag/zlddx9d94t'
   document.head.append(script)
 }
