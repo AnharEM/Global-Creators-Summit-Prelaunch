@@ -33,7 +33,8 @@ export function startMotion(root, resetScroll = false) {
       // ScrollTrigger already sees native touch, keyboard and scrollbar events.
       if (isScrolling !== 'native') ScrollTrigger.update()
     })
-    gsap.ticker.add(tick)
+    // Advance smooth scrolling before GSAP renders this frame.
+    gsap.ticker.add(tick, false, true)
     const context = gsap.context(scope => {
       gsap.to('.reading-progress', {scaleY: 1, ease:'none',
         scrollTrigger:{start:0, end:'max', scrub:true}})
@@ -253,8 +254,12 @@ export function startMotion(root, resetScroll = false) {
         const nearby = entries.filter(entry => entry.isIntersecting).map(entry => entry.target)
         if (!nearby.length) return
         nearby.forEach(heading => headingPreload.unobserve(heading))
+        const heights = nearby.map(heading => heading.getBoundingClientRect().height)
         scope.add(() => prepareHeadings(nearby))
-        ScrollTrigger.refresh(true)
+        // New triggers measure themselves. Existing triggers need new positions only after reflow.
+        if (nearby.some((heading, index) => heading.getBoundingClientRect().height !== heights[index])) {
+          ScrollTrigger.refresh(true)
+        }
       }, {rootMargin:'100% 0px'})
       const nearby = []
       for (const heading of headings) {
