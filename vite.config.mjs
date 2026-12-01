@@ -1,4 +1,3 @@
-import { fileURLToPath, URL } from "node:url"
 import { defineConfig } from "vite"
 import react from "@vitejs/plugin-react"
 import tailwindcss from "@tailwindcss/vite"
@@ -16,7 +15,4 @@ const mobileHomeFirstFrame = {
 
 export default defineConfig({
   plugins: [react(), tailwindcss(), prerenderPages(), mobileHomeFirstFrame],
-  resolve: {
-    alias: { "@": fileURLToPath(new URL("./src", import.meta.url)) },
-  },
 })
