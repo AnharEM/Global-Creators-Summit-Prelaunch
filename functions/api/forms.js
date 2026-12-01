@@ -1,3 +1,5 @@
+import { nameIssue } from '../../src/formValidation.js'
+
 const statuses = {
   success: 200,
   saved_email_failed: 200,
@@ -37,6 +39,11 @@ export async function onRequestPost({ request, env }) {
   }
   if (!['participant', 'updates', 'contact'].includes(payload?.form) ||
       !payload.fields || typeof payload.fields !== 'object' || Array.isArray(payload.fields)) {
+    return reply('invalid_request', 400)
+  }
+
+  if ((payload.form === 'updates' && nameIssue(payload.fields.fullName)) ||
+      (payload.form === 'participant' && nameIssue(payload.fields.fullname))) {
     return reply('invalid_request', 400)
   }
 

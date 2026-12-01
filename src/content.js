@@ -37,7 +37,7 @@ export const content = {
     "fields": [
       ["Full Name", "Your full name", "text"],
       ["Email Address", "name@example.com", "email"],
-      ["Country", "Your country", "text"],
+      ["Country", "Select your country", "select"],
       ["I am interested as", "Select your category", "select"]
     ],
     "roles": [

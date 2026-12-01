@@ -1499,6 +1499,7 @@ body {background-color:#050B18}
   width:100%;min-width:0;min-height:48px;padding:.65rem .8rem;border:1px solid #4a6188;
   border-radius:.65rem;color:var(--white);background:#081629;font-size:1.125rem;
 }
+.contact-form .reserve-select select {padding-inline-end:3rem}
 .contact-form textarea {resize:vertical}
 .contact-form small {justify-self:end;color:var(--muted);font-size:1rem}
 .contact-form button {justify-self:start;margin-top:.25rem}

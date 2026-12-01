@@ -130,9 +130,9 @@ export const applicationSteps = [
         "controls": [
           {
             "id": "country",
-            "type": "text",
+            "type": "select",
             "required": true,
-            "placeholder": "Country",
+            "placeholder": "Select your country",
             "options": [],
             "maxLength": null
           }

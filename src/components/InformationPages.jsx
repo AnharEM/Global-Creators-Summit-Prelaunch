@@ -1,3 +1,4 @@
+import { emailIssue } from '../formValidation'
 import FormConfirmation from './FormConfirmation'
 import { formsConnected, formFailureMessage, sendForm } from '../formSubmission'
 import { useEffect, useRef, useState } from 'react'
@@ -118,6 +119,7 @@ export function ContactPage({ lines }) {
   const [sending,setSending] = useState(false)
   const [preview,setPreview] = useState(null)
   const [error,setError] = useState(false)
+  const [emailError,setEmailError] = useState('')
   const messageField = useRef(null)
   const limit = 3000
 
@@ -132,20 +134,18 @@ export function ContactPage({ lines }) {
     event.preventDefault()
     if (sending) return
     setStatus('')
-    if (!message.trim()) {
-      setError(true)
-      messageField.current.focus()
+    const form = event.currentTarget
+    const email = form.elements.email
+    const replyIssue = email ? emailIssue(email) : ''
+    const missingMessage = !message.trim()
+    setEmailError(replyIssue)
+    setError(missingMessage)
+    if (replyIssue || missingMessage) {
+      (replyIssue ? email : messageField.current).focus()
       return
     }
     if (!formsConnected) {
       setPreview({category, message})
-      return
-    }
-    const form = event.currentTarget
-    const email = form.elements.email
-    if (!email.validity.valid) {
-      setStatus('Enter a valid email address so we can reply.')
-      email.focus()
       return
     }
     setSending(true)
@@ -202,19 +202,27 @@ export function ContactPage({ lines }) {
           {!formsConnected && <p>Online enquiries are unavailable in this preview.</p>}
           <form onSubmit={submitMessage} noValidate data-clarity-mask="true">
             <label htmlFor="contact-category">Enquiry category</label>
-            <select id="contact-category" value={category} disabled={sending} onChange={event => chooseCategory(event.target.value)}>
-              {categories.map(item => <option key={item.title} value={item.title}>{item.title.slice(0,-1)}</option>)}
-            </select>
+            <div className="reserve-select">
+              <select id="contact-category" value={category} disabled={sending} onChange={event => chooseCategory(event.target.value)}>
+                {categories.map(item => <option key={item.title} value={item.title}>{item.title.slice(0,-1)}</option>)}
+              </select>
+              <ChevronDown size={18} aria-hidden="true" />
+            </div>
             {formsConnected && <>
               <label htmlFor="contact-email">Email address</label>
-              <input id="contact-email" name="email" type="email" autoComplete="email" required maxLength={254} disabled={sending} />
+              <input id="contact-email" name="email" type="email" autoComplete="email" required maxLength={254} disabled={sending}
+                aria-invalid={emailError ? true : undefined} aria-describedby={emailError ? 'contact-email-error' : undefined}
+                onBlur={event => setEmailError(emailIssue(event.currentTarget))}
+                onChange={() => {if (emailError) setEmailError('')}} />
+              {emailError && <p id="contact-email-error" className="contact-error">{emailError}</p>}
             </>}
             <label htmlFor="contact-message">Message</label>
             <textarea ref={messageField} id="contact-message" name="message" value={message} disabled={sending} required rows={6} maxLength={limit}
               aria-invalid={error || undefined} aria-describedby={error ? 'contact-error contact-count' : 'contact-count'}
+              onBlur={event => setError(!event.currentTarget.value.trim())}
               onChange={event => {setMessage(event.target.value);setPreview(null);if (error) setError(false)}} />
-            <small id="contact-count">{limit - message.length} characters remaining</small>
             {error && <p className="contact-error" id="contact-error">Enter a message.</p>}
+            <small id="contact-count">{limit - message.length} characters remaining</small>
             <button className="button" type="submit" disabled={sending}>{sending ? 'Sending…' : formsConnected ? 'Send message' : 'Preview message'}</button>
           </form>
           <div role="status">

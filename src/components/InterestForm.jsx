@@ -1,3 +1,5 @@
+import { countries } from '../countries'
+import { emailIssue, nameIssue } from '../formValidation'
 import FormConfirmation from './FormConfirmation'
 import { useState } from 'react'
 import { ChevronDown } from 'lucide-react'
@@ -10,15 +12,15 @@ const fields = [
   ['country', 'country-name'], ['role'],
 ]
 const missing = {
-  fullName: 'Enter your full name.', email: 'Enter your email address.',
   consent: 'Confirm that you agree to receive official updates.',
-  country: 'Enter your country.', role: 'Select your category.',
+  country: 'Select your country.', role: 'Select your category.',
 }
 
 function issue(field) {
+  if (field.name === 'fullName') return nameIssue(field.value)
+  if (field.type === 'email') return emailIssue(field)
   if (field.type === 'checkbox' && !field.checked) return missing[field.name]
   if (!field.value.trim()) return missing[field.name]
-  if (field.validity.typeMismatch) return 'Use an email address such as name@example.com.'
   return ''
 }
 
@@ -100,7 +102,7 @@ export default function InterestForm() {
                 <label htmlFor={id}>{label}</label>
                 {type === 'select' ? (
                   <div className="reserve-select">
-                    <select {...props} defaultValue=""><option value="" disabled>{placeholder}</option>{form.roles.map(role => <option key={role}>{role}</option>)}</select>
+                    <select {...props} defaultValue=""><option value="" disabled>{placeholder}</option>{(name === 'country' ? countries : form.roles).map(option => <option key={option}>{option}</option>)}</select>
                     <ChevronDown size={18} aria-hidden="true" />
                   </div>
                 ) : <input {...props} type={type} placeholder={placeholder} maxLength={254} />}

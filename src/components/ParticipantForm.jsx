@@ -1,3 +1,5 @@
+import { countries } from '../countries'
+import { emailIssue, nameIssue } from '../formValidation'
 import { useState } from 'react'
 import { ChevronDown } from 'lucide-react'
 import FormConfirmation from './FormConfirmation'
@@ -8,6 +10,23 @@ import { formsConnected, formFailureMessage, sendForm } from '../formSubmission'
 const progressLabels = ['Personal profile', 'Creator profile', 'Final application']
 const autocomplete = { fullname:'name', country:'country-name', city:'address-level2', email:'email', whatsapp:'tel' }
 const disciplinedOptions = ['Video & Film','Art & Design','Music & Sound','Writing & Podcasts','Business of Creating','Social & Short Video','AI & New Tech','Gaming & Interactive Media','Other']
+
+function fieldIssue(field) {
+  const value = field.value.trim()
+  if (field.id === 'fullname') return nameIssue(field.value)
+  if (field.type === 'email') return emailIssue(field)
+  if (field.validity.valueMissing || (field.required && !value)) {
+    if (field.type === 'checkbox') return 'Confirm this declaration to continue.'
+    return field.tagName === 'SELECT' ? 'Select an option to continue.' : 'Complete this field to continue.'
+  }
+  if (field.type === 'url' && value && (field.validity.typeMismatch || !/^https?:\/\//i.test(value))) {
+    return 'Enter the full public URL, including https://.'
+  }
+  if (field.type === 'tel' && value && !/^\+[1-9]\d{6,14}$/.test(value.replace(/[\s().-]/g, ''))) {
+    return 'Include the country code, for example +44 7700 900123.'
+  }
+  return ''
+}
 
 export default function ParticipantForm() {
   const [step, setStep] = useState(0)
@@ -35,11 +54,8 @@ export default function ParticipantForm() {
     setStatus('')
     const problems = {}
     for (const field of event.currentTarget.querySelectorAll('input,select,textarea')) {
-      if (field.validity.valueMissing || (field.required && field.type !== 'checkbox' && !field.value.trim())) {
-        problems[field.id] = field.type === 'checkbox' ? 'Confirm this declaration to continue.' : 'Complete this field to continue.'
-      } else if (field.validity.typeMismatch || (field.type === 'url' && field.value && !/^https?:\/\//i.test(field.value))) {
-        problems[field.id] = field.type === 'email' ? 'Enter an email address in the format name@example.com.' : 'Enter the full public URL, including https://.'
-      }
+      const issue = fieldIssue(field)
+      if (issue) problems[field.id] = issue
     }
     if (step === 0 && (values.greetings || values.birthDay || values.birthMonth)) {
       const month = applicationSteps[0].groups.find(group => group.controls.some(control => control.id === 'birthMonth')).controls[1].options.indexOf(values.birthMonth)
@@ -82,12 +98,17 @@ export default function ParticipantForm() {
     const { id, type, required } = control
     const error = errors[id]
     const value = values[id] ?? ''
-    const options = id === 'category' ? [control.options[0], ...disciplinedOptions] : control.options
+    const options = id === 'country' ? [control.placeholder, ...countries]
+      : id === 'category' ? [control.options[0], ...disciplinedOptions] : control.options
     const props = {
       id, required, autoComplete: autocomplete[id] || 'off',
       'aria-label': id === 'birthDay' ? 'Day' : id === 'birthMonth' ? 'Month' : undefined,
       'aria-invalid': error ? true : undefined,
       'aria-describedby': [group.help && group.controls[0].id + '-help', error && id + '-error', control.maxLength && id + '-count'].filter(Boolean).join(' ') || undefined,
+      onBlur: event => {
+        const issue = fieldIssue(event.currentTarget)
+        setErrors(previous => ({...previous, [id]:issue}))
+      },
       onChange: event => {
         const next = type === 'checkbox' ? event.target.checked : event.target.value
         setValues(previous => ({...previous, [id]:next}))
@@ -98,7 +119,7 @@ export default function ParticipantForm() {
       {type === 'select' ? <div className="reserve-select"><select {...props} value={value}>{options.map((label, index) => <option key={label} value={index ? label : ''}>{label}</option>)}</select><ChevronDown size={18} aria-hidden="true" /></div>
         : type === 'textarea' ? <textarea {...props} value={value} rows={4} maxLength={control.maxLength} placeholder={control.placeholder} />
         : type === 'checkbox' ? <label className="application-check" htmlFor={id}><input {...props} type={type} checked={Boolean(value)} /> <span>{group.label}</span></label>
-        : <input {...props} type={type} value={value} placeholder={control.placeholder} />}
+        : <input {...props} type={type} value={value} placeholder={control.placeholder} maxLength={type === 'url' ? 2048 : type === 'tel' ? 64 : 254} />}
       {control.maxLength && <small className="application-count" id={id + '-count'}>{value.length} / {control.maxLength}</small>}
       {error && <p id={id + '-error'} className="field-error">{error}</p>}
     </div>
