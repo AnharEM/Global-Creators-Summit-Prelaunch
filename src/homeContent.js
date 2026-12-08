@@ -1,4 +1,5 @@
 import { foundingStatusFAQ } from './foundingStatusFAQ'
+import { summitOwnershipFAQ } from './summitOwnershipFAQ'
 
 export const homeReference = {
   "founding": {
@@ -281,6 +282,7 @@ export const homeReference = {
     "title": "Quick answers.",
     "accent": "answers.",
     "items": [
+      summitOwnershipFAQ,
       [
         "When and where is the launch edition planned?",
         [

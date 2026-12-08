@@ -1487,11 +1487,25 @@ body {background-color:#050B18}
 
 /* Global footer */
 .summit-footer {
-  padding-block:clamp(2rem,5vw,4rem);
+  padding-block:clamp(2rem,5vw,4rem) clamp(1.25rem,3vw,2rem);
   background:radial-gradient(ellipse at 10% 100%,rgba(55,93,173,.18),transparent 50%),#071021;
   border-top:1px solid #2c3c58;
 }
 .summit-footer-layout {display:grid;gap:1.65rem;align-items:start}
+.footer-ownership {
+  margin:clamp(1.75rem,4vw,3rem) 0 0;
+  padding-block-start:clamp(1rem,2.5vw,1.75rem);
+  border-block-start:1px solid #41597d;
+  color:#eff5ff;
+  font-size:clamp(1rem,.94rem + .25vw,1.125rem);
+  font-weight:550;
+  line-height:1.55;
+  text-align:center;
+}
+.footer-ownership strong {color:#a7e8ff;font-weight:700}
+@media(min-width:1000px) {
+  .footer-ownership span {display:block}
+}
 .footer-brand-block .footer-logo {display:inline-block;width:min(100%,15rem)}
 .footer-social-copy {display:flex;flex-wrap:wrap;align-items:baseline;gap:.2rem .55rem;margin:.8rem 0 .65rem;color:#cad9ed;font-size:1rem}
 .footer-social-copy .social-handle {font-size:1rem;letter-spacing:normal;color:#a7e8ff}

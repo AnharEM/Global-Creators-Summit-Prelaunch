@@ -255,9 +255,13 @@ export function ContactPage({ lines }) {
           </ul>
         </div>
         <div className="contact-signoff">
-          {noticeLines.slice(signoffIndex).map((line,index) =>
-            index === 0 ? <strong key={line}>{line}</strong> : <p key={line}>{line}</p>
-          )}
+          {noticeLines.slice(signoffIndex).map((line,index) => {
+            if (index === 0) return <strong key={line}>{line}</strong>
+            if (line === 'An initiative by WellMade Network.') {
+              return <p key={line}>An initiative by <a className="contact-inline-link underline" href="https://wellmadenetwork.com/">WellMade Network</a>.</p>
+            }
+            return <p key={line}>{line}</p>
+          })}
         </div>
       </section>
     </div>

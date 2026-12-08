@@ -48,6 +48,7 @@ export default function Footer() {
             <a className="footer-register" href="/founding-participant">Preregister <ArrowUpRight size={16} aria-hidden="true" /></a>
           </div>
         </div>
+        <p className="footer-ownership"><strong>WellMade Network</strong> is the legal owner and parent organisation of the Global Creators Summit (GCS), <span>with registered offices in Sharjah, UAE, and Keralam, India.&#x20;</span></p>
       </div>
     </footer>
   )

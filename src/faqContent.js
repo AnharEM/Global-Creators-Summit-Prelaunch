@@ -1,6 +1,8 @@
 import { foundingStatusFAQ } from './foundingStatusFAQ'
+import { summitOwnershipFAQ } from './summitOwnershipFAQ'
 
 export const faqEntries = [
+  ["General & Summit", ...summitOwnershipFAQ],
   [
     "General & Summit",
     "When and where is the launch edition planned?",
