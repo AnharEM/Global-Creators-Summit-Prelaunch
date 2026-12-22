@@ -1,4 +1,4 @@
-import { ArrowUpRight, BookOpenCheck, Layers3, ScanLine, Trophy as TrophyIcon } from 'lucide-react'
+import { ArrowUpRight, BookOpenCheck, Layers3, MapPin, ScanLine, Trophy as TrophyIcon } from 'lucide-react'
 import { participantReference } from '../participantContent'
 import SectionIntro from './SectionIntro'
 import ParticipantForm from './ParticipantForm'
@@ -31,12 +31,22 @@ export default function ParticipantPage() {
 
           <h1><span className="participant-edition-label">Launch Edition</span> <em><span>Q3 2027</span></em></h1>
           <h2 className="participant-hook">Be one of the <em>100.</em></h2>
-          <p className="lead">A rare opportunity to earn Founding Participant recognition at the inaugural Global Creators Summit.</p>
-          <dl className="participant-launch-details">
-            <div><dt>Potential host destination</dt><dd>Goa or Kochi, India <small>Discussions ongoing</small></dd></div>
+
+          <dl className="participant-launch-details participant-destination-hairline">
+            <div>
+              <dt><MapPin size={14} aria-hidden="true" /> Potential host destination</dt>
+              <dd>
+                Goa or Kochi, India{' '}
+                <span className="participant-status-dot" aria-hidden="true" />
+                <small>Discussions ongoing</small>
+              </dd>
+            </div>
           </dl>
+
+          <p className="lead">A rare opportunity to earn Founding Participant recognition at the inaugural Global Creators Summit.</p>
           <p className="route-fee">{home.fee}</p>
           <div className="route-actions"><a className="button" href="#apply">{home.applyLabel}</a></div>
+
           <ul className="participant-hero-benefits" aria-label="Founding Participant benefits">
             <li>Founding Participant recognition</li>
             <li>Exclusive verified web profile</li>
