@@ -1827,6 +1827,9 @@ body {background-color:#050B18}
     flex-direction: column;
     align-items: stretch;
     gap: .55rem;
+    width: calc(100% - 2 * var(--edge));
+    margin-inline: auto;
+    padding-inline: 0;
   }
   .participant-page .participant-hero-copy {
     display: contents;
@@ -1840,10 +1843,23 @@ body {background-color:#050B18}
     position: relative;
     width: min(100%, 21rem);
     margin: .35rem auto .65rem;
+    animation: participantTrophyFloat 5.5s ease-in-out infinite;
+    will-change: transform;
   }
   .participant-page .lead { order: 6; }
   .participant-page .route-fee { order: 7; }
   .participant-page .route-actions { order: 8; }
   .participant-page .participant-hero-benefits { order: 9; }
   .participant-page .participant-hero-note { display: none; }
+}
+
+@keyframes participantTrophyFloat {
+  0%, 100% { transform: translateY(0); }
+  50% { transform: translateY(-8px); }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .participant-page .route-trophy {
+    animation: none;
+  }
 }
