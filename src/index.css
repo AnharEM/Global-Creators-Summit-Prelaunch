@@ -1687,3 +1687,25 @@ body {background-color:#050B18}
   clip-path:inset(4px round 4px);
 }
 .form-captcha-widget[data-size="compact"] iframe {clip-path:inset(4px 8px 8px 4px round 4px)}
+
+@media (min-width: 1024px) {
+  .participant-page .participant-hero {
+    grid-template-columns: minmax(0, 1.25fr) minmax(0, .75fr);
+  }
+  .participant-page .participant-hero h1 {
+    max-width: none;
+    white-space: nowrap;
+    font-size: clamp(2.5rem, 3.8vw, 4.1rem);
+  }
+  .participant-page .participant-hero h1 em {
+    display: inline;
+  }
+}
+
+.participant-page .participant-launch-details {
+  margin: .7rem 0 .25rem;
+}
+
+.participant-page .participant-hero-benefits {
+  margin: 1rem 0 .75rem;
+}
