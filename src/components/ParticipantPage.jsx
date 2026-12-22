@@ -32,16 +32,21 @@ export default function ParticipantPage() {
           <h1><span className="participant-edition-label">Launch Edition</span> <em><span>Q3 2027</span></em></h1>
           <h2 className="participant-hook">Be one of the <em>100.</em></h2>
 
-          <dl className="participant-launch-details participant-destination-hairline">
-            <div>
-              <dt><MapPin size={14} aria-hidden="true" /> Potential host destination</dt>
-              <dd>
-                Goa or Kochi, India{' '}
-                <span className="participant-status-dot" aria-hidden="true" />
-                <small>Discussions ongoing</small>
-              </dd>
+          <div className="participant-destination-block" role="region" aria-label="Potential host destination">
+            <div className="dest-icon-wrap" aria-hidden="true">
+              <MapPin size={17} strokeWidth={2.1} />
             </div>
-          </dl>
+            <div className="dest-content">
+              <span className="dest-label">Potential host destination</span>
+              <div className="dest-value-row">
+                <span className="dest-city">Goa or Kochi, India</span>
+                <span className="dest-status">
+                  <i className="status-dot" aria-hidden="true" />
+                  Discussions ongoing
+                </span>
+              </div>
+            </div>
+          </div>
 
           <p className="lead">A rare opportunity to earn Founding Participant recognition at the inaugural Global Creators Summit.</p>
           <p className="route-fee">{home.fee}</p>
