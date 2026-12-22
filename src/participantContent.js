@@ -167,13 +167,13 @@ export const applicationSteps = [
         ]
       },
       {
-        "label": "WhatsApp number (optional)",
+        "label": "WhatsApp number *",
         "help": "",
         "controls": [
           {
             "id": "whatsapp",
             "type": "tel",
-            "required": false,
+            "required": true,
             "placeholder": "Including country code",
             "options": [],
             "maxLength": null

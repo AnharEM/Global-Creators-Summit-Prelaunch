@@ -43,7 +43,8 @@ export async function onRequestPost({ request, env }) {
   }
 
   if ((payload.form === 'updates' && nameIssue(payload.fields.fullName)) ||
-      (payload.form === 'participant' && nameIssue(payload.fields.fullname))) {
+      (payload.form === 'participant' && (nameIssue(payload.fields.fullname) ||
+        typeof payload.fields.whatsapp !== 'string' || !payload.fields.whatsapp.trim()))) {
     return reply('invalid_request', 400)
   }
 

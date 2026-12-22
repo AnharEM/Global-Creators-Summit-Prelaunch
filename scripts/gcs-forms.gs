@@ -25,7 +25,7 @@ const FORM_ROUTES = {
       ['country', 'Country of residence', 254, true],
       ['city', 'City', 254, true],
       ['email', 'Email address', 254, true],
-      ['whatsapp', 'WhatsApp number', 64],
+      ['whatsapp', 'WhatsApp number', 64, true],
       ['birthDay', 'Birthday day', 2],
       ['birthMonth', 'Birthday month', 20],
       ['greetings', 'Opted into birthday greetings', 0],

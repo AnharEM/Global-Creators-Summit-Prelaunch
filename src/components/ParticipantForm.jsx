@@ -15,6 +15,7 @@ function fieldIssue(field) {
   const value = field.value.trim()
   if (field.id === 'fullname') return nameIssue(field.value)
   if (field.type === 'email') return emailIssue(field)
+  if (field.id === 'whatsapp' && !value) return 'Enter your WhatsApp number with its country code.'
   if (field.validity.valueMissing || (field.required && !value)) {
     if (field.type === 'checkbox') return 'Confirm this declaration to continue.'
     return field.tagName === 'SELECT' ? 'Select an option to continue.' : 'Complete this field to continue.'
