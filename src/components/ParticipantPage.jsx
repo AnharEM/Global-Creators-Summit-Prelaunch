@@ -29,7 +29,7 @@ export default function ParticipantPage() {
         <div className="participant-hero-copy">
           <Breadcrumb current="Founding Participant" />
           <p className="eyebrow">Global Creators Summit 2027</p>
-          <p className="participant-tagline">Shaping the Responsible Economy.</p>
+          
           <h1><span className="participant-edition-label">Launch Edition</span> <em><span>Q3 2027</span></em></h1>
           <h2 className="participant-hook">Be one of the <em>100.</em></h2>
           <p className="lead">A rare opportunity to earn Founding Participant recognition at the inaugural Global Creators Summit.</p>
