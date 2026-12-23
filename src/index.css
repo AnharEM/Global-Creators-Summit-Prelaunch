@@ -1926,6 +1926,21 @@ body {background-color:#050B18}
   .participant-page .participant-hero-note { display: none; }
 }
 
+@media (max-width: 767px) and (orientation: portrait) {
+  .participant-page .participant-hero h1 {
+    font-size: clamp(2.55rem, calc(2.55rem + (100vw - 360px) * .16), 3.4rem);
+  }
+  .participant-page .participant-hero .participant-hook {
+    font-size: clamp(1.75rem, calc(1.75rem + (100vw - 360px) * .1), 2.35rem);
+  }
+}
+
+@media (min-width: 360px) and (max-width: 767px) and (orientation: portrait) {
+  .participant-page .participant-hero .participant-hook {
+    margin-block-start: .55rem;
+  }
+}
+
 @keyframes participantTrophyFloat {
   0%, 100% { transform: translateY(0); }
   50% { transform: translateY(-8px); }
