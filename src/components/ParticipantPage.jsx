@@ -1,3 +1,4 @@
+import { useEffect, useRef } from 'react'
 import { ArrowUpRight, BookOpenCheck, Layers3, MapPin, ScanLine, Trophy as TrophyIcon } from 'lucide-react'
 import { participantReference } from '../participantContent'
 import SectionIntro from './SectionIntro'
@@ -23,6 +24,18 @@ function RecognitionCards({ items }) {
 
 export default function ParticipantPage() {
   const { home, benefits, eligibility, selection, questions } = participantReference
+
+  const attendanceArtwork = useRef(null)
+
+  useEffect(() => {
+    const artwork = attendanceArtwork.current
+    const observer = new IntersectionObserver(([entry]) => {
+      artwork.toggleAttribute('data-in-view', entry.isIntersecting)
+    }, { threshold: 0.35 })
+
+    observer.observe(artwork)
+    return () => observer.disconnect()
+  }, [])
   return <div className="dedicated-page participant-page">
     <section className="route-hero participant-intro">
       <div className="shell participant-hero">
@@ -68,6 +81,23 @@ export default function ParticipantPage() {
     <aside className="participant-recognition-note" aria-label="Selection and recognition">
       <p className="shell">{home.micro}</p>
     </aside>
+    <section className="section participant-attendance" aria-labelledby="participant-attendance-title">
+      <div className="participant-attendance-artwork" ref={attendanceArtwork} aria-hidden="true">
+        <span className="participant-attendance-pulse" />
+      </div>
+      <div className="shell">
+        <div className="section-intro">
+          <h2 id="participant-attendance-title">Why Attend GCS?</h2>
+        </div>
+        <div className="participant-attendance-layout">
+          <p className="participant-attendance-theme">
+            <span>Connect. Learn.</span>{' '}
+            <span>Collaborate. Grow.</span>
+          </p>
+          <p className="lead participant-attendance-copy">At this planned three-day international summit, targeting representation from 20+ countries and 2,500+ participants, you can connect with creators and brands worldwide, discover emerging AI technologies, innovative products and next-generation creative tools, explore monetization and collaboration opportunities, gain practical industry insights, and expand your professional network within the evolving global creator economy.</p>
+        </div>
+      </div>
+    </section>
     <section id="benefits" className="section"><div className="shell">
       <SectionIntro id="benefits-title" info={benefits} />
       <RecognitionCards items={benefits.items} />

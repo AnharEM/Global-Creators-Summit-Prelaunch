@@ -1007,6 +1007,70 @@ body {background-color:#050B18}
 .application-card .application-field small {display:block;line-height:1.4;padding-inline:.25rem}
 @media(prefers-reduced-motion:reduce) {.summit-atmosphere {display:none}}
 
+.section.participant-attendance {
+  position:relative;isolation:isolate;overflow:clip;border:0;
+  padding-bottom:clamp(6.5rem,18vw,16rem);
+}
+.participant-attendance-artwork {
+  position:absolute;z-index:-1;pointer-events:none;
+  inset:auto 0 0;height:clamp(7rem,26vw,23rem);
+  background:url('./assets/participant-attendance-light.jpg') center / min(100%,96rem) auto no-repeat;
+  mask-image:radial-gradient(ellipse 72% 52% at 50% 50%,#000 32%,transparent 100%);
+}
+@media(prefers-reduced-motion:no-preference) {
+  .participant-attendance-artwork::before,
+  .participant-attendance-artwork::after {
+    content:'';position:absolute;inset:0;opacity:.82;
+    mask-image:url('./assets/participant-attendance-light-mask.png'),
+      linear-gradient(90deg,transparent,#000 40%,#000 60%,transparent);
+    mask-size:min(100%,96rem) auto,42% 100%;
+    mask-repeat:no-repeat;mask-composite:intersect;
+    animation:participant-attendance-flow 10s linear infinite paused;
+  }
+  .participant-attendance-artwork::after {
+    animation-direction:reverse;
+  }
+  .participant-attendance-artwork[data-in-view]::before,
+  .participant-attendance-artwork[data-in-view]::after {animation-play-state:running}
+}
+@keyframes participant-attendance-flow {
+  0% {background-color:var(--pink);mask-position:center,-75% 0}
+  15% {background-color:var(--pink)}
+  50% {background-color:var(--violet)}
+  85% {background-color:var(--cyan)}
+  100% {background-color:var(--cyan);mask-position:center,175% 0}
+}
+@media(prefers-reduced-motion:no-preference) {
+  .participant-attendance-pulse {
+    position:absolute;z-index:1;inset:0;opacity:0;
+    background:radial-gradient(ellipse, #eadbff 4%,var(--violet) 30%,transparent 72%)
+      center 52% / clamp(10rem,42%,34rem) 52% no-repeat;
+    mask:url('./assets/participant-attendance-light-mask.png') center / min(100%,96rem) auto no-repeat;
+    mix-blend-mode:screen;
+  }
+  .participant-attendance-artwork[data-in-view] .participant-attendance-pulse {
+    animation:participant-attendance-pulse 1.7s ease-out;
+  }
+}
+@keyframes participant-attendance-pulse {
+  0%,100% {opacity:0}
+  22% {opacity:.82}
+  55% {opacity:.36}
+}
+.participant-attendance .section-intro h2 {
+  margin:0;text-align:center;font-size:clamp(2.65rem,6.9vw,7rem);
+}
+.participant-attendance-layout {max-width:46rem;margin:clamp(.7rem,1.6vw,1.4rem) auto 0}
+.participant-attendance-theme {
+  text-align:center;color:var(--white);font-size:clamp(1.45rem,3vw,2.85rem);font-weight:730;
+  letter-spacing:-.05em;word-spacing:.06em;line-height:1.16;text-wrap:balance;
+}
+.participant-attendance-theme span {display:inline-block}
+.participant-attendance-theme span:last-child {background:var(--grad);background-clip:text;color:transparent}
+.participant-attendance-copy {
+  max-width:none;margin-top:clamp(1rem,2.3vw,1.9rem);
+}
+
 /* Recognition and eligibility cards share a lit edge, with distinct accent colors. */
 #benefits .recognition-cards {grid-template-columns:repeat(3,minmax(0,1fr))}
 .participant-card {
