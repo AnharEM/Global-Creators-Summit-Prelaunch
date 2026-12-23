@@ -1058,7 +1058,7 @@ body {background-color:#050B18}
   55% {opacity:.36}
 }
 .participant-attendance .section-intro h2 {
-  margin:0;text-align:center;font-size:clamp(2.65rem,6.9vw,7rem);
+  margin:0;text-align:center;
 }
 .participant-attendance-layout {max-width:46rem;margin:clamp(.7rem,1.6vw,1.4rem) auto 0}
 .participant-attendance-theme {
@@ -1069,6 +1069,15 @@ body {background-color:#050B18}
 .participant-attendance-theme span:last-child {background:var(--grad);background-clip:text;color:transparent}
 .participant-attendance-copy {
   max-width:none;margin-top:clamp(1rem,2.3vw,1.9rem);
+}
+@media(min-width:1024px) {
+  .section.participant-attendance {padding-block:clamp(2.75rem,4vw,4rem) clamp(7rem,11vw,10rem)}
+  .participant-attendance-artwork {height:clamp(10rem,17vw,15rem)}
+}
+@media(max-width:1023px) {
+  .participant-attendance .section-intro h2,.participant-attendance-theme {text-align:left}
+  .participant-attendance-layout {margin-inline:0}
+  .participant-attendance-theme {text-wrap:wrap}
 }
 
 /* Recognition and eligibility cards share a lit edge, with distinct accent colors. */
